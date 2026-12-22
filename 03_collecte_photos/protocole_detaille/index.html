@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tray photo and video capture protocol</title>
+<meta name="claude:search" content="A field guide for photographing and filming seedling trays in a nursery to build a germination counting dataset. Drawn examples show camera height, framing with corner markers, common mistakes, a slow video pass along the bench, a daily schedule, hand-count sheets, file naming and folder layout, and a tick-off checklist for each visit.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfbf7,#0f1612);--card:light-dark(#ffffff,#16211a);--ink:light-dark(#17231a,#e8efe9);--mute:light-dark(#53625a,#a3b2a8);
+--line:light-dark(#dfe5dc,#2a3a2f);--leaf:light-dark(#2f7d3b,#6cc27a);--leafbg:light-dark(#e6f2e3,#1d3424);
+--hot:light-dark(#c2410c,#ff8a5c);--hotbg:light-dark(#fde8df,#3a2119);--band:#1f4d2b;
+--foam:#f3f1ea;--foamline:#c9c3b4;--soil:#5b4030;--perl:#e9e4d8;--sprout:#4caf50;--cam:light-dark(#17231a,#e8efe9)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--leaf)}
+h1,h2,h3{line-height:1.1;margin:0}
+.band{padding:clamp(24px,4vw,52px) max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+header.band{background:var(--band);color:#fff}
+header h1{font-size:clamp(32px,5vw,50px);font-weight:800;max-width:20ch}
+header p{max-width:64ch;margin:14px 0 0;color:#d6e8d9}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.stat{background:rgba(255,255,255,.1);border-radius:10px;padding:10px 16px}
+.stat b{display:block;font-size:24px;font-weight:800;line-height:1.1}
+.stat span{font-size:13px;color:#cfe3d3}
+nav.toc{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
+@media(min-width:900px){nav.toc{position:sticky;top:0;z-index:5}}
+nav.toc a{flex:none;text-decoration:none;font-size:14px;padding:6px 12px;border-radius:20px;border:1px solid var(--line);color:var(--ink);white-space:nowrap}
+section{border-bottom:1px solid var(--line)}
+section h2{font-size:clamp(24px,3vw,32px);font-weight:800;margin-bottom:6px}
+section h2 .n{color:var(--leaf);margin-right:10px}
+.lead{color:var(--mute);max-width:68ch;margin:0 0 20px}
+.two{display:grid;gap:24px;align-items:start}
+@media(min-width:860px){.two{grid-template-columns:1.25fr 1fr}}
+figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+figure svg{display:block;width:100%;height:auto}
+figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+ul.rules{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+ul.rules li{padding:10px 14px;border-left:4px solid var(--leaf);background:var(--card);border-radius:0 10px 10px 0}
+ul.rules li b{display:block}
+.bad{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.bad figure{border-color:var(--hot)}
+.bad h3{font-size:16px;color:var(--hot);margin:8px 0 2px}
+.bad p{margin:0;font-size:14px}
+.bad p.fix{color:var(--leaf);margin-top:4px}
+table{border-collapse:collapse;width:100%;background:var(--card);border-radius:12px;overflow:hidden;font-size:15px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--leafbg);font-weight:600}
+tr:last-child td{border-bottom:0}
+td code,p code,li code{font-size:14px;background:var(--leafbg);padding:1px 6px;border-radius:5px}
+.fname{font:600 clamp(14px,2.2vw,19px)/1.5 ui-monospace,Consolas,monospace;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;white-space:nowrap}
+.fname span{padding:2px 4px;border-radius:5px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:10px;font-size:14px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+pre{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-size:14px;line-height:1.5;margin:0}
+.note{background:var(--hotbg);border-radius:12px;padding:12px 16px;margin-top:18px}
+.ok{background:var(--leafbg);border-radius:12px;padding:12px 16px;margin-top:18px}
+.check{display:grid;gap:8px;max-width:760px}
+.check label{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer}
+.check input{width:22px;height:22px;flex:none;accent-color:var(--leaf);margin-top:2px}
+.check label:has(input:checked){opacity:.6}
+.check label:has(input:checked) span{text-decoration:line-through}
+.check h3{font-size:15px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);margin:14px 0 2px}
+button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;margin-top:14px}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+svg text{font-family:"Public Sans",system-ui,sans-serif;fill:var(--ink)}
+svg .mute{fill:var(--mute)}
+svg .hot{fill:var(--hot)}
+svg .leaf{fill:var(--leaf)}
+footer{padding:28px max(5vw,16px);color:var(--mute);font-size:14px}
+@media print{nav.toc{display:none}header.band{background:none;color:#000}header p,.stat span{color:#333}section{break-inside:avoid-page}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>How to photograph and film your trays</h1>
+<p>Follow this guide in the nursery to build our own germination dataset. Every photo should look almost the same: same phone, same height, same framing, same time of day. Then the only thing that changes from one photo to the next is the seedlings, and that is exactly what the model has to learn.</p>
+<div class="stats">
+<div class="stat"><b>1 photo</b><span>per tray, per visit, from straight above</span></div>
+<div class="stat"><b>Every day</b><span>from sowing (day 0) to first true leaf (about day 14)</span></div>
+<div class="stat"><b>8–10 trays</b><span>followed the whole way</span></div>
+<div class="stat"><b>≈ 30,000 cells</b><span>labelled at the end, for 10 trays × 14 days</span></div>
+</div>
+</div></header>
+
+<nav class="toc" aria-label="Sections">
+<a href="#kit">1 · Kit</a><a href="#setup">2 · Height</a><a href="#frame">3 · Framing</a><a href="#bad">4 · Mistakes</a><a href="#shots">5 · Shot list</a><a href="#video">6 · Video</a><a href="#when">7 · Schedule</a><a href="#count">8 · Hand counts</a><a href="#files">9 · Files</a><a href="#merge">10 · Merging</a><a href="#check">11 · Checklist</a>
+</nav>
+
+<main>
+<section id="kit" class="band"><div class="wrap">
+<h2><span class="n">1</span>What you need</h2>
+<p class="lead">Nothing expensive. What matters is using the same things every time.</p>
+<div class="tbl"><table>
+<thead><tr><th>Item</th><th>Why</th><th>Detail</th></tr></thead>
+<tbody>
+<tr><td><b>One phone, always the same</b></td><td>A different camera changes colour and sharpness, and the model sees that as a difference.</td><td>Main 1× lens only. No zoom, no portrait mode, no beauty filter, flash off. Highest resolution (12 MP or more).</td></tr>
+<tr><td><b>A stand or tripod with a horizontal arm</b></td><td>Keeps the height and the angle the same every day.</td><td>A cheap selfie tripod with a phone clamp works. Mark the height on it with tape.</td></tr>
+<tr><td><b>4 ArUco markers</b> (printed squares)</td><td>The software finds the 4 corners, straightens the tray and cuts it into cells automatically.</td><td>Print 4 markers about 5 cm wide (IDs 0, 1, 2, 3), laminate them or cover them with tape, and stick one at each tray corner, always in the same order.</td></tr>
+<tr><td><b>Tray tags</b></td><td>So we know which tray is in each photo without guessing.</td><td>A white card with large dark writing: <code>T03</code> and the crop name. Keep it in the same place on the tray rim.</td></tr>
+<tr><td><b>A tape measure and a small level</b> (a phone level app is fine)</td><td>To check the height and that the phone is flat.</td><td>Most phone cameras show a "+" level guide when pointed straight down. Turn it on.</td></tr>
+<tr><td><b>A notebook or a printed count sheet</b></td><td>For the hand counts in section 8.</td><td>The template is in section 8.</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section id="setup" class="band"><div class="wrap">
+<h2><span class="n">2</span>Set the height and angle</h2>
+<p class="lead">The phone looks straight down at the middle of the tray, screen parallel to the tray, from the same height every time.</p>
+<div class="two">
+<figure>
+<svg viewBox="0 0 560 360" role="img" aria-labelledby="t-side">
+<title id="t-side">Side view: phone held flat above the middle of the tray at 55 to 70 centimetres, its view covering the whole tray plus a small margin</title>
+<line x1="20" y1="320" x2="540" y2="320" stroke="var(--line)" stroke-width="3"/>
+<rect x="110" y="250" width="340" height="12" rx="2" fill="var(--mute)" opacity=".5"/>
+<line x1="130" y1="262" x2="130" y2="320" stroke="var(--mute)" stroke-width="5" opacity=".5"/><line x1="430" y1="262" x2="430" y2="320" stroke="var(--mute)" stroke-width="5" opacity=".5"/>
+<rect x="150" y="228" width="260" height="22" rx="3" fill="var(--foam)" stroke="var(--foamline)"/>
+<g fill="var(--sprout)"><circle cx="180" cy="226" r="4"/><circle cx="230" cy="225" r="5"/><circle cx="300" cy="226" r="4"/><circle cx="350" cy="225" r="5"/><circle cx="385" cy="226" r="3"/></g>
+<text x="280" y="244" text-anchor="middle" font-size="12" fill="#555">white foam tray</text>
+<polygon points="280,62 130,228 430,228" fill="var(--leaf)" opacity=".1"/>
+<line x1="280" y1="62" x2="130" y2="228" stroke="var(--leaf)" stroke-dasharray="6 5" stroke-width="2"/>
+<line x1="280" y1="62" x2="430" y2="228" stroke="var(--leaf)" stroke-dasharray="6 5" stroke-width="2"/>
+<rect x="245" y="52" width="70" height="10" rx="3" fill="var(--cam)"/>
+<rect x="315" y="40" width="150" height="8" fill="var(--mute)" opacity=".6"/>
+<line x1="460" y1="48" x2="460" y2="320" stroke="var(--mute)" stroke-width="5" opacity=".6"/>
+<text x="280" y="38" text-anchor="middle" font-size="14" font-weight="600">phone flat, lens down</text>
+<line x1="80" y1="57" x2="80" y2="228" stroke="var(--hot)" stroke-width="2"/>
+<polygon points="80,57 74,69 86,69" fill="var(--hot)"/><polygon points="80,228 74,216 86,216" fill="var(--hot)"/>
+<text x="70" y="140" text-anchor="end" font-size="15" font-weight="800" class="hot">55–70</text>
+<text x="70" y="158" text-anchor="end" font-size="13" class="hot">cm</text>
+<text x="480" y="190" font-size="12" class="mute">tripod arm,</text><text x="480" y="205" font-size="12" class="mute">height marked</text><text x="480" y="220" font-size="12" class="mute">with tape</text>
+</svg>
+<figcaption>Side view. The exact height depends on your phone: raise or lower it until the whole tray fills the screen with a small margin, then mark that height and never change it.</figcaption>
+</figure>
+<ul class="rules">
+<li><b>Straight down, not at an angle.</b> Use the camera's level guide: the two "+" marks must line up. A tilted photo makes cells at the far end smaller and harder to count.</li>
+<li><b>Same height every visit.</b> Find the right height once, mark it on the tripod, and measure it each time.</li>
+<li><b>Lens over the middle of the tray.</b> Not over a corner.</li>
+<li><b>Shade, never direct sun.</b> Sun spots on white foam burn out to pure white and hide the seedlings. Shoot under the greenhouse shade cloth or on a cloudy day.</li>
+<li><b>No flash.</b> White foam reflects it straight back.</li>
+<li><b>Stand where your shadow does not fall on the tray.</b></li>
+</ul>
+</div>
+</div></section>
+
+<section id="frame" class="band"><div class="wrap">
+<h2><span class="n">3</span>Frame the tray</h2>
+<p class="lead">Hold the phone sideways (landscape), with the long side of the tray along the long side of the screen.</p>
+<div class="two">
+<figure>
+<svg viewBox="0 0 560 360" role="img" aria-labelledby="t-frame">
+<title id="t-frame">Correct framing: phone screen in landscape, the whole tray fills it with a small margin, a marker at each corner and a tray tag on the rim</title>
+<rect x="10" y="10" width="540" height="340" rx="26" fill="var(--cam)"/>
+<rect x="30" y="26" width="500" height="308" rx="8" fill="#8a8f86"/>
+<g data-tray="7" transform="translate(56,48) scale(1.1)"></g>
+<g data-markers transform="translate(56,48) scale(1.1)"></g>
+<rect x="215" y="302" width="130" height="26" rx="4" fill="#fff" stroke="#333"/>
+<text x="280" y="320" text-anchor="middle" font-size="14" font-weight="800" fill="#111" style="fill:#111">T03 · tomato</text>
+<g stroke="#fff" stroke-width="1" opacity=".5"><line x1="197" y1="26" x2="197" y2="334"/><line x1="363" y1="26" x2="363" y2="334"/><line x1="30" y1="129" x2="530" y2="129"/><line x1="30" y1="231" x2="530" y2="231"/></g>
+</svg>
+<figcaption>What a good photo looks like on screen: the whole tray, 4 corner markers and the tag, with a small margin all round. Turn on the 3 × 3 grid lines in the camera settings to help centre the tray.</figcaption>
+</figure>
+<ul class="rules">
+<li><b>All 4 markers must be fully visible.</b> If one is cut off, the software cannot straighten the tray.</li>
+<li><b>The tray fills 80–90% of the screen.</b> Too far away and each cell becomes only a few pixels. Too close and the corners get cut off.</li>
+<li><b>Markers in the same corners every time.</b> For example, ID 0 top-left, 1 top-right, 2 bottom-right, 3 bottom-left, with the tray tag at the bottom.</li>
+<li><b>Tap the middle of the tray to focus</b> before shooting, and check the photo is sharp by zooming in on it.</li>
+<li><b>Nothing on top of the tray.</b> No hands, hoses, labels or tools.</li>
+</ul>
+</div>
+</div></section>
+
+<section id="bad" class="band"><div class="wrap">
+<h2><span class="n">4</span>Mistakes to avoid</h2>
+<p class="lead">Each of these makes the photo harder or impossible to use. If you notice one, just take the photo again.</p>
+<div class="bad" id="badgrid"></div>
+<div class="note"><b>Do not send the photos over WhatsApp or Messenger.</b> They shrink and recompress the images and remove the date. Copy them with a USB cable, or upload them to Google Drive at original quality.</div>
+</div></section>
+
+<section id="shots" class="band"><div class="wrap">
+<h2><span class="n">5</span>What to shoot at each visit</h2>
+<p class="lead">The top-down photo is required. The others are quick extras that make the model sturdier.</p>
+<div class="tbl"><table>
+<thead><tr><th>Shot</th><th>How</th><th>What it is for</th><th>Name ends with</th></tr></thead>
+<tbody>
+<tr><td><b>A. Top-down photo</b> (required)</td><td>As in sections 2 and 3. One per tray.</td><td>The main training and testing image. Cut into cells and labelled.</td><td><code>_top.jpg</code></td></tr>
+<tr><td><b>B. Two tilted photos</b></td><td>Same height, tilt the phone about 15° toward the tray, once from each long side.</td><td>The cart will not always be perfectly level. This teaches the model to cope with a slight angle.</td><td><code>_tiltA.jpg</code>, <code>_tiltB.jpg</code></td></tr>
+<tr><td><b>C. 2–3 close-ups of doubtful cells</b></td><td>Phone about 15 cm above a cell where you cannot tell whether it has sprouted. Put a finger beside the cell (not over it) so we can find it later.</td><td>Helps us label the "unsure" cells correctly in the top-down photo.</td><td><code>_close1.jpg</code></td></tr>
+<tr><td><b>D. Video pass</b></td><td>See section 6. One per bench, not per tray.</td><td>Copies what the cart camera will see. Used to test motion blur and tracking.</td><td><code>_vid.mp4</code></td></tr>
+<tr><td><b>E. A few "hard" trays</b> (once a week)</td><td>Freshly watered trays, dirty foam, an empty tray, a tray with algae or moss.</td><td>Real-life cases the model must not mistake for seedlings.</td><td><code>_top.jpg</code> plus a note in the log</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section id="video" class="band"><div class="wrap">
+<h2><span class="n">6</span>The video pass</h2>
+<p class="lead">Move the phone slowly along the bench, like the cart will, at the same height as the photos.</p>
+<div class="two">
+<figure>
+<svg viewBox="0 0 560 300" role="img" aria-labelledby="t-vid">
+<title id="t-vid">Top view of a bench with three trays in a row. The phone moves along the middle line at about 10 centimetres per second.</title>
+<rect x="20" y="70" width="520" height="160" rx="8" fill="var(--mute)" opacity=".25"/>
+<g data-tray="3" transform="translate(40,95) scale(.37)"></g>
+<g data-tray="11" transform="translate(205,95) scale(.37)"></g>
+<g data-tray="19" transform="translate(370,95) scale(.37)"></g>
+<line x1="30" y1="150" x2="520" y2="150" stroke="var(--hot)" stroke-width="3" stroke-dasharray="10 7"/>
+<polygon points="530,150 514,141 514,159" fill="var(--hot)"/>
+<g opacity=".35"><rect x="40" y="132" width="46" height="36" rx="6" fill="var(--cam)"/></g>
+<g opacity=".6"><rect x="190" y="132" width="46" height="36" rx="6" fill="var(--cam)"/></g>
+<rect x="340" y="132" width="46" height="36" rx="6" fill="var(--cam)"/>
+<text x="280" y="50" text-anchor="middle" font-size="15" font-weight="600">≈ 10 cm per second · constant height · phone flat</text>
+<text x="280" y="262" text-anchor="middle" font-size="13" class="mute">start 1 tray before the first one · stop 1 tray after the last one</text>
+</svg>
+<figcaption>Top view of one bench. A 60 cm tray should take about 6 seconds to pass under the phone. If you have the cart, put the phone on it instead of carrying it.</figcaption>
+</figure>
+<ul class="rules">
+<li><b>Landscape, 1080p at 60 fps</b> (or 4K at 30 fps). Higher frame rate gives less blur.</li>
+<li><b>Lock focus and exposure</b> before you start: press and hold on the tray until "AE/AF lock" appears.</li>
+<li><b>Slow and steady.</b> If the paused video looks blurry, go slower.</li>
+<li><b>Stabilisation on</b>, but no "action mode" or wide lens: they crop and bend the image.</li>
+<li><b>Say the bench number</b> out loud at the start, for example "bench 2, day 5". This is quicker than writing it down.</li>
+</ul>
+</div>
+</div></section>
+
+<section id="when" class="band"><div class="wrap">
+<h2><span class="n">7</span>When to shoot</h2>
+<p class="lead">Follow the same trays from sowing to first true leaf, at the same time every day (for example 10:00).</p>
+<figure>
+<svg viewBox="0 0 900 190" role="img" aria-labelledby="t-time" id="timeline"><title id="t-time">Timeline from day 0 to day 14: one photo per day, two per day from day 3 to day 8 when seedlings come up, hand counts on days 4, 7, 10 and 14</title></svg>
+<figcaption>Days 3 to 8 are when most seeds come up, so a second visit in the afternoon on those days is very useful. The exact days depend on the crop: start the second visit when you see the first sprout.</figcaption>
+</figure>
+<div class="ok"><b>Why follow the same trays every day?</b> The photos form a time series. A cell that has sprouted on day 6 must still be sprouted on day 7, so the later photos help us check the labels on the earlier ones, and the model learns how a cell changes over time.</div>
+</div></section>
+
+<section id="count" class="band"><div class="wrap">
+<h2><span class="n">8</span>Count by hand on some days</h2>
+<p class="lead">On days 4, 7, 10 and 14, count the sprouted cells in each tray by hand, row by row. These counts are the "true answers" we will measure the system against.</p>
+<div class="tbl"><table>
+<thead><tr><th>Tray</th><th>Day</th><th>Date · time</th><th>Row 1</th><th>Row 2</th><th>Row 3</th><th>…</th><th>Row 11</th><th>Total sprouted</th><th>Unsure</th><th>Counted by</th></tr></thead>
+<tbody>
+<tr><td>T03</td><td>7</td><td>28/12 · 10:05</td><td>18</td><td>19</td><td>20</td><td>…</td><td>17</td><td>196 / 220</td><td>4</td><td>A. B.</td></tr>
+<tr><td>T04</td><td>7</td><td>28/12 · 10:12</td><td>15</td><td>16</td><td>14</td><td>…</td><td>16</td><td>171 / 220</td><td>7</td><td>A. B.</td></tr>
+</tbody></table></div>
+<ul class="rules" style="margin-top:16px">
+<li><b>Count "sprouted" the same way every time.</b> Suggested rule: a cell counts as sprouted when you can see green or a hook-shaped stem above the soil. Write down "unsure" cells separately instead of guessing.</li>
+<li><b>Take the top-down photo before you count</b>, so your hands do not move anything.</li>
+<li><b>If the nursery does its own count</b>, write that number down too. It tells us how accurate the current manual method is.</li>
+</ul>
+</div></section>
+
+<section id="files" class="band"><div class="wrap">
+<h2><span class="n">9</span>Name and store the files</h2>
+<p class="lead">Rename files on the computer the same evening. A good name means nobody has to open the photo to know what it is.</p>
+<div class="fname" aria-label="Example file name">
+<span style="background:#dbeafe;color:#1e3a8a">T03</span>_<span style="background:#dcfce7;color:#14532d">tomato</span>_<span style="background:#fef3c7;color:#78350f">D07</span>_<span style="background:#fce7f3;color:#831843">2026-12-28</span>_<span style="background:#ede9fe;color:#4c1d95">1005</span>_<span style="background:#fee2e2;color:#7f1d1d">top</span>.jpg
+</div>
+<div class="legend">
+<span><i style="background:#93c5fd"></i>tray ID</span><span><i style="background:#86efac"></i>crop</span><span><i style="background:#fcd34d"></i>days since sowing</span><span><i style="background:#f9a8d4"></i>date (year-month-day)</span><span><i style="background:#c4b5fd"></i>time</span><span><i style="background:#fca5a5"></i>shot type (section 5)</span>
+</div>
+<div class="two" style="margin-top:22px">
+<div>
+<h3 style="margin-bottom:8px">Folder layout</h3>
+<pre>germination-dataset/
+├─ trays.csv            ← one line per tray (below)
+├─ counts.csv           ← the hand counts from section 8
+├─ raw/
+│  ├─ 2026-12-28/
+│  │  ├─ T03_tomato_D07_2026-12-28_1005_top.jpg
+│  │  ├─ T03_tomato_D07_2026-12-28_1005_tiltA.jpg
+│  │  ├─ T03_tomato_D07_2026-12-28_1006_close1.jpg
+│  │  ├─ B2_D07_2026-12-28_1030_vid.mp4
+│  │  └─ …
+│  └─ 2026-12-29/
+└─ notes.txt            ← anything unusual: rain, watering, a broken tray</pre>
+</div>
+<div>
+<h3 style="margin-bottom:8px">trays.csv</h3>
+<div class="tbl"><table>
+<thead><tr><th>tray</th><th>crop</th><th>variety</th><th>sown</th><th>grid</th><th>bench</th><th>notes</th></tr></thead>
+<tbody>
+<tr><td>T03</td><td>tomato</td><td>(name)</td><td>2026-12-21</td><td>11 × 20</td><td>B2</td><td>1 seed per cell</td></tr>
+<tr><td>T04</td><td>pepper</td><td>(name)</td><td>2026-12-21</td><td>11 × 20</td><td>B2</td><td></td></tr>
+<tr><td>T05</td><td>tomato</td><td>(name)</td><td>2026-12-23</td><td>11 × 20</td><td>B3</td><td>watered just before photo</td></tr>
+</tbody></table></div>
+</div>
+</div>
+<div class="note"><b>Never edit, crop or filter the original photos.</b> Keep the raw files untouched in <code>raw/</code>. All processing will be done by the software on copies.</div>
+</div></section>
+
+<section id="merge" class="band"><div class="wrap">
+<h2><span class="n">10</span>How our photos join the public datasets</h2>
+<p class="lead">You only take the photos. The software then cuts every tray into one small image per cell, and gives all sources the same labels, so they can be trained together.</p>
+<div class="tbl"><table>
+<thead><tr><th>Source</th><th>What we take from it</th><th>Its labels become</th></tr></thead>
+<tbody>
+<tr><td><b>Our photos</b></td><td>One image per cell, cut using the 4 markers and the 11 × 20 grid</td><td>We label each cell <b>empty</b>, <b>sprouted</b> or <b>unsure</b> (and the stage, if time allows)</td></tr>
+<tr><td>INRAE RGB-D (2025)</td><td>Colour image of each pot only (depth is dropped)</td><td>soil → <b>empty</b> · first appearance, cotyledons, first leaf → <b>sprouted</b></td></tr>
+<tr><td>Plant Methods (2020)</td><td>Pot crops from the 200-pot trays, and their day-to-day sequences</td><td>not germinated → <b>empty</b> · germinated → <b>sprouted</b></td></tr>
+<tr><td>Roboflow plug-tray</td><td>Seedling boxes, turned into per-cell labels</td><td>cell with a seedling box → <b>sprouted</b> · plug without one → <b>empty</b></td></tr>
+</tbody></table></div>
+<div class="ok"><b>The plan:</b> first train on the public datasets, then fine-tune on our photos, and always test on our photos only. Keep 2 of our trays completely out of training, so we can measure the real error on trays the model has never seen.</div>
+</div></section>
+
+<section id="check" class="band"><div class="wrap">
+<h2><span class="n">11</span>Checklist for each visit</h2>
+<p class="lead">Tick as you go. The ticks stay on this device until you press Reset.</p>
+<div class="check" id="checklist"></div>
+<button type="button" id="reset">Reset the checklist for the next visit</button>
+</div></section>
+</main>
+<footer><div class="wrap">Capture protocol v1 for the germination monitoring project (Club ISC). The drawings are diagrams, not real photos. Change the heights and times after the first test day if needed, then keep them fixed.</div></footer>
+
+<script>
+(function(){
+/* deterministic random */
+function rng(s){return function(){s=(s*16807)%2147483647;return (s-1)/2147483646}}
+/* draw a 20 x 11 foam tray, 400 x 220 units */
+function tray(seed){
+  const r=rng(seed*97+13);let o='<rect x="-6" y="-6" width="412" height="232" rx="6" fill="var(--foam)" stroke="var(--foamline)" stroke-width="2"/>';
+  for(let y=0;y<11;y++)for(let x=0;x<20;x++){
+    const cx=10+x*20,cy=10+y*20;
+    o+=`<circle cx="${cx}" cy="${cy}" r="7.5" fill="var(--soil)"/><circle cx="${cx-2}" cy="${cy+2}" r="1.6" fill="var(--perl)"/>`;
+    const v=r();
+    if(v<.72){const s=2.5+r()*3.5;o+=`<ellipse cx="${cx-s*.5}" cy="${cy}" rx="${s*.7}" ry="${s*.38}" fill="var(--sprout)" transform="rotate(${Math.round(r()*180)} ${cx} ${cy})"/><ellipse cx="${cx+s*.5}" cy="${cy}" rx="${s*.7}" ry="${s*.38}" fill="var(--sprout)" transform="rotate(${Math.round(r()*180)} ${cx} ${cy})"/>`}
+  }
+  return o;
+}
+function markers(){
+  const pos=[[-4,-4],[372,-4],[372,192],[-4,192]];
+  return pos.map((p,i)=>`<g transform="translate(${p[0]},${p[1]})"><rect width="32" height="32" fill="#111"/><rect x="5" y="5" width="22" height="22" fill="#fff"/><rect x="${5+(i%2)*11}" y="${5+(i>1?11:0)}" width="11" height="11" fill="#111"/><rect x="${16-(i%2)*11}" y="16" width="5.5" height="5.5" fill="#111"/></g>`).join('');
+}
+document.querySelectorAll('[data-tray]').forEach(g=>g.innerHTML=tray(+g.dataset.tray));
+document.querySelectorAll('[data-markers]').forEach(g=>g.innerHTML=markers());
+
+/* mistakes */
+const T=(extra,pre)=>`<svg viewBox="0 0 240 150" role="img"><rect width="240" height="150" rx="8" fill="#8a8f86"/>${pre||''}${extra}</svg>`;
+const base=(tf,s)=>`<g transform="${tf}">${tray(s)}${markers()}</g>`;
+const bad=[
+ ['Taken at an angle','Far cells look small and squashed, and the grid no longer lines up.','Fix: phone flat, check the level guide.',
+  T(`<g transform="translate(40,30) matrix(.4,0,-.12,.45,30,0)">${tray(5)}${markers()}</g>`)],
+ ['Tray cut off','A corner marker is missing, so the tray cannot be straightened.','Fix: raise the phone until all 4 markers show.',
+  T(base('translate(-40,10) scale(.72)',6))],
+ ['Too far away','Each cell is only a few pixels wide. Small sprouts disappear.','Fix: the tray should fill 80–90% of the screen.',
+  T(base('translate(80,48) scale(.2)',8))],
+ ['Sun spot or flash glare','The white foam burns out to pure white, and seedlings inside the spot are lost.','Fix: shoot in shade, flash off.',
+  T(`<ellipse cx="135" cy="70" rx="55" ry="38" fill="url(#gl)"/>`,`<defs><radialGradient id="gl"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset=".6" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>${base('translate(26,17) scale(.47)',9)}`)],
+ ['Your shadow on the tray','Half the tray is dark. The model sees two different trays.','Fix: stand so the light comes from the side or behind the tray.',
+  T(`<polygon points="0,0 150,0 70,150 0,150" fill="#000" opacity=".45"/>`,base('translate(26,17) scale(.47)',10))],
+ ['Blurry','Sprouts become green smudges and cannot be told apart.','Fix: tap to focus, hold still, zoom in to check.',
+  T('',`<defs><filter id="bl"><feGaussianBlur stdDeviation="2.4"/></filter></defs><g filter="url(#bl)">${base('translate(26,17) scale(.47)',12)}</g>`)],
+ ['Zoomed in or portrait mode','Digital zoom loses detail. Portrait mode blurs the edges of the tray on purpose.','Fix: main 1× lens, normal photo mode.',
+  T(base('translate(-120,-90) scale(1.1)',14))],
+ ['Hand, hose or tool in the photo','Cells under it are hidden and get the wrong label.','Fix: clear the tray before shooting.',
+  T(`<path d="M240 70 L150 78 Q130 82 132 95 Q134 106 150 104 L240 112 Z" fill="#d9a77f"/>`,base('translate(26,17) scale(.47)',15))]
+];
+document.getElementById('badgrid').innerHTML=bad.map(b=>`<figure>${b[3]}<h3>✕ ${b[0]}</h3><p>${b[1]}</p><p class="fix">${b[2]}</p></figure>`).join('');
+document.querySelectorAll('#badgrid svg').forEach((s,i)=>s.setAttribute('aria-label','Example of a bad photo: '+bad[i][0]));
+
+/* timeline */
+const tl=document.getElementById('timeline');let o='';
+const x0=40,w=820/14,y=95;
+o+=`<rect x="${x0+3*w-w/2}" y="30" width="${6*w}" height="122" rx="10" fill="var(--leafbg)"/>`;
+o+=`<text x="${x0+5.5*w}" y="47" text-anchor="middle" font-size="13" font-weight="600" class="leaf">seedlings coming up: 2 visits per day</text>`;
+o+=`<line x1="${x0}" y1="${y}" x2="${x0+14*w}" y2="${y}" stroke="var(--line)" stroke-width="4"/>`;
+for(let d=0;d<=14;d++){const cx=x0+d*w,two=d>=3&&d<=8,cnt=[4,7,10,14].includes(d);
+ o+=`<circle cx="${cx}" cy="${y}" r="9" fill="var(--leaf)"/>`;
+ if(two)o+=`<circle cx="${cx}" cy="${y+22}" r="6" fill="var(--leaf)" opacity=".6"/>`;
+ if(cnt)o+=`<rect x="${cx-9}" y="${y-40}" width="18" height="18" rx="4" fill="var(--hot)"/><text x="${cx}" y="${y-26}" text-anchor="middle" font-size="12" font-weight="800" style="fill:#fff">#</text>`;
+ o+=`<text x="${cx}" y="${y+50}" text-anchor="middle" font-size="13" font-weight="${d===0?800:400}">D${d}</text>`;}
+o+=`<text x="${x0}" y="${y+70}" font-size="12" class="mute">sowing</text>`;
+o+=`<text x="${x0+14*w}" y="${y+70}" text-anchor="end" font-size="12" class="mute">first true leaf</text>`;
+o+=`<g font-size="12"><circle cx="${x0+4}" cy="12" r="6" fill="var(--leaf)"/><text x="${x0+16}" y="16">morning photo</text><circle cx="${x0+140}" cy="12" r="5" fill="var(--leaf)" opacity=".6"/><text x="${x0+152}" y="16">afternoon photo</text><rect x="${x0+282}" y="4" width="15" height="15" rx="3" fill="var(--hot)"/><text x="${x0+304}" y="16">hand count (section 8)</text></g>`;
+tl.insertAdjacentHTML('beforeend',o);
+
+/* checklist */
+const groups=[
+ ['Before leaving',['Phone charged, lens wiped clean','Flash off, 1× lens, grid lines and level guide on','Tripod, tape measure, markers, tray tags, count sheet']],
+ ['For each tray',['Markers in the right corners and tag on the rim','Phone at the marked height, flat, over the middle','No sun spot, no shadow, nothing on the tray','A. Top-down photo, then zoom in to check it is sharp','B. Two tilted photos (one from each long side)','C. Close-ups of 2–3 doubtful cells']],
+ ['For each bench',['D. Video pass: focus locked, slow, bench number said out loud']],
+ ['Hand-count days only (4, 7, 10, 14)',['Count each row, write "unsure" cells separately']],
+ ['Same evening',['Copy the files by cable or Drive (not WhatsApp)','Rename the files and put them in raw/<date>/','Update counts.csv and notes.txt']]
+];
+const KEY='capture-checklist';let st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const cl=document.getElementById('checklist');let k=0,h='';
+groups.forEach(g=>{h+=`<h3>${g[0]}</h3>`;g[1].forEach(t=>{const id='c'+(k++);h+=`<label><input type="checkbox" data-k="${id}" ${st[id]?'checked':''}><span>${t.replace(/</g,'&lt;')}</span></label>`})});
+cl.innerHTML=h;
+cl.addEventListener('change',e=>{const i=e.target;if(!i.dataset.k)return;st[i.dataset.k]=i.checked;try{localStorage.setItem(KEY,JSON.stringify(st))}catch(_){}});
+document.getElementById('reset').onclick=()=>{st={};try{localStorage.removeItem(KEY)}catch(_){}cl.querySelectorAll('input').forEach(i=>i.checked=false)};
+})();
+</script>
+</body>
+</html>

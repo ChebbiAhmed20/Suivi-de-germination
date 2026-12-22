@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tray photos: picture guide</title>
+<meta name="claude:search" content="A simple printable picture guide for nursery staff on how to photograph seedling trays: big drawings with one short sentence each, showing phone height, a correct photo, eight mistakes to avoid and how to film a slow video along the bench.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfbf7,#0f1612);--card:light-dark(#ffffff,#16211a);--ink:light-dark(#17231a,#e8efe9);--mute:light-dark(#53625a,#a3b2a8);
+--line:light-dark(#dfe5dc,#2a3a2f);--leaf:light-dark(#2f7d3b,#6cc27a);--leafbg:light-dark(#e6f2e3,#1d3424);
+--hot:light-dark(#c2410c,#ff8a5c);--hotbg:light-dark(#fde8df,#3a2119);
+--foam:#f3f1ea;--foamline:#c9c3b4;--soil:#5b4030;--perl:#e9e4d8;--sprout:#4caf50;--cam:#1c2a21;--screen:#8a8f86}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.45 "Public Sans",system-ui,sans-serif}
+header{background:#1f4d2b;color:#fff;padding:clamp(22px,4vw,44px) max(5vw,16px)}
+header h1{margin:0;font-size:clamp(30px,5vw,46px);font-weight:800;line-height:1.05}
+header p{margin:10px 0 0;color:#d6e8d9;font-size:19px}
+main{max-width:1100px;margin:0 auto;padding:24px max(4vw,14px) 40px;display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
+.card{background:var(--card);border:3px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px;break-inside:avoid}
+.card.ok{border-color:var(--leaf)}
+.card.no{border-color:var(--hot)}
+.card svg{display:block;width:100%;height:auto;border-radius:10px}
+.cap{display:flex;gap:12px;align-items:flex-start;font-size:20px;font-weight:600;line-height:1.3}
+.badge{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:22px;color:#fff;background:var(--leaf)}
+.no .badge{background:var(--hot)}
+.step .badge{background:#1f4d2b}
+h2{grid-column:1/-1;margin:18px 0 0;font-size:26px;font-weight:800}
+h2:first-child{margin-top:0}
+svg text{font-family:"Public Sans",system-ui,sans-serif}
+@media print{body{background:#fff;font-size:14px}header{background:none;color:#000;padding:0 0 10px}header p{color:#333}main{grid-template-columns:repeat(3,1fr);gap:10px;padding:0}.cap{font-size:15px}.badge{width:30px;height:30px;font-size:17px;-webkit-print-color-adjust:exact;print-color-adjust:exact}.card{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header>
+<h1>How to photograph the trays</h1>
+<p>Look at the pictures. Do the same thing every time.</p>
+</header>
+<main id="m"></main>
+
+<script>
+(function(){
+function rng(s){return function(){s=(s*16807)%2147483647;return (s-1)/2147483646}}
+function tray(seed){
+  const r=rng(seed*97+13);let o='<rect x="-6" y="-6" width="412" height="232" rx="6" fill="var(--foam)" stroke="var(--foamline)" stroke-width="2"/>';
+  for(let y=0;y<11;y++)for(let x=0;x<20;x++){
+    const cx=10+x*20,cy=10+y*20;
+    o+=`<circle cx="${cx}" cy="${cy}" r="7.5" fill="var(--soil)"/><circle cx="${cx-2}" cy="${cy+2}" r="1.6" fill="var(--perl)"/>`;
+    if(r()<.72){const s=2.5+r()*3.5;o+=`<ellipse cx="${cx-s*.5}" cy="${cy}" rx="${s*.7}" ry="${s*.38}" fill="var(--sprout)" transform="rotate(${Math.round(r()*180)} ${cx} ${cy})"/><ellipse cx="${cx+s*.5}" cy="${cy}" rx="${s*.7}" ry="${s*.38}" fill="var(--sprout)" transform="rotate(${Math.round(r()*180)} ${cx} ${cy})"/>`}
+  }
+  return o;
+}
+function markers(){
+  return [[-4,-4],[372,-4],[372,192],[-4,192]].map((p,i)=>`<g transform="translate(${p[0]},${p[1]})"><rect width="32" height="32" fill="#111"/><rect x="5" y="5" width="22" height="22" fill="#fff"/><rect x="${5+(i%2)*11}" y="${5+(i>1?11:0)}" width="11" height="11" fill="#111"/><rect x="${16-(i%2)*11}" y="16" width="5.5" height="5.5" fill="#111"/></g>`).join('');
+}
+const tag=(x,y,s)=>`<g transform="translate(${x},${y}) scale(${s||1})"><rect x="-60" y="0" width="120" height="26" rx="4" fill="#fff" stroke="#333"/><text x="0" y="18" text-anchor="middle" font-size="14" font-weight="800" fill="#111">T03 · tomato</text></g>`;
+/* phone screen frame, 300 x 190 */
+const phone=(inner,defs)=>`<svg viewBox="0 0 300 190" role="img"><defs>${defs||''}<clipPath id="sc${++n}"><rect x="14" y="12" width="272" height="166" rx="6"/></clipPath></defs><rect x="2" y="2" width="296" height="186" rx="18" fill="var(--cam)"/><rect x="14" y="12" width="272" height="166" rx="6" fill="var(--screen)"/><g clip-path="url(#sc${n})">${inner}</g></svg>`;
+let n=0;
+const good=(s)=>`<g transform="translate(30,26) scale(.6)">${tray(s)}</g>`;
+const big=(s)=>`<g transform="translate(30,20) scale(.6)">${tray(s)}</g>`;
+const X=`<g transform="translate(250,40)"><circle r="22" fill="var(--hot)"/><path d="M-9-9L9 9M9-9L-9 9" stroke="#fff" stroke-width="5" stroke-linecap="round"/></g>`;
+const V=`<g transform="translate(250,40)"><circle r="22" fill="var(--leaf)"/><path d="M-10 0L-3 8L11-8" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+
+/* step pictures (plain svg, 300 x 190) */
+const S=(body)=>`<svg viewBox="0 0 300 190" role="img"><rect width="300" height="190" rx="10" fill="var(--leafbg)"/>${body}</svg>`;
+const pics={
+ markers:S(`<g transform="translate(40,28) scale(.55)">${tray(7)}</g>${tag(150,156,.8)}
+   <g fill="none" stroke="var(--hot)" stroke-width="3"><circle cx="47" cy="38" r="20"/><circle cx="253" cy="38" r="20"/><circle cx="47" cy="143" r="20"/><circle cx="253" cy="143" r="20"/></g>`),
+ height:S(`<line x1="20" y1="172" x2="280" y2="172" stroke="#999" stroke-width="3"/>
+   <rect x="70" y="138" width="160" height="8" fill="#999"/><rect x="85" y="124" width="130" height="14" rx="2" fill="var(--foam)" stroke="var(--foamline)"/>
+   <g fill="var(--sprout)"><circle cx="105" cy="122" r="3"/><circle cx="135" cy="121" r="4"/><circle cx="170" cy="122" r="3"/><circle cx="200" cy="121" r="4"/></g>
+   <polygon points="150,36 82,124 218,124" fill="var(--leaf)" opacity=".15"/>
+   <rect x="122" y="28" width="56" height="9" rx="3" fill="var(--cam)"/>
+   <rect x="178" y="22" width="70" height="6" fill="#888"/><line x1="248" y1="22" x2="248" y2="172" stroke="#888" stroke-width="5"/>
+   <rect x="242" y="80" width="12" height="7" fill="var(--hot)"/>
+   <line x1="40" y1="33" x2="40" y2="124" stroke="var(--hot)" stroke-width="3"/><polygon points="40,30 34,42 46,42" fill="var(--hot)"/><polygon points="40,127 34,115 46,115" fill="var(--hot)"/>
+   <text x="52" y="84" font-size="20" font-weight="800" fill="var(--hot)">60 cm</text>
+   <text x="150" y="20" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">phone flat</text>`),
+ time:S(`<g transform="translate(85,95)"><circle r="58" fill="#fff" stroke="var(--ink)" stroke-width="5"/>
+   ${Array.from({length:12},(_,i)=>`<line x1="0" y1="-50" x2="0" y2="-43" stroke="#333" stroke-width="3" transform="rotate(${i*30})"/>`).join('')}
+   <line x1="0" y1="0" x2="0" y2="-30" stroke="#111" stroke-width="6" stroke-linecap="round" transform="rotate(300)"/><line x1="0" y1="0" x2="0" y2="-44" stroke="#111" stroke-width="4" stroke-linecap="round"/><circle r="5" fill="#111"/></g>
+   <g transform="translate(170,38)"><rect width="110" height="114" rx="10" fill="#fff" stroke="var(--ink)" stroke-width="3"/><rect width="110" height="28" rx="10" fill="var(--hot)"/><rect y="18" width="110" height="10" fill="var(--hot)"/>
+   ${Array.from({length:14},(_,i)=>`<circle cx="${16+(i%5)*20}" cy="${46+Math.floor(i/5)*24}" r="7" fill="var(--leaf)"/>`).join('')}</g>
+   <text x="85" y="180" text-anchor="middle" font-size="16" font-weight="800" fill="var(--ink)">10:00</text><text x="225" y="174" text-anchor="middle" font-size="14" font-weight="800" fill="var(--ink)">every day</text>`),
+ video:S(`<rect x="10" y="60" width="280" height="80" rx="6" fill="#bbb"/>
+   <g transform="translate(18,72) scale(.205)">${tray(3)}</g><g transform="translate(110,72) scale(.205)">${tray(11)}</g><g transform="translate(202,72) scale(.205)">${tray(19)}</g>
+   <line x1="14" y1="100" x2="276" y2="100" stroke="var(--hot)" stroke-width="4" stroke-dasharray="10 7"/><polygon points="290,100 274,91 274,109" fill="var(--hot)"/>
+   <rect x="110" y="86" width="34" height="28" rx="5" fill="var(--cam)"/>
+   <text x="150" y="40" text-anchor="middle" font-size="18" font-weight="800" fill="var(--ink)">walk slowly →</text>
+   <text x="150" y="170" text-anchor="middle" font-size="14" fill="var(--ink)">phone flat, same height</text>`),
+ send:S(`<g transform="translate(40,40)"><rect width="56" height="96" rx="9" fill="var(--cam)"/><rect x="5" y="9" width="46" height="74" rx="3" fill="var(--screen)"/></g>
+   <path d="M100 88 H170" stroke="var(--leaf)" stroke-width="6"/><polygon points="182,88 166,78 166,98" fill="var(--leaf)"/>
+   <g transform="translate(190,48)"><rect width="90" height="62" rx="5" fill="var(--cam)"/><rect x="5" y="5" width="80" height="52" fill="var(--screen)"/><rect x="-8" y="62" width="106" height="8" rx="3" fill="#666"/></g>
+   <text x="150" y="160" text-anchor="middle" font-size="16" font-weight="800" fill="var(--ink)">cable or Google Drive</text>`),
+ whatsapp:S(`<g transform="translate(150,90)"><circle r="46" fill="#25a244"/><path d="M-20 26 L-26 40 L-10 33 Z" fill="#25a244"/><path d="M-16-8 Q-14-20-6-18 L0-8 Q-4-2 0 4 Q6 12 12 12 Q18 8 24 12 L22 22 Q4 26-10 10 Q-20-2-16-8Z" fill="#fff"/></g>
+   <g transform="translate(150,90)"><circle r="62" fill="none" stroke="var(--hot)" stroke-width="10"/><line x1="-44" y1="44" x2="44" y2="-44" stroke="var(--hot)" stroke-width="10"/></g>`)
+};
+const blurDef='<filter id="bl"><feGaussianBlur stdDeviation="2.6"/></filter>';
+const glareDef='<radialGradient id="gl"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>';
+
+const items=[
+ ['h','How to hold the phone'],
+ ['step','1','Hold the phone flat, 60 cm above the middle of the tray.',pics.height],
+ ['h','Good photo'],
+ ['ok','✓','The whole tray. Sharp.',phone(good(7))],
+ ['h','Bad photos: take them again'],
+ ['no','✗','Phone tilted.',phone(`<g transform="translate(60,26) matrix(.52,0,-.16,.56,40,0)">${tray(5)}</g>`)],
+ ['no','✗','Part of the tray is missing.',phone(`<g transform="translate(-40,10) scale(.85)">${tray(6)}</g>`)],
+ ['no','✗','Too far.',phone(`<g transform="translate(110,70) scale(.2)">${tray(8)}</g>`)],
+ ['no','✗','Sun spot or flash.',phone(big(9)+`<ellipse cx="150" cy="80" rx="72" ry="48" fill="url(#gl)"/>`,glareDef)],
+ ['no','✗','Your shadow on the tray.',phone(big(10)+`<polygon points="14,12 170,12 80,178 14,178" fill="#000" opacity=".45"/>`)],
+ ['no','✗','Blurry. Hold still.',phone(`<g filter="url(#bl)">${big(12)}</g>`,blurDef)],
+ ['no','✗','Hand or hose on the tray.',phone(big(15)+`<path d="M300 70 L170 80 Q146 84 148 100 Q150 114 170 112 L300 122 Z" fill="#d9a77f"/>`)],
+ ['no','✗','Zoom. Use normal 1× photo.',phone(`<g transform="translate(-150,-110) scale(1.4)">${tray(14)}</g>`)],
+ ['h','Take videos too'],
+ ['step','2','Video: walk slowly along the bench. Phone flat, same height.',pics.video]
+];
+document.getElementById('m').innerHTML=items.map(it=>{
+  if(it[0]==='h')return `<h2>${it[1]}</h2>`;
+  const cls=it[0]==='step'?'card step':'card '+it[0];
+  return `<div class="${cls}">${it[3].replace('role="img"',`role="img" aria-label="${it[2].replace(/"/g,'')}"`)}<div class="cap"><span class="badge">${it[1]}</span><span>${it[2]}</span></div></div>`;
+}).join('');
+})();
+</script>
+</body>
+</html>

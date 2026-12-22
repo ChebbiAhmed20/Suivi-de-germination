@@ -1,0 +1,22 @@
+# Public datasets collected (22/12/2026)
+
+All Roboflow sets are in YOLOv8 format (`images/` + `labels/` per split, `data.yaml`).
+
+| Folder | Source | Images | Labels | Use |
+|---|---|---|---|---|
+| `rf_broccoli_seedling_v1` | [eshu-broccoli/seedling](https://universe.roboflow.com/eshu-broccoli/seedling-f9rmf) · CC BY 4.0 | 768 close-ups, 512×512, no augmentation | boxes: seedling 2202, noseedling 149, twoseedling 89, weak 34, askew 14, processed 2 | **White tray**, top-down. Cell classifier (empty / sprouted). Older seedlings, few empty cells |
+| `rf_cabai_v3` | [new-workspace-cf1ly/dataset-cabai](https://universe.roboflow.com/new-workspace-cf1ly/dataset-cabai) · CC BY 4.0 | 335 whole trays, 416×416, no augmentation | boxes: Tidak Berkecambah (not germinated) 6456, Daun_Kotiledon (cotyledon) 3916, Berkecambah (germinated) 3583 | Chili in rockwool cubes, black tray, top-down. **Early stages incl. not-germinated**: best for stage labels |
+| `rf_plug_tray_v9` | [plug-finding](https://universe.roboflow.com/plug-finding/-sjumb/dataset/9) · CC BY 4.0 | 155 (67 originals + augmented copies) | boxes: seedling 14315, plug 9 | Black plug trays, phone photos. Seedling detector |
+| `rf_plant_trays_v1` | [miguel-espinosa/plant-project-trays](https://universe.roboflow.com/miguel-espinosa/plant-project-trays) · CC BY 4.0 | 841 (≈280 originals ×3 augmented), 960×540 | polygons: tray (1 per image) | Basil time-lapse. **Tray outline finder** (no corner markers) |
+| `kaggle_logiqs_plugs` | [Kaggle: Germination Seedling Detection](https://www.kaggle.com/datasets/jeroencrompvoets/germination-seedling-detection) · **CC BY-NC-SA 4.0** | 450 single-plug crops, 251×251 | Pascal VOC XML: Basil 3295, Nothing 10 | One plug with many seedlings, white perlite. Optional, cell-crop pre-training. Non-commercial only |
+
+## Common label mapping (planned)
+
+| Our class | broccoli | cabai | plug_tray |
+|---|---|---|---|
+| empty | noseedling | Tidak Berkecambah | — ("plug" boxes are whole trays, skipped) |
+| sprouted | seedling, twoseedling, weak, askew | Berkecambah, Daun_Kotiledon | seedling |
+
+## Still missing
+- INRAE RGB-D (doi:10.57745/AMFJTK): repository under maintenance on 22/12.
+- Our own white-foam tray photos (see `../03_collecte_photos/guide_simple`).

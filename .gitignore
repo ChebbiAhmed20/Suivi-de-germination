@@ -1,0 +1,25 @@
+# Datasets are too large for git and some licences forbid redistribution.
+# Download them again from the links in 04_donnees/README.md, then run
+# python 05_scripts/build_cell_dataset.py to rebuild 04_donnees/cells/.
+04_donnees/*/
+!04_donnees/revue_des_jeux_de_donnees/
+
+# Future raw photos and videos
+*.mp4
+*.mov
+
+# Python / ML outputs
+__pycache__/
+*.pyc
+.venv/
+venv/
+runs/
+*.pt
+*.onnx
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
