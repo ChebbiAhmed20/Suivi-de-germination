@@ -7,6 +7,12 @@ cell's score from 0 to 1. "Unsure" is NOT a trained class: it comes from
 thresholds on that score. Cells we label "unsure" in our own photos are
 written to a separate folder (holdout_unsure/) to help set the thresholds.
 
+Each crop shows the cell IN THE CENTRE plus a border of half a cell of its
+neighbours on every side (--pad 0.5), at 128 x 128 px. The label is about
+the centre cell only. The border lets the model see a leaf or root that
+leans into, or comes from, a neighbouring cell, and learn which cell the
+plant grows from.
+
 Output (ImageFolder layout, ready for PyTorch / Ultralytics "classify"):
 
     04_donnees/cells/
@@ -19,7 +25,7 @@ Output (ImageFolder layout, ready for PyTorch / Ultralytics "classify"):
 Run from the project folder:
 
     python 05_scripts/build_cell_dataset.py                 # default sources
-    python 05_scripts/build_cell_dataset.py --size 128      # bigger crops
+    python 05_scripts/build_cell_dataset.py --pad 0.15 --size 96   # old, tight crops
     python 05_scripts/build_cell_dataset.py --include-noncommercial
     python 05_scripts/build_cell_dataset.py --only rf_cabai_v3 own_white_foam
 
@@ -119,12 +125,13 @@ def read_yaml_names(path: Path) -> list[str]:
 
 
 def square_box(cx, cy, w, h, pad, W, H):
-    """Pixel box around a normalised YOLO box: padded, made square, clamped."""
+    """Square pixel box centred on a normalised YOLO box, with a border of
+    `pad` x the box size on every side. NOT clamped to the image: the cell
+    stays in the centre of the crop, and any part outside the photo is
+    filled with black (as for a cell at the edge of a real photo)."""
     side = max(w * W, h * H) * (1 + 2 * pad)
     x0, y0 = cx * W - side / 2, cy * H - side / 2
-    x1, y1 = x0 + side, y0 + side
-    return (max(0, round(x0)), max(0, round(y0)),
-            min(W, round(x1)), min(H, round(y1)))
+    return (round(x0), round(y0), round(x0 + side), round(y0 + side))
 
 
 def yolo_boxes(label_file: Path):
@@ -175,9 +182,9 @@ def crops_yolo_cells(src, args):
                     target = src["class_map"].get(orig)
                     if target is None:
                         continue
-                    box = square_box(cx, cy, w, h, args.pad, W, H)
-                    if box[2] - box[0] < args.min_px or box[3] - box[1] < args.min_px:
+                    if max(w * W, h * H) < args.min_px:          # the cell itself is too small
                         continue
+                    box = square_box(cx, cy, w, h, args.pad, W, H)
                     yield dict(split=split, cls=target, orig_class=orig,
                                orig_image=img_path.name, idx=i, box=box,
                                image=im.crop(box))
@@ -217,11 +224,12 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--out", default=str(DATA / "cells"), help="output folder")
-    ap.add_argument("--size", type=int, default=96, help="crop side in pixels")
-    ap.add_argument("--pad", type=float, default=0.15,
-                    help="context added around each box, as a fraction of its size")
-    ap.add_argument("--min-px", type=int, default=12,
-                    help="skip boxes smaller than this in the source image")
+    ap.add_argument("--size", type=int, default=128, help="crop side in pixels")
+    ap.add_argument("--pad", type=float, default=0.5,
+                    help="border added around each cell on every side, as a fraction of the cell "
+                         "size (0.5 = half a cell: the crop is 2 cells wide, the cell in the centre)")
+    ap.add_argument("--min-px", type=int, default=9,
+                    help="skip cells smaller than this (pixels, longest side) in the source image")
     ap.add_argument("--only", nargs="*", help="use only these source names")
     ap.add_argument("--include-noncommercial", action="store_true",
                     help="also use sources with a non-commercial licence")

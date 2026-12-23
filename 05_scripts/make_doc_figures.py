@@ -219,17 +219,17 @@ def crop_steps():
     im = Image.open(base / "images" / f"{stem}.jpg").convert("RGB"); W, H = im.size
     cid, nums = [b for b in yolo(base / "labels" / f"{stem}.txt") if b[0] == 3][0]
     x0, y0, x1, y1 = to_px(nums, W, H)
-    side = max(x1 - x0, y1 - y0) * 1.3
+    side = max(x1 - x0, y1 - y0) * 2.0          # half a cell of border on each side (--pad 0.5)
     cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
-    sq = (max(0, cx - side / 2), max(0, cy - side / 2), min(W, cx + side / 2), min(H, cy + side / 2))
+    sq = (cx - side / 2, cy - side / 2, cx + side / 2, cy + side / 2)
     a = im.copy(); d = ImageDraw.Draw(a)
     d.rectangle((x0, y0, x1, y1), outline=YEL, width=3)
     d.rectangle(sq, outline=RED, width=4)
-    crop = im.crop(sq).resize((96, 96), Image.BICUBIC).resize((288, 288), Image.NEAREST)
+    crop = im.crop(tuple(round(v) for v in sq)).resize((128, 128), Image.BICUBIC).resize((288, 288), Image.NEAREST)
     canvas = Image.new("RGB", (W + 40 + 288, max(H, 288)), "white")
     canvas.paste(a, (0, 0)); canvas.paste(crop, (W + 40, (H - 288) // 2))
     d = ImageDraw.Draw(canvas)
-    d.text((W + 40, (H - 288) // 2 - 30), "96 x 96 crop, saved as sprouted", font=F(18), fill=(20, 30, 24))
+    d.text((W + 40, (H - 288) // 2 - 30), "128 x 128 crop (cell + border), sprouted", font=F(18), fill=(20, 30, 24))
     save(canvas, "crop_steps.jpg")
 
 

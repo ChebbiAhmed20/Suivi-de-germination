@@ -82,7 +82,7 @@ The cell address is what makes day-to-day tracking possible: row 3, column 7 tod
 
 ## Step 4: cut one image per cell
 
-Each cell is cut out of the **full-resolution frame** with a small margin, and resized to a square (96 × 96 pixels by default).
+Each cell is cut out of the **full-resolution frame** with a border of half a cell on every side (so a leaf or root leaning in from or out to a neighbour is visible, and is counted for the cell it grows from), and resized to a square (128 × 128 pixels by default).
 
 ![Cells cut out of the tray](img/pipe_4_cells.jpg)
 
@@ -93,6 +93,8 @@ This is the main reason we work cell by cell. A YOLO detector shrinks the whole 
 Look at the top row: some "empty" cells show a leaf from the **next** cell leaning in. The classifier must learn to judge the **centre** of the cell, not its edges. Our own labelled photos will teach it that.
 
 ---
+
+**Cells cut by the photo edge.** If the tray is not fully in the picture, some cells are only partly visible. A cell with more than 3 % of its area outside the photo is marked **"cut"**: it is never scored or counted, the sprouting rate is computed on visible cells only, and the tray result is flagged "tray incomplete". With video, the best frame is the one where the whole tray is visible, so this should be rare.
 
 ## Step 5: score each cell, then apply thresholds
 
@@ -149,6 +151,6 @@ We will still train a whole-frame detector as a comparison, and keep whichever c
 | Model | Input | Output | Trained on |
 |---|---|---|---|
 | Tray finder | Whole frame | Tray outline (polygon) | plant-project-trays, then our photos |
-| Cell scorer | 96 × 96 cell image | sprouting score 0–1 (then thresholds) | `04_donnees/cells` (public), then our photos |
+| Cell scorer | 128 × 128 image: cell in the centre + half-cell border | sprouting score 0–1 (then thresholds) | `04_donnees/cells` (public), then our photos |
 
 Both will be exported to the NCNN format to run on the Raspberry Pi 5 without a graphics card.

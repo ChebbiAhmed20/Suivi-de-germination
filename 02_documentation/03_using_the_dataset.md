@@ -37,13 +37,13 @@ Ultralytics installs PyTorch and OpenCV with it. A graphics card (GPU) makes tra
 `04_donnees/cells` already has the layout that YOLO's classify mode expects (`train/`, `val/`, `test/`, one folder per class).
 
 ```powershell
-yolo classify train data=04_donnees/cells model=yolo11n-cls.pt imgsz=96 epochs=50 batch=128
+yolo classify train data=04_donnees/cells model=yolo11n-cls.pt imgsz=128 epochs=50 batch=128
 ```
 
 | Setting | Why |
 |---|---|
 | `yolo11n-cls.pt` | The smallest ("nano") classifier, pre-trained on ImageNet. Small enough for the Pi. Newer versions (e.g. YOLO26) can replace it later |
-| `imgsz=96` | Same size as our crops |
+| `imgsz=128` | Same size as our crops (cell in the centre + border) |
 | `epochs=50` | Starting point; stop earlier if the validation score stops improving |
 
 Results go to `runs/classify/train/`: the best model is `weights/best.pt`, and the folder also has the accuracy curves and a confusion matrix.
@@ -138,7 +138,7 @@ This is the step that will make the biggest difference.
 7. **Fine-tune** the model from step 1 on the new data instead of starting from zero:
 
    ```powershell
-   yolo classify train data=04_donnees/cells model=runs/classify/train/weights/best.pt imgsz=96 epochs=30
+   yolo classify train data=04_donnees/cells model=runs/classify/train/weights/best.pt imgsz=128 epochs=30
    ```
 
 Once we have enough of our own photos (a few thousand cells), also try training **only** on our data and compare: sometimes the public data stops helping.
@@ -195,7 +195,7 @@ The hand counts on days 4, 7, 10 and 14 from the capture protocol are the refere
 Export both models to NCNN, the fastest format on the Pi's processor:
 
 ```powershell
-yolo export model=runs/classify/train/weights/best.pt format=ncnn imgsz=96
+yolo export model=runs/classify/train/weights/best.pt format=ncnn imgsz=128
 yolo export model=runs/segment/train/weights/best.pt format=ncnn imgsz=640
 ```
 

@@ -102,11 +102,13 @@ The model is trained on **two classes only** (empty, sprouted) and outputs a sco
 For every labelled box:
 
 1. Take the box (yellow).
-2. Make it square and add 15 % margin on each side (red), so the classifier sees a little context around the cell.
-3. Cut it out and resize it to 96 × 96 pixels.
+2. Make it square and add **half a cell of border on each side** (red): the crop is two cells wide, with the cell in the centre and part of its neighbours around it. Where the photo ends, the border is filled with black.
+3. Cut it out and resize it to 128 × 128 pixels.
+
+**Why the border:** a leaf or a root often leans into the next cell. With the border, the model sees the whole plant and learns to answer only for the **centre** cell: "does a plant grow from this cell's seed?". The label is always about the centre cell.
 4. Save it in the folder of its class, in the same split (train / val / test) as its source image.
 
-![From a labelled box to a 96 x 96 cell image](img/crop_steps.jpg)
+![From a labelled box to a 128 x 128 cell image with its border](img/crop_steps.jpg)
 
 *Real example from the broccoli set.*
 
@@ -129,13 +131,13 @@ We checked random crops from every source before accepting the result.
 
 ## 5. The result
 
-About **32,000 cell images**, 96 × 96 pixels:
+About **32,000 cell images**, 128 × 128 pixels (cell in the centre + border):
 
 | Split | empty | sprouted | total |
 |---|---|---|---|
-| train | 4,541 | 20,610 | 25,151 |
-| val | 1,306 | 3,070 | 4,376 |
-| test | 924 | 1,723 | 2,647 |
+| train | 4,553 | 20,697 | 25,250 |
+| val | 1,306 | 3,073 | 4,379 |
+| test | 927 | 1,723 | 2,650 |
 
 ![Cell crops per source](img/counts_chart.png)
 
@@ -145,8 +147,8 @@ Random examples from each source and class:
 
 **What the chart shows:**
 
-- **Unbalanced:** about 4.5 sprouted images for each empty one in training. Most of the extra sprouted images come from the plug-tray set (14,234), which is only 67 real photos with flipped copies.
-- **Empty cells come almost only from Cabai** (6,540 of 6,771). So the model's idea of "empty" will at first be "a rockwool cube with nothing on it", not "white foam with dark soil". Our own photos must fix that.
+- **Unbalanced:** about 4.5 sprouted images for each empty one in training. Most of the extra sprouted images come from the plug-tray set (14,321), which is only 67 real photos with flipped copies.
+- **Empty cells come almost only from Cabai** (6,555 of 6,786). So the model's idea of "empty" will at first be "a rockwool cube with nothing on it", not "white foam with dark soil". Our own photos must fix that.
 - **Very different looks:** rockwool cubes, dark soil in white trays, white perlite in black trays. That variety helps the model generalise, but none of it is our exact tray.
 
 ---

@@ -27,6 +27,7 @@ The goal is to know, every day and for every order, **how many cells have sprout
 | [`03_collecte_photos/`](03_collecte_photos/) | How to take the photos and videos: full protocol + simple picture guide for the operator (open the `index.html` files in a browser) | [Picture guide](03_collecte_photos/guide_simple/index.html) |
 | [`04_donnees/`](04_donnees/) | Public datasets, the per-cell dataset `cells/`, and the dataset review page | [Datasets README](04_donnees/README.md) |
 | [`05_scripts/`](05_scripts/) | Python scripts: build the per-cell dataset, make the doc figures | — |
+| [`06_modele/`](06_modele/) | The model, version by version. **V0** (click corners, typed grid, green score) is done | [V0](06_modele/v0/README.md) |
 
 ## Documentation
 
@@ -37,16 +38,18 @@ The goal is to know, every day and for every order, **how many cells have sprout
 
 ## Common commands
 
-Run from this folder (needs Python and Pillow: `pip install pillow`):
+Run from this folder (needs Python, Pillow and numpy: `pip install pillow numpy`):
 
 ```powershell
 python 05_scripts/build_cell_dataset.py --include-noncommercial
 python 05_scripts/make_doc_figures.py
+python 06_modele/v0/tray_v0.py photo.jpg --rows 11 --cols 20
 ```
 
-The first rebuilds `04_donnees/cells/` from the public datasets (about 45 s). The second rebuilds the figures in `02_documentation/img/`.
+The first rebuilds `04_donnees/cells/` from the public datasets (about 45 s). The second rebuilds the figures in `02_documentation/img/`. The third runs model V0 on a photo: click the 4 tray corners, get the grid and a score per cell.
 
-## Status (22/12/2026)
+## Status (23/12/2026)
 
 - Done: specification v1.1, photo protocol and picture guide, 5 public datasets downloaded, per-cell dataset (~32,000 images), documentation.
-- Next: start the photo series on our own trays; build model version V0; agree the result format and API with the website team.
+- Model V0 built and tested on public trays (green score: AUC 0.99 when leaves are visible, 0.60 at early sprouting).
+- Next: test V0 on our own trays; build V1 (automatic grid); agree the result format and API with the website team.

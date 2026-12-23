@@ -104,7 +104,7 @@ Dans la section germination d'une pépinière, chaque commande client correspond
 | **Score de levée** | Nombre **p entre 0 et 1** donné par le modèle pour chaque alvéole : proche de 0 = vide, proche de 1 = levée |
 | **État d'une alvéole** | Déduit du score par deux seuils (valeurs de départ, à régler sur nos photos) : **vide** si p < 0,30 ; **levée** si p > 0,70 ; **incertaine** entre les deux (envoyée à un humain) |
 | **Commande** | Ensemble de plateaux d'une même culture pour un client, avec une date de semis et une date de livraison |
-| **Plantule levée** | Pousse visible au-dessus du substrat ; seuil exact à fixer en équipe (pousse visible, cotylédons ouverts ou taille minimale en mm) |
+| **Alvéole levée** | La graine a germé : **une racine visible suffit** (pointe blanche sortie de la graine), même sans pousse verte. Une pousse ou des feuilles visibles comptent aussi. Conséquence : la caméra doit voir la racine (≥ 100 px par alvéole sur l'image) et le modèle doit l'apprendre ; un score de couleur verte ne suffit pas |
 | **Taux de levée** | Plantules levées ÷ alvéoles semées, en % |
 | **Scan** | Un passage de la caméra sur un plateau à une date et une heure données |
 | **Image signalée** | Image conservée car le modèle doute ou détecte une anomalie |
@@ -145,11 +145,15 @@ Dans la section germination d'une pépinière, chaque commande client correspond
 
 | ID | Exigence | Priorité |
 |---|---|---|
+| VIS-00 | **Calibrer la caméra une fois** : la caméra est fixée sur le bras du chariot et regarde les plateaux **en biais**. Son angle et la déformation de l'objectif sont mesurés avec un damier imprimé posé à plat sur la table ; toutes les images sont ensuite corrigées de la même façon. À refaire seulement si le bras est déplacé | P1 |
 | VIS-01 | Trouver le contour du plateau **sans marqueurs** (modèle de segmentation) et redresser l'image (correction de perspective) | P1 |
 | VIS-02 | **Compter automatiquement les lignes et les colonnes** du plateau redressé (les alvéoles se répètent à intervalle régulier : mesure de cet intervalle), puis découper la grille. Si le comptage n'est pas fiable (plateau très feuillu, image floue), l'image est signalée | P1 |
 | VIS-03 | **Donner un score de levée p (0 à 1)** à chaque alvéole à partir de son image découpée en pleine résolution, quelle que soit la culture | P1 |
 | VIS-03b | Déduire l'état (vide / levée / incertaine) du score par deux seuils réglables sans réentraîner le modèle | P1 |
-| VIS-04 | Produire pour chaque plateau : grille détectée (lignes × colonnes), nombre d'alvéoles levées, vides et incertaines, somme des scores (comptage attendu), score et état de chaque alvéole | P1 |
+| VIS-03c | **Alvéoles coupées** : une alvéole dont une partie sort de l'image (plus de 3 % de sa surface) est marquée « coupée » : elle n'est **jamais notée ni comptée**, le taux de levée est calculé sur les alvéoles visibles, et le résultat est signalé « plateau incomplet ». En vidéo, on garde de préférence l'image où le plateau est entier | P1 |
+| VIS-03d | **Tolérance autour de l'alvéole** : chaque alvéole est jugée sur une image qui la montre **au centre avec une demi-alvéole de bordure** (les voisines). Le modèle répond seulement pour l'alvéole du centre : une feuille ou une racine qui penche vers la voisine est comptée pour l'alvéole d'où elle sort | P1 |
+| VIS-06 | **Séparer des plateaux qui se touchent** : **reporté**. Pour l'instant, des plateaux côte à côte peuvent être traités comme une seule zone ; la priorité est le comptage vides / levées | P3 |
+| VIS-04 | Produire pour chaque plateau : grille détectée (lignes × colonnes), nombre d'alvéoles levées, vides, incertaines et coupées, somme des scores (comptage attendu), score et état de chaque alvéole | P1 |
 | VIS-05 | Appliquer la règle temporelle : une alvéole levée la veille reste levée ; une forte baisse de score (ex. 0,95 → 0,10) est signalée pour vérification | P1 |
 | VIS-05b | Entraîner un détecteur YOLO sur l'image entière comme **méthode de comparaison** ; garder la méthode la plus précise sur nos plateaux | P2 |
 | VIS-06 | Signaler les cas douteux (confiance faible, plateau mal cadré, flou) et garder l'image | P1 |
@@ -323,7 +327,7 @@ Le flux : la caméra filme, le Pi trouve le plateau, choisit la meilleure image,
 | **Traitement d'image** | OpenCV | PlantCV, scikit-image | Redressement du plateau, découpage en grille, flou, couleur |
 | **Baseline sans IA** | OpenCV + seuillage couleur (indice d'excès de vert ExG) | PlantCV | Premier compteur simple pour avoir une référence avant le deep learning |
 | **Détection du plateau** | Ultralytics YOLO segmentation (taille n : `yolo11n-seg` ou plus récent) | — | Trouve le contour du plateau sans marqueurs |
-| **Score des alvéoles** | Classifieur à 2 classes (vide / levée) dont la probabilité « levée » sert de score 0–1 : Ultralytics YOLO classification (`yolo11n-cls`), images 96 × 96 | MobileNetV3 (PyTorch) | Petit, rapide sur le Pi ; MobileNet si la licence AGPL d'Ultralytics pose problème |
+| **Score des alvéoles** | Classifieur à 2 classes (vide / levée) dont la probabilité « levée » sert de score 0–1 : Ultralytics YOLO classification (`yolo11n-cls`), images 128 × 128 : l'alvéole au centre + une demi-alvéole de bordure (VIS-03d) | MobileNetV3 (PyTorch) | Petit, rapide sur le Pi ; MobileNet si la licence AGPL d'Ultralytics pose problème |
 | **Grille automatique** | OpenCV + NumPy : profil d'intensité ou autocorrélation du plateau redressé → espacement des alvéoles → lignes × colonnes | Détection des trous ronds (HoughCircles) | Fonctionne quel que soit le nombre d'alvéoles |
 | **Détecteur de comparaison** | Ultralytics YOLO détection (taille n) sur l'image entière | RT-DETR | Seulement pour comparer avec la méthode par alvéole (VIS-05b) |
 | **Entraînement** | PyTorch + Google Colab / Kaggle (GPU gratuit) | PC avec GPU du club | Pas besoin d'acheter un GPU au début |
@@ -370,6 +374,8 @@ Le flux : la caméra filme, le Pi trouve le plateau, choisit la meilleure image,
   "count": 187,
   "empty_cells": 28,
   "unsure_cells": 5,
+  "cut_cells": 0,
+  "visible_cells": 220,
   "emergence_rate": 0.850,
   "expected_count": 189.4,
   "thresholds": {"empty": 0.30, "sprouted": 0.70},
@@ -392,7 +398,7 @@ Le flux : la caméra filme, le Pi trouve le plateau, choisit la meilleure image,
 | `orders` | id, client, crop_id, date de semis, date prévue, statut | Commandes |
 | `trays` | id, order_id, tray_type_id, code QR, alvéoles semées | Plateaux physiques |
 | `scans` | id, tray_id, horodatage, jour de croissance, count, confidence, model_version, device_id | Un résultat par passage |
-| `cell_results` | scan_id, ligne, colonne, score (0–1), état (vide / levée / incertaine) | Détail par alvéole (**obligatoire** : sert à la règle temporelle VIS-05) |
+| `cell_results` | scan_id, ligne, colonne, score (0–1, vide si coupée), état (vide / levée / incertaine / coupée) | Détail par alvéole (**obligatoire** : sert à la règle temporelle VIS-05) |
 | `flagged_frames` | id, scan_id, chemin de l'image, raison, statut de validation | Images à vérifier |
 | `corrections` | id, scan_id, utilisateur, ancien / nouveau comptage, date | Traçabilité des corrections |
 | `alerts` | id, order_id, type, message, canal, date d'envoi | Historique des alertes |
@@ -482,6 +488,8 @@ Chaque étape se termine par une revue courte : résultat mesuré contre la cibl
 | Risque | Impact | Parade |
 |---|---|---|
 | **Plantules trop petites à J+1 / J+2 pour être vues** | Comptage faux au début | Mesurer la résolution nécessaire ; viser la précision à partir de J+2 ou J+3 |
+| **Caméra en biais (bras du chariot)** | Fond des alvéoles caché par les parois, feuilles qui semblent dans l'alvéole voisine, racines invisibles côté éloigné | Calibration une fois (VIS-00), grille au niveau du substrat, bordure autour de chaque alvéole (VIS-03d), angle le plus faible possible (≤ 20–30°) |
+| **Plateaux qui se touchent vus comme un seul** | Grille décalée au niveau de l'écart entre deux plateaux | Accepté pour l'instant (VIS-06 reporté) ; à surveiller sur nos photos |
 | **Feuilles qui se chevauchent dans les plateaux denses** | Sous-comptage | Raisonner par alvéole (levée oui/non) plutôt que par plante |
 | **Lumière variable en serre** | Baisse de précision | Éclairage d'appoint, augmentation de données, images variées à l'entraînement |
 | **Plateaux du club différents de ceux de la pépinière** | Modèle qui ne se transfère pas | Copier exactement plateau, substrat et culture ; ré-entraîner sur données réelles |
@@ -599,6 +607,7 @@ Une réunion a lieu à la fin de chaque étape. Chaque membre remplit un rapport
 - ~~Y a-t-il du Wi-Fi dans la section germination ?~~ → **Non**, mais une connexion existe : routeur 4G.
 - ~~Quel type de plateau pour commencer ?~~ → **Polystyrène blanc, alvéoles rondes.** Le nombre d'alvéoles **varie** : la grille est trouvée **automatiquement** (option B retenue).
 - ~~Quelle culture ?~~ → **Elle varie.** Le modèle ne reconnaît pas l'espèce, il donne seulement un score de levée.
+- ~~Quelle définition de « levée » ?~~ → **Une racine visible suffit** (voir 2.3). Les alvéoles « racine seule » sont annotées « levée ».
 - ~~Combien de classes ?~~ → **Un score 0–1** (modèle à 2 classes) ; « incertaine » vient des seuils, pas de l'annotation.
 - ~~Quel rôle pour le Raspberry Pi ?~~ → **IA et serveur à la fois** ; l'ESP32 fait le contrôle.
 
@@ -609,7 +618,7 @@ Une réunion a lieu à la fin de chaque étape. Chaque membre remplit un rapport
 
 1. Quelles cultures et quelles tailles de plateau mettre dans les photos de test ? *(en avoir plusieurs, pour que le modèle et la grille automatique soient testés sur la variété réelle)*
 2. Valeurs des deux seuils du score (départ : 0,30 et 0,70) : à régler sur nos photos annotées
-3. Quelle définition exacte de « levée » ? (proposition : tissu vert ou crosse visible au-dessus du substrat)
+3. Résolution des photos : vérifier sur nos plateaux qu'une racine est visible à ≥ 100 px par alvéole (sinon photographier plus près ou par moitié de plateau)
 4. Latence acceptable entre le passage du téléphone / chariot et le résultat ? (à mesurer en phase 1)
 
 **Ouverts, mais pas prioritaires :**
@@ -643,7 +652,7 @@ Une réunion a lieu à la fin de chaque étape. Chaque membre remplit un rapport
 | Protocole de capture | Version détaillée (matériel, hauteur, cadrage, vidéo, planning, comptages manuels, nommage) | `03_collecte_photos/protocole_detaille/index.html` |
 | Guide photo illustré | Version simple en images pour l'opérateur : tenue du téléphone, bonne photo, 8 erreurs, vidéo | `03_collecte_photos/guide_simple/index.html` |
 | Jeux publics téléchargés | 5 jeux : brocoli (plateau blanc), Cabai (stades précoces), plug-tray, plant-project-trays (contours), Kaggle (licence NC) | `04_donnees/` + `04_donnees/README.md` |
-| Jeu par alvéole | ≈ 32 000 images 96 × 96 (train : 4 541 vides / 20 610 levées ; val : 1 306 / 3 070 ; test : 924 / 1 723) | `04_donnees/cells/`, script `05_scripts/build_cell_dataset.py` |
+| Jeu par alvéole | ≈ 32 000 images 128 × 128, alvéole au centre + bordure (train : 4 553 vides / 20 697 levées ; val : 1 306 / 3 073 ; test : 927 / 1 723) | `04_donnees/cells/`, script `05_scripts/build_cell_dataset.py` |
 | Documentation technique | Fonctionnement du modèle, préparation des données, utilisation du jeu | `02_documentation/01_model_pipeline.md`, `02_documentation/02_dataset_preparation.md`, `02_documentation/03_using_the_dataset.md` |
 
 ### 14.2 Jeux publics : bilan

@@ -56,7 +56,24 @@ Each version adds **one** new piece on a version that already works.
 
 Every version writes its results **in the contract format**, from V0 onwards, so the website can show them.
 
+### The real camera setup: steps of the geometry
+
+On the cart the camera sits on an arm, above and to the side of the trays: it looks at them **at an angle**, not straight down. The processing therefore follows these steps:
+
+| Step | What | Where it is built |
+|---|---|---|
+| **1. Measure the camera angle** | The camera is fixed on its arm, so its angle does not change. It is measured **once** by photographing a printed checkerboard laid flat on the bench (this also corrects lens distortion). Every photo is then corrected the same way. Measured again only if the arm is moved | V0/V1 |
+| **2. Separate touching trays** | **Postponed.** For now, trays that touch can be treated as one area: the goal of this phase is counting empty and sprouted cells. In V0 you click only the tray you want. Risk to watch: if the gap between two trays breaks the regular cell spacing, the automatic grid (V1) may shift there | Later |
+| **3. Corners and grid** | Find the tray corners, straighten, place the grid at the level of the **substrate** (at an angle, the bottom of a cell is offset from its top edge) | V0 → V2 |
+| **4. Cells with a tolerance** | Each cell is judged on an image that shows it **in the centre plus half a cell of its neighbours on every side**. The model answers only for the centre cell: "does a plant grow from **this** cell's seed?". A leaf or root that leans into the next cell is then counted for the cell it comes from, and not lost | V3 (the dataset already uses these crops) |
+
+**Rule for every version — cut cells:** a cell partly outside the photo (more than 3 % of its area) is marked **"cut"**. It is never scored or counted; the sprouting rate uses visible cells only, and the result is flagged "tray incomplete". Built in V0 (you click the tray corner in a grey margin outside the photo); V2 must do it from the detected tray outline; V4 should prefer the frame where the whole tray is visible.
+
 ### V0: the skeleton (no AI)
+
+**Scope:** V0 is about the **geometry** (tray corners, straightening, grid, cut cells, result format). Its green score is only a placeholder and a baseline: it cannot see roots.
+
+**Status:** built, including cut-cell handling — code, examples and results in [06_modele/v0](../06_modele/v0/README.md). Still to do: test on our own trays.
 
 | | |
 |---|---|
@@ -90,7 +107,7 @@ Every version writes its results **in the contract format**, from V0 onwards, so
 | | |
 |---|---|
 | **Goal** | Replace the green score with a more reliable trained model |
-| **How** | 1. Train the 2-class classifier (empty / sprouted) on `04_donnees/cells`. 2. Fine-tune it on cells from our photos. 3. Its "sprouted" probability is the score 0–1. 4. Set the two thresholds on our validation photos |
+| **How** | 1. Train the 2-class classifier (empty / sprouted) on `04_donnees/cells` (each crop = the cell in the centre + half a cell of border, so leaning leaves and roots are seen and attributed to their own cell). 2. Fine-tune it on cells from our photos. 3. Its "sprouted" probability is the score 0–1. 4. Set the two thresholds on our validation photos |
 | **Needs** | Our photos labelled per cell (empty / sprouted); 2 whole trays kept aside for the test |
 | **Done when** | Beats the V0 green score on the test trays; ≥ 95 % of empty and of sprouted cells recognised; ≤ 5 % of cells "unsure" |
 
@@ -208,6 +225,6 @@ The simulator must produce data that looks real:
 |---|---|
 | Threshold values (start 0.30 / 0.70) | V3, settings screen |
 | Tray sizes and crops in the test photos | V1, V3 |
-| Definition of "sprouted" | Labelling for V3 |
+| ~~Definition of "sprouted"~~ → **decided: a visible root is enough** | Labelling for V3 (root-only cells = sprouted); photos must show roots (≥ 100 px per cell) |
 | How trays are identified (QR, label, wheel encoders) | Order management screen, later versions |
 | Raspberry Pi on the cart or fixed | V5, where the website is served |
