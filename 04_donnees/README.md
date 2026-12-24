@@ -3,10 +3,12 @@
 | In this folder | Content | In git? |
 |---|---|---|
 | `tray_groups.csv`, `label_review.csv` | Our corrections of the public data | Yes |
+| `tray_grids.csv` | True corners and rows × columns of 638 trays, made by `05_scripts/build_tray_grids.py` | Yes |
 | `revue_des_jeux_de_donnees/` | Review page of the public datasets (open `index.html`) | Yes |
 | `rf_*`, `kaggle_logiqs_plugs/` | The public datasets, to download from the links below | No |
 | `cells/` | One image per cell, made by `05_scripts/build_cell_dataset.py` | No |
 | `cells_grid/` | The same cells cut like a real grid, made by `05_scripts/build_grid_crops.py` | No |
+| `v2_cells/`, `v2_trays/` | Training pictures of V2, made by `06_modele/v2/build_v2_data.py` | No |
 | `own_white_foam/`, `photos_brutes/` | Our own photos (not there yet) | No |
 
 ## Public datasets collected (22/12/2026)
@@ -30,7 +32,7 @@ All Roboflow sets are in YOLOv8 format (`images/` + `labels/` per split, `data.y
 
 ## Our corrections (24/12/2026)
 
-- `tray_groups.csv`: which photos show the same tray, and the split of each tray.
+- `tray_groups.csv`: which photos show the same tray, and the split of each tray. `no_tray` = 28 photos of loose cubes without a tray, left out of all training and tests.
 - `label_review.csv`: 21,862 labels checked by eye (empty / sprouted / unsure / skip = left out).
 
 `05_scripts/build_cell_dataset.py` applies both. `05_scripts/build_grid_crops.py` then cuts the same cells again like a real grid does, into `cells_grid/`. Details in [doc 02](../02_documentation/02_dataset_preparation.md), section 4.

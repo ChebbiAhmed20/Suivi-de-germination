@@ -441,6 +441,8 @@ cart/
   05_scripts/                       # préparation des données, figures
   06_modele/                        # le modèle, version par version
     v0/                             # géométrie + score de vert (sans IA)
+    v1/                             # grille automatique
+    v2/                             # plateau automatique, chaîne complète
     v3/                             # classifieur d'alvéoles entraîné
 ```
 
@@ -656,10 +658,12 @@ Une réunion a lieu à la fin de chaque étape. Chaque membre remplit un rapport
 | Protocole de capture | Version détaillée (matériel, hauteur, cadrage, vidéo, planning, comptages manuels, nommage) | `03_collecte_photos/protocole_detaille/index.html` |
 | Guide photo illustré | Version simple en images pour l'opérateur : tenue du téléphone, bonne photo, 8 erreurs, vidéo | `03_collecte_photos/guide_simple/index.html` |
 | Jeux publics téléchargés | 5 jeux : brocoli (plateau blanc), Cabai (stades précoces), plug-tray, plant-project-trays (contours), Kaggle (licence NC) | `04_donnees/` + `04_donnees/README.md` |
-| Jeu par alvéole | ≈ 18 000 images 128 × 128, alvéole au centre + bordure (train : 3 408 vides / 8 333 levées ; val : 1 432 / 707 ; test : 1 224 / 2 899), séparées par plateau, plus 3 520 « incertaines » à part | `04_donnees/cells/`, script `05_scripts/build_cell_dataset.py` |
+| Jeu par alvéole | ≈ 16 900 images 128 × 128, alvéole au centre + bordure (train : 3 408 vides / 8 266 levées ; val : 555 / 551 ; test : 1 223 / 2 872), séparées par plateau, plus 3 144 « incertaines » à part | `04_donnees/cells/`, script `05_scripts/build_cell_dataset.py` |
 | Documentation technique | Fonctionnement du modèle, préparation des données, utilisation du jeu | `02_documentation/01_model_pipeline.md`, `02_documentation/02_dataset_preparation.md`, `02_documentation/03_using_the_dataset.md` |
 | Modèle V0 | Coins cliqués, grille saisie, score de vert par alvéole (sans IA) ; testé sur des plateaux publics | `06_modele/v0/` |
-| Modèle V3 | Classifieur d'alvéoles entraîné deux fois sur les données publiques. Sur 1 501 alvéoles de test Cabai découpées comme une vraie grille : 84 à 89 % des levées et 91 à 92 % des vides reconnues (objectif : 95 %). **Pas encore testé sur nos plateaux** | `06_modele/v3/` |
+| Modèle V3 | Classifieur d'alvéoles entraîné trois fois sur les données publiques. Sur 1 473 alvéoles de test Cabai découpées comme une vraie grille : 86 à 88 % des levées et 97 % des vides reconnues (objectif : 95 %). **Pas encore testé sur nos plateaux** | `06_modele/v3/` |
+| Modèle V1 | Grille automatique : hors photos fisheye, 71 plateaux de test justes sur 79, 8 « non trouvée », 0 fausse (coins exacts) | `06_modele/v1/` |
+| Modèle V2 | Plateau automatique, chaîne complète sans clic : objectif normal : 77 plateaux de test justes sur 79, 2 refusés, 0 faux ; fisheye : 36 sur 44, 7 refusés, 1 faux | `06_modele/v2/` |
 
 ### 14.2 Jeux publics : bilan
 
@@ -682,8 +686,8 @@ Une réunion a lieu à la fin de chaque étape. Chaque membre remplit un rapport
 |---|---|---|
 | 1 | Démarrer la série de photos : 8–10 plateaux, chaque jour de J0 à ≈ J14, + vidéos | Pôle données |
 | 2 | ~~Entraîner un premier classifieur d'alvéoles sur le jeu public~~ **Fait le 24/12/2026 (V3)** | Pôle IA |
-| 3 | Entraîner le détecteur de plateau (plant-project-trays) | Pôle IA |
-| 4 | Écrire le script complet photo → plateau → grille → classification → comptage (fait avec coins et grille donnés à la main ; reste l'automatique, V1 et V2) | Pôle IA |
+| 3 | ~~Entraîner le détecteur de plateau (plant-project-trays)~~ **Fait le 24/12/2026 (V2)** | Pôle IA |
+| 4 | Écrire le script complet photo → plateau → grille → classification → comptage **Fait le 24/12/2026 sur photos publiques (V2)** | Pôle IA |
 | 5 | Annoter nos photos dans Roboflow (une boîte par alvéole) et isoler 2 plateaux de test | Pôle données |
 | 6 | Ajuster et tester sur nos plateaux ; comparer avec la baseline ExG et le détecteur entier | Pôle IA |
 | 7 | Répondre aux points ouverts de la section 13.4 (Pi sur chariot ou fixe, rôle de l'ESP32, grille exacte, culture) | Équipe + pépinière |

@@ -147,13 +147,13 @@ Repeated blind on 140 shuffled cells: of the 95 cells judged sprouted or empty b
 
 ## 5. The result
 
-About **18,000 cell images** for training and testing, 128 × 128 pixels (cell in the centre + border), plus 3,520 "unsure" cells kept apart:
+About **16,900 cell images** for training and testing, 128 × 128 pixels (cell in the centre + border), plus 3,144 "unsure" cells kept apart. The 28 photos without a tray (loose cubes) are left out since 24/12/2026; the chart below still includes them:
 
 | Split | empty | sprouted | total |
 |---|---|---|---|
-| train | 3,408 | 8,333 | 11,741 |
-| val | 1,432 | 707 | 2,139 |
-| test | 1,224 | 2,899 | 4,123 |
+| train | 3,408 | 8,266 | 11,674 |
+| val | 555 | 551 | 1,106 |
+| test | 1,223 | 2,872 | 4,095 |
 
 ![Cell crops per source](img/counts_chart.png)
 

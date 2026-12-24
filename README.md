@@ -26,8 +26,8 @@ The goal is to know, every day and for every order, **how many cells have sprout
 | [`02_documentation/`](02_documentation/) | Technical docs (English) with figures | [01 How the model works](02_documentation/01_model_pipeline.md) |
 | [`03_collecte_photos/`](03_collecte_photos/) | How to take the photos and videos: full protocol + simple picture guide for the operator (open the `index.html` files in a browser) | [Picture guide](03_collecte_photos/guide_simple/index.html) |
 | [`04_donnees/`](04_donnees/) | Public datasets, the label review, the per-cell datasets `cells/` and `cells_grid/` (built on your PC), and the dataset review page | [Datasets README](04_donnees/README.md) |
-| [`05_scripts/`](05_scripts/) | Python scripts: build the per-cell dataset, cut the cells like a real grid, make the doc figures | — |
-| [`06_modele/`](06_modele/) | The model, version by version: **V0** (clicked corners, typed grid, green score) and **V3** (trained cell classifier, counts several trays per photo) | [V3](06_modele/v3/README.md), [V0](06_modele/v0/README.md) |
+| [`05_scripts/`](05_scripts/) | Python scripts: build the per-cell dataset, cut the cells like a real grid, build the true grids of the public trays, make the doc figures | — |
+| [`06_modele/`](06_modele/) | The model, version by version: **V0** (clicked corners, green score), **V1** (automatic grid), **V2** (automatic tray, whole chain without a click), **V3** (trained cell classifier) | [V2](06_modele/v2/README.md), [V3](06_modele/v3/README.md), [V1](06_modele/v1/README.md), [V0](06_modele/v0/README.md) |
 
 ## Documentation
 
@@ -46,11 +46,12 @@ Run from this folder.
 
 ```powershell
 pip install pillow numpy ultralytics                              # V0 needs only pillow and numpy
+python 06_modele/v2/count_auto.py photo.jpg                       # automatic: finds the trays and counts, no click
+python 06_modele/v3/count_trays.py photo.jpg                      # by hand: click the corners, V1 proposes the grid
 python 06_modele/v0/tray_v0.py photo.jpg --rows 11 --cols 20      # V0: green score, no AI
-python 06_modele/v3/count_trays.py photo.jpg                      # V3: trained model, one or several trays
 ```
 
-Both open a window where you click the 4 corners of the tray. V3 needs the trained model `06_modele/v3/weights/v3_cells.pt`, which comes with the repository.
+The last two open a window where you click the 4 corners of the tray. Use them when the automatic tool says "not sure". The trained models come with the repository.
 
 **Rebuild the data and train V3** (download the public datasets first, see the [datasets README](04_donnees/README.md))
 
@@ -61,24 +62,28 @@ python 06_modele/v3/train_v3.py                                   # 3. train (a 
 python 06_modele/v3/evaluate_v3.py                                # 4. score every run and V0 on the test cells
 ```
 
+To train V2 again: see the [V2 page](06_modele/v2/README.md#train-again). To test V1: `python 06_modele/v1/evaluate_v1.py --split test`.
+
 **Figures of the documentation:** `python 05_scripts/make_doc_figures.py`
 
-**Not in git** (too large, or made again by the scripts): the datasets, the cut cells, the training runs and the `resultats/` folders. The two trained V3 models are in git.
+**Not in git** (too large, or made again by the scripts): the datasets, the cut cells, the training runs and the `resultats/` folders. The trained V2 and V3 models are in git.
 
 ## Status (24/12/2026)
 
 | Part | State |
 |---|---|
 | Specification, photo protocol, picture guide | Done |
-| Public data | 5 datasets, about 18,000 checked cell images, split by tray |
+| Public data | 5 datasets, about 16,900 checked cell images, split by tray |
 | **V0** geometry + green score | Built, tested on public trays |
-| **V1** automatic grid | Not started: rows × columns are typed |
-| **V2** automatic tray | Not started: corners are clicked |
-| **V3** trained cell classifier | Trained twice on public photos; goal (95 % of empty and of sprouted cells) not reached yet |
+| **V1** automatic grid | Built. Without fisheye photos: 71 of 79 test trays right, 8 "not found", 0 wrong (corners exact) |
+| **V2** automatic tray | Built. Normal lens: 77 of 79 test trays right, 2 refused, 0 wrong. Fisheye: 36 of 44 right, 7 refused, 1 wrong |
+| **V3** trained cell classifier | Trained three times on public photos; goal (95 % of empty and of sprouted cells) not reached yet |
 | **V4, V5** live video, Raspberry Pi | Not started |
 | Website | Not started: waits for the result format and API |
 | **Photos of our own trays** | **None yet: this is what blocks the most** |
 
-**V3 in numbers.** On 1,501 Cabai test cells cut like a real grid, it finds 84 to 89 % of the sprouted and 91 to 92 % of the empty cells (V0: 27 % and 83 %). On 10 different public photos it gets 341 of 404 cells right ([step by step](06_modele/v3/step_by_step.md), [before / after the second training](06_modele/v3/before_after.md)). Still weak on white shoots without green and on small cubes far apart.
+**The whole chain, with pictures:** [automatic counting against grids placed by hand](06_modele/v2/comparison.md) on 12 trays: 540 of 581 cells right, against 535.
 
-**Next:** take photos of our own trays and test V0 and V3 on them; build V1; agree the result format and API with the website team.
+**V3 in numbers.** On 1,473 Cabai test cells cut like a real grid, it finds 86 to 88 % of the sprouted and 97 % of the empty cells (V0: 21 % and 83 %). The version before got 341 of 404 cells right on 10 different public photos ([step by step](06_modele/v3/step_by_step.md), [before / after the second training](06_modele/v3/before_after.md)). Still weak on white shoots without green and on small cubes far apart.
+
+**Next:** take photos of our own trays and test the whole chain on them; agree the result format and API with the website team.

@@ -2,7 +2,7 @@
 
 This document explains how to train the two models of the pipeline (see [01_model_pipeline.md](01_model_pipeline.md)) with the data prepared in [02_dataset_preparation.md](02_dataset_preparation.md), how to add our own photos, and how to judge the result.
 
-> **State on 24/12/2026:** the cell classifier (section 1) is trained on public data, see [V3](../06_modele/v3/README.md). The rest (tray finder, our own photos, thresholds, Raspberry Pi) has not been run yet: those commands are the planned starting point.
+> **State on 24/12/2026:** the cell classifier (section 1) is trained on public data, see [V3](../06_modele/v3/README.md). The tray finder (section 2) is trained too, see [V2](../06_modele/v2/README.md). The rest (our own photos, thresholds, Raspberry Pi) has not been run yet: those commands are the planned starting point.
 
 ---
 
@@ -34,7 +34,7 @@ Ultralytics installs PyTorch and OpenCV with it. A graphics card (GPU) makes tra
 
 ## 1. Train the cell classifier
 
-> **Done on 24/12/2026** with [`train_v3.py`](../06_modele/v3/train_v3.py) (YOLO26n-cls, trained twice): see the [V3 results](../06_modele/v3/README.md). The second training also uses `cells_grid/`, the same cells cut like a real grid ([`build_grid_crops.py`](../05_scripts/build_grid_crops.py)). Use that script, not the command below, whose default settings crop and cut out parts of the image, which can hide the centre cell.
+> **Done on 24/12/2026** with [`train_v3.py`](../06_modele/v3/train_v3.py) (YOLO26n-cls, trained three times): see the [V3 results](../06_modele/v3/README.md). Since the second training it also uses `cells_grid/`, the same cells cut like a real grid ([`build_grid_crops.py`](../05_scripts/build_grid_crops.py)). Use that script, not the command below, whose default settings crop and cut out parts of the image, which can hide the centre cell.
 
 `04_donnees/cells` already has the layout that YOLO's classify mode expects (`train/`, `val/`, `test/`, one folder per class).
 
@@ -101,6 +101,8 @@ Training has about 2.5 sprouted images for each empty one. A model can then scor
 ---
 
 ## 2. Train the tray finder
+
+> **Done on 24/12/2026**, differently: see [V2](../06_modele/v2/README.md). The text below is the first plan, kept for reference.
 
 The plant-project-trays dataset is already in YOLO segmentation format. Roboflow's `data.yaml` uses paths like `../train/images`, which do not work from our folder layout. Open `04_donnees/rf_plant_trays_v1/data.yaml` and change the first lines to:
 

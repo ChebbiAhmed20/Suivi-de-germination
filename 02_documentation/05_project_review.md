@@ -4,7 +4,8 @@ A frank look at everything done since the start: what each step produced, a rati
 
 > **Since this review (24/12/2026).** The text and ratings below are the state of 23/12 and are kept as they were. What changed:
 > - labels checked by eye and dataset split by tray (row 7 below);
-> - first classifier trained, twice: [V3](../06_modele/v3/README.md) (row 6);
+> - first classifier trained, three times: [V3](../06_modele/v3/README.md) (row 6);
+> - automatic grid ([V1](../06_modele/v1/README.md)) and automatic tray ([V2](../06_modele/v2/README.md)) built, on public photos (row 8);
 > - photo protocol corrected: no more corner markers, roots count as sprouted, resolution and checkerboard added (row 2).
 >
 > **Still first in the list: photos of our own trays (row 1).**
@@ -145,7 +146,7 @@ Rough split of the effort so far: ~60 % documents and planning, ~25 % data prepa
 | 5 | **Write the step 0 contract** (result JSON + API endpoints + example data) | Unblocks the whole website track | Backend | Signed off by both tracks |
 | 6 | ~~**Train a first classifier on the public cells** (RTX 2050 on this PC is enough for `yolo11n-cls`), needs Ultralytics~~ **Done 24/12/2026** with YOLO26n-cls: [V3](../06_modele/v3/README.md) | Gives a first real AI score to compare with the green score; can start today | Vision | AUC on the cleaned Cabai test > 0.82 (green score), recall on roots reported separately |
 | 7 | ~~**Check the train/test split** for the same tray photographed on different days~~ **Done 24/12/2026**: 76 % of the test cells were affected, now split by tray (see doc 02, section 4) | Otherwise test scores are too optimistic | Vision | Split by tray where needed |
-| 8 | **V1: automatic grid** | Next version of the plan | Vision | Right on ≥ 95 % of our photos, never a silent wrong grid |
+| 8 | **V1: automatic grid** (built 24/12/2026, still to be tested on our photos) | Next version of the plan | Vision | Right on ≥ 95 % of our photos, never a silent wrong grid |
 | 9 | **Label our photos** in Roboflow (one box per cell: empty / sprouted, roots count) | Needed to fine-tune the classifier and set thresholds | Data | ≥ 10 labelled trays, 2 kept for test |
 | 10 | **Measure phone → PC latency** | Input for V4 and for where the Pi goes | Vision | Delay in seconds, max cart speed |
 

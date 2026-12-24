@@ -4,7 +4,7 @@ This document explains how the germination counting system turns one video frame
 
 > **About the pictures.** Every picture below is a real image from the public datasets we collected (see [02_dataset_preparation.md](02_dataset_preparation.md)). The coloured results show **the dataset's own hand labels**, to illustrate what the model will produce. They are not model predictions. For real results of the trained classifier, see [V3 step by step](../06_modele/v3/step_by_step.md).
 >
-> **What exists today (24/12/2026):** steps 2, 4 and 5 work. The tray corners (step 1) and rows × columns (step 3) are still given by hand; step 6 is not built.
+> **What exists today (24/12/2026):** steps 1 to 5 work on public photos without a click ([V2](../06_modele/v2/README.md)). Step 6 is not built. Two things differ from the plan below: V2 uses a second model that finds every cell, and fits the grid through the cells.
 
 ---
 
@@ -76,7 +76,7 @@ A safety check follows: the spacing must be regular and the result plausible. If
 |---|---|
 | ![Tray found](img/pipe_2_tray.jpg) | ![Grid](img/pipe_3_grid.jpg) |
 
-*In this example the grid is fitted from the dataset's cell boxes: 10 rows × 8 columns. With our own trays it will come from the automatic spacing measurement (not yet built).*
+*In this example the grid is fitted from the dataset's cell boxes: 10 rows × 8 columns. On a new photo it comes from [V2](../06_modele/v2/README.md) or [V1](../06_modele/v1/README.md).*
 
 The cell address is what makes day-to-day tracking possible: row 3, column 7 today is the same cell as row 3, column 7 yesterday.
 

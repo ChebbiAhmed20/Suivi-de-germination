@@ -85,6 +85,8 @@ On the cart the camera sits on an arm, above and to the side of the trays: it lo
 
 ### V1: automatic grid
 
+**Status (24/12/2026):** built and tested on public trays ([results](../06_modele/v1/README.md)). Without fisheye photos: 90 % right, no wrong grid with exact corners. Still to do: our own tray sizes.
+
 | | |
 |---|---|
 | **Goal** | No more typing rows × columns (tray sizes vary) |
@@ -93,6 +95,8 @@ On the cart the camera sits on an arm, above and to the side of the trays: it lo
 | **Done when** | Right on ≥ 95 % of photos; every other photo says "not found", never a wrong grid |
 
 ### V2: automatic tray
+
+**Status (24/12/2026):** built with two models, a cell finder and a tray outline ([results](../06_modele/v2/README.md)). Normal lens: 77 of 79 test trays right, none wrong. Fisheye: 36 of 44 right, 1 wrong. Still to do: our own trays.
 
 | | |
 |---|---|
@@ -104,7 +108,7 @@ On the cart the camera sits on an arm, above and to the side of the trays: it lo
 
 ### V3: the AI score
 
-**Status (24/12/2026):** built before V1 and V2, and trained twice on public photos ([results](../06_modele/v3/README.md)). It beats the V0 green score on the test trays, but does not reach 95 % yet. Corners and rows × columns are still given by hand. Still to do: fine-tune and test on our own photos, then set the thresholds.
+**Status (24/12/2026):** built before V1 and V2, and trained three times on public photos ([results](../06_modele/v3/README.md)). It beats the V0 green score on the test trays, but does not reach 95 % yet. With V1 and V2 the whole chain runs without a click. Still to do: fine-tune and test on our own photos, then set the thresholds.
 
 | | |
 |---|---|
@@ -139,7 +143,7 @@ On the cart the camera sits on an arm, above and to the side of the trays: it lo
 | V3 | Photos with **one box per cell**: empty or sprouted |
 | V4 | Videos of slow passes along a bench (already in the picture guide) |
 
-**Order changed (24/12/2026):** our photos are not there yet, so V3 was started before V1 and V2. The classifier can start on public data; the tray model needs our photos more.
+**Order changed (24/12/2026):** our photos are not there yet, so V3 was started before V1 and V2, which were built the same day on public photos. The classifier can start on public data; the tray model needs our photos more.
 
 ---
 
