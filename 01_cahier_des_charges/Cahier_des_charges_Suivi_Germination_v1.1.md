@@ -391,6 +391,8 @@ Le flux : la caméra filme, le Pi trouve le plateau, choisit la meilleure image,
 
 ### 8.2 Schéma de la base (première version)
 
+> **Mis à jour le 24/12/2026 :** le schéma à utiliser est [`07_application/schema.sql`](../07_application/schema.sql). Le code QR est maintenant celui de la **commande** (valable jusqu'à la livraison), plus celui du plateau ; les mesures des capteurs sont liées au passage. Le tableau ci-dessous est la première idée.
+
 | Table | Champs principaux | Rôle |
 |---|---|---|
 | `crops` | id, nom, variété, levée attendue (%), jours de levée attendus | Référentiel des cultures |

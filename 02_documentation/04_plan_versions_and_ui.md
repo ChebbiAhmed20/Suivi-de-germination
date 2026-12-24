@@ -153,7 +153,7 @@ On the cart the camera sits on an arm, above and to the side of the trays: it lo
 
 | Layer | Choice | Why |
 |---|---|---|
-| Website | **React** (Vite) + Tailwind, **responsive** (adapts to PC and phone screens), opened in the browser | One website for PC and phone; nothing to install or update on the phones |
+| Website | **React** (Vite), own style sheet and charts, **responsive** (adapts to PC and phone screens), opened in the browser | One website for PC and phone; nothing to install or update on the phones |
 | Fake API | **FastAPI** serving simulated data, at the **same addresses** as the real API | The real server replaces it later without changing the website |
 | Language of the interface | French | Used by the nursery staff |
 
@@ -232,5 +232,5 @@ The simulator must produce data that looks real:
 | Threshold values (start 0.30 / 0.70) | V3, settings screen |
 | Tray sizes and crops in the test photos | V1, V3 |
 | ~~Definition of "sprouted"~~ → **decided: a visible root is enough** | Labelling for V3 (root-only cells = sprouted); photos must show roots (≥ 100 px per cell) |
-| How trays are identified (QR, label, wheel encoders) | Order management screen, later versions |
+| ~~How trays are identified~~ → **decided 24/12/2026: one QR code per order**, then the position of the tray after it | Order management screen; see the [data format](../07_application/README.md) |
 | Raspberry Pi on the cart or fixed | V5, where the website is served |

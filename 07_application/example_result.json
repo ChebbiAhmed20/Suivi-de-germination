@@ -1,0 +1,442 @@
+{
+ "scan_id": "example",
+ "order_id": null,
+ "tray_id": null,
+ "tray_number": 1,
+ "image": "photo.jpg",
+ "tray_corners": [
+  [
+   -9.4,
+   19.9
+  ],
+  [
+   441.4,
+   28.1
+  ],
+  [
+   443.7,
+   420.3
+  ],
+  [
+   -12.4,
+   426.7
+  ]
+ ],
+ "grid": {
+  "rows": 8,
+  "cols": 7,
+  "auto": true
+ },
+ "timestamp": "2026-12-24T17:14:12+01:00",
+ "count": 24,
+ "empty_cells": 22,
+ "unsure_cells": 1,
+ "cut_cells": 9,
+ "partly_cut_cells": 12,
+ "visible_cells": 47,
+ "emergence_rate": 0.511,
+ "expected_count": 24.5,
+ "thresholds": {
+  "empty": 0.3,
+  "sprouted": 0.7
+ },
+ "cells": [
+  {
+   "row": 1,
+   "col": 1,
+   "score": 1.0,
+   "state": "sprouted",
+   "cut_share": 0.15
+  },
+  {
+   "row": 1,
+   "col": 2,
+   "score": 1.0,
+   "state": "sprouted",
+   "cut_share": 0.0
+  },
+  {
+   "row": 1,
+   "col": 3,
+   "score": 0.0,
+   "state": "empty",
+   "cut_share": 0.0
+  },
+  {
+   "row": 1,
+   "col": 4,
+   "score": 0.001,
+   "state": "empty",
+   "cut_share": 0.0
+  },
+  {
+   "row": 1,
+   "col": 5,
+   "score": 0.999,
+   "state": "sprouted",
+   "cut_share": 0.0
+  },
+  {
+   "row": 1,
+   "col": 6,
+   "score": 1.0,
+   "state": "sprouted",
+   "cut_share": 0.0
+  },
+  {
+   "row": 1,
+   "col": 7,
+   "score": null,
+   "state": "cut",
+   "cut_share": 0.4
+  },
+  {
+   "row": 2,
+   "col": 1,
+   "score": 1.0,
+   "state": "sprouted",
+   "cut_share": 0.15
+  },
+  {
+   "row": 2,
+   "col": 2,
+   "score": 0.006,
+   "state": "empty",
+   "cut_share": 0.0
+  },
+  {
+   "row": 2,
+   "col": 3,
+   "score": 0.0,
+   "state": "empty",
+   "cut_share": 0.0
+  },
+  {
+   "row": 2,
+   "col": 4,
+   "score": 0.001,
+   "state": "empty",
+   "cut_share": 0.0
+  },
+  {
+   "row": 2,
+   "col": 5,
+   "score": 0.0,
+   "state": "empty",
+   "cut_share": 0.0
+  },
+  {
+   "row": 2,
+   "col": 6,
+   "score": 1.0,
+   "state": "sprouted",
+   "cut_share": 0.0
+  },
+  {
+   "row": 2,
+   "col": 7,
+   "score": null,
+   "state": "cut",
+   "cut_share": 0.42
+  },
+  {
+   "row": 3,
+   "col": 1,
+   "score": 1.0,
+   "state": "sprouted",
+   "cut_share": 0.15
+  },
+  {
+   "row": 3,
+   "col": 2,
+   "score": 1.0,
+   "state": "sprouted",
+   "cut_share": 0.0
+  },
+  {
+   "row": 3,
+   "col": 3,
+   "score": 0.999,
+   "state": "sprouted",
+   "cut_share": 0.0
+  },
+  {
+   "row": 3,
+   "col": 4,
+   "score": 1.0,
+   "state": "sprouted",
+   "cut_share": 0.0
+  },
+  {
+   "row": 3,
+   "col": 5,
+   "score": 0.053,
+   "state": "empty",
+   "cut_share": 0.0
+  },
+  {
+   "row": 3,
+   "col": 6,
+   "score": 0.022,
+   "state": "empty",
+   "cut_share": 0.0
+  },
+  {
+   "row": 3,
+   "col": 7,
+   "score": null,
+   "state": "cut",
+   "cut_share": 0.42
+  },
+  {
+   "row": 4,
+   "col": 1,
+   "score": 0.0,
+   "state": "empty",
+   "cut_share": 0.15
+  },
+  {
+   "row": 4,
+   "col": 2,
+   "score": 1.0,
+   "state": "sprouted",
+   "cut_share": 0.0
+  },
+  {
+   "row": 4,
+   "col": 3,
+   "score": 1.0,
+   "state": "sprouted",
+   "cut_share": 0.0
+  },
+  {
+   "row": 4,
+   "col": 4,
+   "score": 0.0,
+   "state": "empty",
+   "cut_share": 0.0
+  },
+  {
+   "row": 4,
+   "col": 5,
+   "score": 0.0,
+   "state": "empty",
+   "cut_share": 0.0
+  },
+  {
+   "row": 4,
+   "col": 6,
+   "score": 0.999,
+   "state": "sprouted",
+   "cut_share": 0.0
+  },
+  {
+   "row": 4,
+   "col": 7,
+   "score": null,
+   "state": "cut",
+   "cut_share": 0.42
+  },
+  {
+   "row": 5,
+   "col": 1,
+   "score": 0.004,
+   "state": "empty",
+   "cut_share": 0.17
+  },
+  {
+   "row": 5,
+   "col": 2,
+   "score": 1.0,
+   "state": "sprouted",
+   "cut_share": 0.0
+  },
+  {
+   "row": 5,
+   "col": 3,
+   "score": 0.0,
+   "state": "empty",
+   "cut_share": 0.0
+  },
+  {
+   "row": 5,
+   "col": 4,
+   "score": 1.0,
+   "state": "sprouted",
+   "cut_share": 0.0
+  },
+  {
+   "row": 5,
+   "col": 5,
+   "score": 1.0,
+   "state": "sprouted",
+   "cut_share": 0.0
+  },
+  {
+   "row": 5,
+   "col": 6,
+   "score": 1.0,
+   "state": "sprouted",
+   "cut_share": 0.0
+  },
+  {
+   "row": 5,
+   "col": 7,
+   "score": null,
+   "state": "cut",
+   "cut_share": 0.42
+  },
+  {
+   "row": 6,
+   "col": 1,
+   "score": 0.029,
+   "state": "empty",
+   "cut_share": 0.17
+  },
+  {
+   "row": 6,
+   "col": 2,
+   "score": 0.041,
+   "state": "empty",
+   "cut_share": 0.0
+  },
+  {
+   "row": 6,
+   "col": 3,
+   "score": 0.999,
+   "state": "sprouted",
+   "cut_share": 0.0
+  },
+  {
+   "row": 6,
+   "col": 4,
+   "score": 1.0,
+   "state": "sprouted",
+   "cut_share": 0.0
+  },
+  {
+   "row": 6,
+   "col": 5,
+   "score": 1.0,
+   "state": "sprouted",
+   "cut_share": 0.0
+  },
+  {
+   "row": 6,
+   "col": 6,
+   "score": 1.0,
+   "state": "sprouted",
+   "cut_share": 0.0
+  },
+  {
+   "row": 6,
+   "col": 7,
+   "score": null,
+   "state": "cut",
+   "cut_share": 0.42
+  },
+  {
+   "row": 7,
+   "col": 1,
+   "score": 0.0,
+   "state": "empty",
+   "cut_share": 0.17
+  },
+  {
+   "row": 7,
+   "col": 2,
+   "score": 0.0,
+   "state": "empty",
+   "cut_share": 0.0
+  },
+  {
+   "row": 7,
+   "col": 3,
+   "score": 0.0,
+   "state": "empty",
+   "cut_share": 0.0
+  },
+  {
+   "row": 7,
+   "col": 4,
+   "score": 0.002,
+   "state": "empty",
+   "cut_share": 0.0
+  },
+  {
+   "row": 7,
+   "col": 5,
+   "score": 1.0,
+   "state": "sprouted",
+   "cut_share": 0.0
+  },
+  {
+   "row": 7,
+   "col": 6,
+   "score": 0.978,
+   "state": "sprouted",
+   "cut_share": 0.0
+  },
+  {
+   "row": 7,
+   "col": 7,
+   "score": null,
+   "state": "cut",
+   "cut_share": 0.42
+  },
+  {
+   "row": 8,
+   "col": 1,
+   "score": null,
+   "state": "cut",
+   "cut_share": 0.34
+  },
+  {
+   "row": 8,
+   "col": 2,
+   "score": 0.046,
+   "state": "empty",
+   "cut_share": 0.18
+  },
+  {
+   "row": 8,
+   "col": 3,
+   "score": 0.001,
+   "state": "empty",
+   "cut_share": 0.17
+  },
+  {
+   "row": 8,
+   "col": 4,
+   "score": 0.343,
+   "state": "unsure",
+   "cut_share": 0.15
+  },
+  {
+   "row": 8,
+   "col": 5,
+   "score": 0.998,
+   "state": "sprouted",
+   "cut_share": 0.13
+  },
+  {
+   "row": 8,
+   "col": 6,
+   "score": 0.0,
+   "state": "empty",
+   "cut_share": 0.11
+  },
+  {
+   "row": 8,
+   "col": 7,
+   "score": null,
+   "state": "cut",
+   "cut_share": 0.5
+  }
+ ],
+ "flagged": true,
+ "flag_reason": "tray_incomplete",
+ "model_version": "v2-auto+v3-yolo26n",
+ "device_id": "pc",
+ "lens": 0
+}

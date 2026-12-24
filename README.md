@@ -16,7 +16,7 @@ In a nursery, staff check germination by walking the benches and counting seedli
 
 The goal is to know, every day and for every order, **how many cells have sprouted**, and to spot late orders early enough to re-sow.
 
-**Current phase:** the vision model, tested first on a PC with live video from a phone; the website is built in parallel with simulated data (see the [work plan](02_documentation/04_plan_versions_and_ui.md)).
+**Current phase:** the vision model, tested first on a PC with live video from a phone; the server and the website work on simulated data (see the [work plan](02_documentation/04_plan_versions_and_ui.md)).
 
 ## Project map
 
@@ -28,6 +28,7 @@ The goal is to know, every day and for every order, **how many cells have sprout
 | [`04_donnees/`](04_donnees/) | Public datasets, the label review, the per-cell datasets `cells/` and `cells_grid/` (built on your PC), and the dataset review page | [Datasets README](04_donnees/README.md) |
 | [`05_scripts/`](05_scripts/) | Python scripts: build the per-cell dataset, cut the cells like a real grid, build the true grids of the public trays, make the doc figures | — |
 | [`06_modele/`](06_modele/) | The model, version by version: **V0** (clicked corners, green score), **V1** (automatic grid), **V2** (automatic tray, whole chain without a click), **V3** (trained cell classifier) | [V2](06_modele/v2/README.md), [V3](06_modele/v3/README.md), [V1](06_modele/v1/README.md), [V0](06_modele/v0/README.md) |
+| [`07_application/`](07_application/) | Architecture of the whole system, database format, server, **website** and simulated data | [Architecture](07_application/README.md) |
 
 ## Documentation
 
@@ -52,6 +53,12 @@ python 06_modele/v0/tray_v0.py photo.jpg --rows 11 --cols 20      # V0: green sc
 ```
 
 The last two open a window where you click the 4 corners of the tray. Use them when the automatic tool says "not sure". The trained models come with the repository.
+
+**Open the website with invented orders** (see the [application page](07_application/README.md#try-it) for the first installation)
+
+```powershell
+python 07_application/server.py --simulated                       # then open http://127.0.0.1:8000
+```
 
 **Rebuild the data and train V3** (download the public datasets first, see the [datasets README](04_donnees/README.md))
 
@@ -79,11 +86,14 @@ To train V2 again: see the [V2 page](06_modele/v2/README.md#train-again). To tes
 | **V2** automatic tray | Built. Normal lens: 77 of 79 test trays right, 2 refused, 0 wrong. Fisheye: 36 of 44 right, 7 refused, 1 wrong |
 | **V3** trained cell classifier | Trained three times on public photos; goal (95 % of empty and of sprouted cells) not reached yet |
 | **V4, V5** live video, Raspberry Pi | Not started |
-| Website | Not started: waits for the result format and API |
+| **Data format** and simulated data | Done: [architecture](07_application/README.md) |
+| **Server** | Works: orders, QR codes, photo to count, sensors, live video |
+| **Website** (React) | First version works on simulated data: supervisor's pages, PDF report, phone page for the round |
+| AI advice (local, with documents) and MLOps | Planned |
 | **Photos of our own trays** | **None yet: this is what blocks the most** |
 
 **The whole chain, with pictures:** [automatic counting against grids placed by hand](06_modele/v2/comparison.md) on 12 trays: 540 of 581 cells right, against 535.
 
 **V3 in numbers.** On 1,473 Cabai test cells cut like a real grid, it finds 86 to 88 % of the sprouted and 97 % of the empty cells (V0: 21 % and 83 %). The version before got 341 of 404 cells right on 10 different public photos ([step by step](06_modele/v3/step_by_step.md), [before / after the second training](06_modele/v3/before_after.md)). Still weak on white shoots without green and on small cubes far apart.
 
-**Next:** take photos of our own trays and test the whole chain on them; agree the result format and API with the website team.
+**Next:** take photos of our own trays and test the whole chain on them; try the website with a real phone and a printed QR code.
