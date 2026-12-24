@@ -9,7 +9,9 @@ python 06_modele/v3/evaluate_v3.py    # score every run and V0 on the same test 
 python 06_modele/v3/count_trays.py photo.jpg   # count every tray of a photo
 ```
 
-The model is `06_modele/v3/weights/v3_cells.pt` (3 MB, not in git: train again to get it back).
+The model in use is `06_modele/v3/weights/v3_cells.pt` (3 MB, in git). `v3_cells_first.pt` is the first training, kept to compare. After a new training, a model only replaces `v3_cells.pt` if it scores better.
+
+**Licence of the models:** made with Ultralytics (AGPL-3.0) and trained partly on the Kaggle plugs (CC BY-NC-SA 4.0, non-commercial). For a commercial use, train again without that set.
 
 **See it work:** [10 photos step by step, with scores](step_by_step.md) and [before / after the second training](before_after.md).
 
@@ -60,7 +62,7 @@ Broccoli, plug tray and Kaggle: V3 finds 100 % of the sprouted cells, like V0. O
 
 **How sure is this?** One tray holds 264 of the 397 sprouted Cabai cells. When the 8 trays are drawn again at random, "sprouted found" moves between about 58 and 93 %. Expect a real difference with V0, not an exact number.
 
-**Plug-tray set or not?** No clear winner: with it, slightly more sprouted cells found and slightly more false alarms, from one run only. The three runs without it recognise 100 % of the plug-tray seedlings although they never saw that set. The first model was trained without it (run `seed2`, best validation score of the three; kept on the PC as `weights/v3_cells_first.pt`), because black trays with white perlite have almost no empty example and this test cannot show the harm.
+**Plug-tray set or not?** No clear winner: with it, slightly more sprouted cells found and slightly more false alarms, from one run only. The three runs without it recognise 100 % of the plug-tray seedlings although they never saw that set. The first model was trained without it (run `seed2`, best validation score of the three; kept as `weights/v3_cells_first.pt`), because black trays with white perlite have almost no empty example and this test cannot show the harm.
 
 ## What it gets wrong
 

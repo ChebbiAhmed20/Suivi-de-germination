@@ -15,6 +15,9 @@ __pycache__/
 venv/
 runs/
 *.pt
+# ... except the two trained V3 models
+!06_modele/v3/weights/v3_cells.pt
+!06_modele/v3/weights/v3_cells_first.pt
 *.onnx
 
 # Editors / OS

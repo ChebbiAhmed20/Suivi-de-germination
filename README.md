@@ -50,7 +50,7 @@ python 06_modele/v0/tray_v0.py photo.jpg --rows 11 --cols 20      # V0: green sc
 python 06_modele/v3/count_trays.py photo.jpg                      # V3: trained model, one or several trays
 ```
 
-Both open a window where you click the 4 corners of the tray. V3 needs the trained model `06_modele/v3/weights/v3_cells.pt`, which is not in git: copy it from a teammate or train it again (below).
+Both open a window where you click the 4 corners of the tray. V3 needs the trained model `06_modele/v3/weights/v3_cells.pt`, which comes with the repository.
 
 **Rebuild the data and train V3** (download the public datasets first, see the [datasets README](04_donnees/README.md))
 
@@ -63,7 +63,7 @@ python 06_modele/v3/evaluate_v3.py                                # 4. score eve
 
 **Figures of the documentation:** `python 05_scripts/make_doc_figures.py`
 
-**Not in git** (too large, or made again by the scripts): the datasets, the cut cells, the trained models (`*.pt`) and the `resultats/` folders.
+**Not in git** (too large, or made again by the scripts): the datasets, the cut cells, the training runs and the `resultats/` folders. The two trained V3 models are in git.
 
 ## Status (24/12/2026)
 
