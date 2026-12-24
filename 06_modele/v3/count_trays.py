@@ -1,10 +1,12 @@
 """Count every tray of a photo with V3.
 
-Click the trays one after the other (4 corners, Enter; Esc when there is no tray left):
+Click the trays one after the other (4 corners, Enter; Esc when there is no tray left).
+V1 then proposes the rows x columns, to accept or correct:
     python 06_modele/v3/count_trays.py photo.jpg
 
 Or give them on the command line, one --tray per tray:
     python 06_modele/v3/count_trays.py photo.jpg --tray "15x7 35,27 176,27 178,402 38,402"
+    python 06_modele/v3/count_trays.py photo.jpg --tray "auto 35,27 176,27 178,402 38,402"   # V1 finds the grid
     python 06_modele/v3/count_trays.py photo.jpg --tray "7x5 56,22 386,22 388,374 57,374 cut=0,1,1,1"
 
 Mark the corners of the COMPLETE cells only. Lines cut by the edge of the photo are given apart, as
@@ -15,6 +17,7 @@ Writes in --out: <photo>_trays.jpg (all trays) and <photo>_tray<N>.json (one res
 """
 import argparse
 import json
+import sys
 from datetime import datetime
 from pathlib import Path
 
@@ -23,12 +26,15 @@ from PIL import Image, ImageDraw
 
 from evaluate_v3 import scores
 from tray_v3 import DEFAULTS, HERE, WEIGHTS, Tray, apply_h, state
-from tray_v0 import COLORS, click_corners, font
+from tray_v0 import COLORS, click_corners, font, order_corners
+
+sys.path.insert(0, str(HERE.parent / "v1"))
+from grid_v1 import find_grid                                 # noqa: E402
 
 
 def count(img, tray):
     """Score one tray given as dict(rows, cols, corners, cut_lines)."""
-    t = Tray(img, tray["corners"], tray["rows"], tray["cols"], tray.get("cut_lines", (0, 0, 0, 0)))
+    t = Tray(img, tray["corners"], tray["rows"], tray["cols"], tray.get("cut_lines", (0, 0, 0, 0)), tray.get("seen"))
     share = {(r, k): t.cut_share(r, k) for r in range(t.rows) for k in range(t.cols)}
     keys = [rk for rk, s in share.items() if s <= DEFAULTS["max_cut"]]
     sc = dict(zip(keys, map(float, scores(WEIGHTS, np.stack([np.asarray(t.crop(*rk)) for rk in keys]))))) if keys else {}
@@ -86,13 +92,19 @@ def draw(img, done, width=1300):
     return out
 
 
-def parse_tray(text):
+def parse_tray(text, img=None):
     grid, *rest = text.split()
-    rows, cols = map(int, grid.lower().split("x"))
     cut = next((tuple(map(int, p[4:].split(","))) for p in rest if p.startswith("cut=")), (0, 0, 0, 0))
     pts = [tuple(map(float, p.split(","))) for p in rest if not p.startswith("cut=")]
     if len(pts) != 4 or len(cut) != 4:
         raise SystemExit(f'--tray needs "ROWSxCOLS x,y x,y x,y x,y [cut=top,right,bottom,left]", got: {text}')
+    if grid == "auto":
+        rows, cols, info = find_grid(img, order_corners(pts))
+        if rows is None:
+            raise SystemExit(f"V1: grid not found (best guess {info['rows']}x{info['cols']}, not sure). Give ROWSxCOLS.")
+        print(f"V1 found {rows} x {cols}")
+    else:
+        rows, cols = map(int, grid.lower().split("x"))
     return dict(rows=rows, cols=cols, corners=pts, cut_lines=cut)
 
 
@@ -102,7 +114,13 @@ def ask_trays(img, name):
         c = click_corners(img, f"{name}, tray {len(trays) + 1} (Esc = no more trays)")
         if c is None:
             return trays
-        rows, cols = map(int, input(f"Tray {len(trays) + 1}: complete rows x cols, e.g. 12x6: ").lower().split("x"))
+        rows, cols, _ = find_grid(img, c)                     # V1 proposes, the person decides
+        if rows:
+            typed = input(f"Tray {len(trays) + 1}: V1 found {rows}x{cols} (Enter = yes, or type e.g. 12x6): ").strip()
+        else:
+            typed = input(f"Tray {len(trays) + 1}: V1 is not sure. Complete rows x cols, e.g. 12x6: ").strip()
+        if typed or not rows:
+            rows, cols = map(int, typed.lower().split("x"))
         cut = input("Lines cut by the photo: top,right,bottom,left (Enter = none): ").strip()
         trays.append(dict(rows=rows, cols=cols, corners=c, cut_lines=tuple(map(int, cut.split(","))) if cut else (0, 0, 0, 0)))
 
@@ -114,7 +132,7 @@ def main():
     ap.add_argument("--out", type=Path, default=HERE / "resultats" / "trays")
     a = ap.parse_args()
     img = Image.open(a.photo).convert("RGB")
-    trays = [parse_tray(t) for t in a.tray] if a.tray else ask_trays(img, a.photo.name)
+    trays = [parse_tray(t, img) for t in a.tray] if a.tray else ask_trays(img, a.photo.name)
     a.out.mkdir(parents=True, exist_ok=True)
     done, total, seen = [], 0, 0
     for i, tr in enumerate(trays, 1):

@@ -1,5 +1,7 @@
 # V3 step by step, on 10 different photos
 
+> **Older page.** Made with the second training. The model in use now is the [third](README.md), and photo 7 (loose cubes, no tray) is no longer used for tests.
+
 This page follows 10 photos from the camera picture to the final count, and gives a score for each step and each version.
 
 - None of these photos was used to train V3.

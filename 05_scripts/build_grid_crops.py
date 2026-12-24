@@ -90,7 +90,7 @@ def main():
         if r["class"] in ("empty", "sprouted"):
             (OUT / r["split"] / r["class"]).mkdir(parents=True, exist_ok=True)
     count = defaultdict(int)
-    with open(OUT / "manifest.csv", "w", newline="", encoding="utf-8") as fh, Pool(6) as pool:
+    with open(OUT / "manifest.csv", "w", newline="", encoding="utf-8") as fh, Pool(3) as pool:
         wr = csv.DictWriter(fh, [*rows[0], "zoom", "shift_x", "shift_y", "hidden"])
         wr.writeheader()
         for lines in pool.imap(cut_photo, [(k, v, OUT) for k, v in photos.items()], chunksize=8):

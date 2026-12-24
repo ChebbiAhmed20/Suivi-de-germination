@@ -2,7 +2,7 @@
 
 The geometry (corners, straightening, cut cells) is V0's. What is new: each cell is cut as a square
 two cells wide with the cell in the centre, like the training crops, and scored by the classifier.
-V1 (automatic grid) and V2 (automatic tray) are not built yet, so corners and grid are given by hand.
+Corners and grid come from a person (count_trays.py) or from V2 (count_auto.py).
 """
 import sys
 from pathlib import Path
@@ -23,7 +23,8 @@ class Tray:
     (top, right, bottom, left) is the number of extra lines cut by the photo on each side: they are
     added outwards with the spacing of the complete cells, so a cut line can never bend the grid."""
 
-    def __init__(self, img, corners, rows, cols, cut_lines=(0, 0, 0, 0)):
+    def __init__(self, img, corners, rows, cols, cut_lines=(0, 0, 0, 0), seen=None):
+        self.seen = seen or Image.new("L", img.size, 255)       # white where the photo exists
         c = order_corners(corners)
         top, right, bottom, left = cut_lines
         if any(cut_lines):
@@ -57,7 +58,7 @@ class Tray:
 
     def cut_share(self, r, k):
         """Share of the cell that lies outside the photo, 0 to 1."""
-        m = self.warp(k, r, k + 1, r + 1, 40, 40, Image.new("L", self.img.size, 255))
+        m = self.warp(k, r, k + 1, r + 1, 40, 40, self.seen)
         return float((np.asarray(m) < 128).mean())
 
     def cut(self, r, k):

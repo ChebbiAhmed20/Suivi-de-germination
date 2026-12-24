@@ -1,5 +1,7 @@
 # V3 before and after the second training
 
+> **Older page.** Made with the second training. The model in use now is the [third](README.md), and photo 7 (loose cubes, no tray) is no longer used for tests.
+
 The same photos, the same grid, two models. **First training**: cells cut perfectly around their label. **Second training**: the same cells, also cut like a real grid does.
 
 **How to read the pictures.** Green = sprouted, orange = unsure, red = empty, grey = cut by the photo. The dots in the first picture are the true answer; an orange dot means nobody can judge that cell, so it is not counted. A white X is a wrong answer.

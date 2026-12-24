@@ -1,19 +1,37 @@
 # V3: the trained cell classifier
 
-A small neural network (YOLO26n-cls, 1.5 million parameters) that looks at one cell crop and gives a score from 0 (empty) to 1 (sprouted). Trained on 24/12/2026, **on public photos only**: a first time on perfectly cut cells, a second time on cells cut like a real grid does. The second one is the model in use.
+A small neural network (YOLO26n-cls, 1.5 million parameters) that looks at one cell crop and gives a score from 0 (empty) to 1 (sprouted). Trained on 24/12/2026, **on public photos only**: a first time on perfectly cut cells, then on cells cut like a real grid does. The third training, without the photos that show no tray, is the model in use.
 
 ```powershell
 python 05_scripts/build_grid_crops.py  # cut the cells like a real grid (40 seconds)
 python 06_modele/v3/train_v3.py       # 5 to 17 minutes per run on the RTX 2050
 python 06_modele/v3/evaluate_v3.py    # score every run and V0 on the same test cells
-python 06_modele/v3/count_trays.py photo.jpg   # count every tray of a photo
+python 06_modele/v3/count_trays.py photo.jpg   # count every tray of a photo (corners by hand; automatic: see V2)
 ```
 
 The model in use is `06_modele/v3/weights/v3_cells.pt` (3 MB, in git). `v3_cells_first.pt` is the first training, kept to compare. After a new training, a model only replaces `v3_cells.pt` if it scores better.
 
 **Licence of the models:** made with Ultralytics (AGPL-3.0) and trained partly on the Kaggle plugs (CC BY-NC-SA 4.0, non-commercial). For a commercial use, train again without that set.
 
-**See it work:** [10 photos step by step, with scores](step_by_step.md) and [before / after the second training](before_after.md).
+**See it work:** [10 photos step by step, with scores](step_by_step.md) and [before / after the second training](before_after.md), both made with the second training. The newest pictures are in the [V2 comparison](../v2/comparison.md).
+
+## Third training: without the photos that show no tray
+
+28 Cabai photos show loose cubes in a bowl or on a bench, not a tray. They are no longer used, neither for training nor for testing. Everything else is the same as in the second training.
+
+**Cabai test cells (1,473), cut like a real grid, 3 runs each:**
+
+| | V0 (green score) | Second training | Third training |
+|---|---|---|---|
+| Sprouted found | 21 % | 84 to 89 % | 86 to 88 % |
+| Empty found | 83 % | 91 to 92 % | **97 %** |
+| Wrong | 22 % | 3 to 4 % | 3 % |
+| Unsure | 10 % | 4 to 7 % | **2 to 3 %** |
+| Small shoots / roots found (67 cells) | 57 % | 67 to 72 % | 66 to 76 % |
+
+**Better on empty cells, no better on sprouts.** On the 68 test photos of the whole chain, the new model finds 92 % of the empty cells (80 % before), but calls 16 % of the sprouted cells empty (9 % before). Cells that were "unsure" are now more often called empty.
+
+The model in use is run `tray_seed0`, epoch 5: the best score **on the validation trays**, as before.
 
 ## Second training: cells cut like a real grid
 
@@ -39,7 +57,7 @@ On perfectly cut cells it stays about the same: 87 to 94 % of sprouted and 92 to
 | ... false alarms | 26 | **10** | 20, 7, 14 |
 | Three more trays, right (213 cells) | 174 | **194** | 197, 188, 193 |
 
-All four new runs beat the first V3. The model in use is run `grid_seed0`, epoch 1, because it has the best score **on the validation trays**. Run `grid_seed1` does better on these photos, but they are test photos: choosing on them would make the score look better than it is. The fourth run includes the plug-tray set, again with no clear gain.
+All four new runs beat the first V3. The model kept then was run `grid_seed0`, epoch 1, because it has the best score **on the validation trays**. Run `grid_seed1` does better on these photos, but they are test photos: choosing on them would make the score look better than it is. The fourth run includes the plug-tray set, again with no clear gain.
 
 **What did not improve:** white shoots without green, and the foam board with small cubes far apart, which got worse (6 of 19 right, 12 before).
 
@@ -78,6 +96,6 @@ From the first training. Cells its three runs get wrong on average (28 of 4,123)
 
 - **Not tested on our own trays.** This is the only score that counts, and it does not exist yet.
 - **Small cubes far apart** (foam board) are not solved: the training stops at a cell 2.2 times wider than the label box.
-- Corners and grid are still placed by hand; an automatic grid may make larger errors than the ones in the training.
+- The scores above use a grid placed by hand. With the automatic grid, V3 loses 1 to 3 points: see [V2](../v2/README.md).
 - Roots alone are not solved: 226 training examples. Close-up photos of our own trays in the first days after sowing are what will help most.
 - Ultralytics is AGPL-3.0: see [doc 06](../../02_documentation/06_vision_models.md).
