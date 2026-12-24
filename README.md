@@ -25,9 +25,9 @@ The goal is to know, every day and for every order, **how many cells have sprout
 | [`01_cahier_des_charges/`](01_cahier_des_charges/) | Project specification (French). `.md` = current version 1.1; `.pdf` = original version 1.0 | [Cahier des charges v1.1](01_cahier_des_charges/Cahier_des_charges_Suivi_Germination_v1.1.md) |
 | [`02_documentation/`](02_documentation/) | Technical docs (English) with figures | [01 How the model works](02_documentation/01_model_pipeline.md) |
 | [`03_collecte_photos/`](03_collecte_photos/) | How to take the photos and videos: full protocol + simple picture guide for the operator (open the `index.html` files in a browser) | [Picture guide](03_collecte_photos/guide_simple/index.html) |
-| [`04_donnees/`](04_donnees/) | Public datasets, the per-cell dataset `cells/`, and the dataset review page | [Datasets README](04_donnees/README.md) |
-| [`05_scripts/`](05_scripts/) | Python scripts: build the per-cell dataset, make the doc figures | — |
-| [`06_modele/`](06_modele/) | The model, version by version. **V0** (click corners, typed grid, green score) is done | [V0](06_modele/v0/README.md), [V3](06_modele/v3/README.md) |
+| [`04_donnees/`](04_donnees/) | Public datasets, the label review, the per-cell datasets `cells/` and `cells_grid/` (built on your PC), and the dataset review page | [Datasets README](04_donnees/README.md) |
+| [`05_scripts/`](05_scripts/) | Python scripts: build the per-cell dataset, cut the cells like a real grid, make the doc figures | — |
+| [`06_modele/`](06_modele/) | The model, version by version: **V0** (clicked corners, typed grid, green score) and **V3** (trained cell classifier, counts several trays per photo) | [V3](06_modele/v3/README.md), [V0](06_modele/v0/README.md) |
 
 ## Documentation
 
@@ -40,20 +40,45 @@ The goal is to know, every day and for every order, **how many cells have sprout
 
 ## Common commands
 
-Run from this folder (needs Python, Pillow and numpy: `pip install pillow numpy`):
+Run from this folder.
+
+**Count a tray**
 
 ```powershell
-python 05_scripts/build_cell_dataset.py --include-noncommercial
-python 05_scripts/build_grid_crops.py
-python 05_scripts/make_doc_figures.py
-python 06_modele/v0/tray_v0.py photo.jpg --rows 11 --cols 20
+pip install pillow numpy ultralytics                              # V0 needs only pillow and numpy
+python 06_modele/v0/tray_v0.py photo.jpg --rows 11 --cols 20      # V0: green score, no AI
+python 06_modele/v3/count_trays.py photo.jpg                      # V3: trained model, one or several trays
 ```
 
-The first rebuilds `04_donnees/cells/` from the public datasets (about 30 to 80 s). The second rebuilds the figures in `02_documentation/img/`. The third runs model V0 on a photo: click the 4 tray corners, get the grid and a score per cell.
+Both open a window where you click the 4 corners of the tray. V3 needs the trained model `06_modele/v3/weights/v3_cells.pt`, which is not in git: copy it from a teammate or train it again (below).
 
-## Status (23/12/2026)
+**Rebuild the data and train V3** (download the public datasets first, see the [datasets README](04_donnees/README.md))
 
-- Done: specification v1.1, photo protocol and picture guide, 5 public datasets downloaded, per-cell dataset (~18,000 checked images, split by tray), documentation.
-- Model V0 built and tested on public trays (green score: almost perfect when leaves are visible, but finds only 48 % of the sprouted Cabai cells).
-- Model V3 (trained cell classifier) trained twice on public photos: on cells cut like a real grid it finds 84 to 89 % of the sprouted and 91 to 92 % of the empty Cabai cells (V0: 27 % and 83 %). Still weak on white shoots without green and on small cubes far apart ([10 photos step by step](06_modele/v3/step_by_step.md)), not tested on our trays yet.
-- Next: test V0 on our own trays; build V1 (automatic grid); agree the result format and API with the website team.
+```powershell
+python 05_scripts/build_cell_dataset.py --include-noncommercial   # 1. cells/: one image per cell
+python 05_scripts/build_grid_crops.py                             # 2. cells_grid/: the same cells, cut like a real grid
+python 06_modele/v3/train_v3.py                                   # 3. train (a graphics card is strongly advised)
+python 06_modele/v3/evaluate_v3.py                                # 4. score every run and V0 on the test cells
+```
+
+**Figures of the documentation:** `python 05_scripts/make_doc_figures.py`
+
+**Not in git** (too large, or made again by the scripts): the datasets, the cut cells, the trained models (`*.pt`) and the `resultats/` folders.
+
+## Status (24/12/2026)
+
+| Part | State |
+|---|---|
+| Specification, photo protocol, picture guide | Done |
+| Public data | 5 datasets, about 18,000 checked cell images, split by tray |
+| **V0** geometry + green score | Built, tested on public trays |
+| **V1** automatic grid | Not started: rows × columns are typed |
+| **V2** automatic tray | Not started: corners are clicked |
+| **V3** trained cell classifier | Trained twice on public photos; goal (95 % of empty and of sprouted cells) not reached yet |
+| **V4, V5** live video, Raspberry Pi | Not started |
+| Website | Not started: waits for the result format and API |
+| **Photos of our own trays** | **None yet: this is what blocks the most** |
+
+**V3 in numbers.** On 1,501 Cabai test cells cut like a real grid, it finds 84 to 89 % of the sprouted and 91 to 92 % of the empty cells (V0: 27 % and 83 %). On 10 different public photos it gets 341 of 404 cells right ([step by step](06_modele/v3/step_by_step.md), [before / after the second training](06_modele/v3/before_after.md)). Still weak on white shoots without green and on small cubes far apart.
+
+**Next:** take photos of our own trays and test V0 and V3 on them; build V1; agree the result format and API with the website team.

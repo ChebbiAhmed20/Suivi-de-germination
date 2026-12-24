@@ -1,4 +1,15 @@
-# Public datasets collected (22/12/2026)
+# Datasets
+
+| In this folder | Content | In git? |
+|---|---|---|
+| `tray_groups.csv`, `label_review.csv` | Our corrections of the public data | Yes |
+| `revue_des_jeux_de_donnees/` | Review page of the public datasets (open `index.html`) | Yes |
+| `rf_*`, `kaggle_logiqs_plugs/` | The public datasets, to download from the links below | No |
+| `cells/` | One image per cell, made by `05_scripts/build_cell_dataset.py` | No |
+| `cells_grid/` | The same cells cut like a real grid, made by `05_scripts/build_grid_crops.py` | No |
+| `own_white_foam/`, `photos_brutes/` | Our own photos (not there yet) | No |
+
+## Public datasets collected (22/12/2026)
 
 All Roboflow sets are in YOLOv8 format (`images/` + `labels/` per split, `data.yaml`).
 
@@ -10,7 +21,7 @@ All Roboflow sets are in YOLOv8 format (`images/` + `labels/` per split, `data.y
 | `rf_plant_trays_v1` | [miguel-espinosa/plant-project-trays](https://universe.roboflow.com/miguel-espinosa/plant-project-trays) · CC BY 4.0 | 841 (≈280 originals ×3 augmented), 960×540 | polygons: tray (1 per image) | Basil time-lapse. **Tray outline finder** (no corner markers) |
 | `kaggle_logiqs_plugs` | [Kaggle: Germination Seedling Detection](https://www.kaggle.com/datasets/jeroencrompvoets/germination-seedling-detection) · **CC BY-NC-SA 4.0** | 450 single-plug crops, 251×251 | Pascal VOC XML: Basil 3295, Nothing 10 | One plug with many seedlings, white perlite. Optional, cell-crop pre-training. Non-commercial only |
 
-## Common label mapping (planned)
+## Common label mapping
 
 | Our class | broccoli | cabai | plug_tray |
 |---|---|---|---|

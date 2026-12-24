@@ -9,7 +9,7 @@ Surveillance des plateaux de semis en pépinière, comparaison des commandes jou
 | | |
 |---|---|
 | **Version** | 1.1 — mise à jour avec les décisions techniques et l'avancement (voir [Historique](#historique-des-versions)) |
-| **Date** | 22 décembre 2026 (v1.0 : 17 décembre 2026) |
+| **Date** | 22 décembre 2026, avancement mis à jour le 24 décembre (v1.0 : 17 décembre 2026) |
 | **Porteur du projet** | Club ISC |
 | **Statut** | Document de référence — à valider en réunion de lancement |
 | **Destinataires** | Membres de l'équipe projet, encadrants, pépinière partenaire |
@@ -42,7 +42,7 @@ Surveillance des plateaux de semis en pépinière, comparaison des commandes jou
 11. [Contraintes et risques](#11-contraintes-et-risques)
 12. [Démarche de réalisation](#12-démarche-de-réalisation)
 13. [Organisation, livrables et points à valider](#13-organisation-livrables-et-points-à-valider)
-14. [Avancement au 22 décembre 2026](#14-avancement-au-22-décembre-2026)
+14. [Avancement au 24 décembre 2026](#14-avancement-au-24-décembre-2026)
 
 ---
 
@@ -435,9 +435,13 @@ cart/
       {train,val,test}/{empty,sprouted}/*.jpg
       holdout_unsure/               # nos alvéoles « incertaines » (réglage des seuils)
       manifest.csv  summary.json
+    cells_grid/                     # mêmes alvéoles, découpées comme une vraie grille
     photos_brutes/                  # (à venir) photos du protocole de capture
       raw/<date>/  trays.csv  counts.csv  notes.txt
   05_scripts/                       # préparation des données, figures
+  06_modele/                        # le modèle, version par version
+    v0/                             # géométrie + score de vert (sans IA)
+    v3/                             # classifieur d'alvéoles entraîné
 ```
 
 Le découpage train / val / test se fait **par plateau ou par session**, jamais image par image, pour éviter qu'un même plateau apparaisse dans l'entraînement et dans le test.
@@ -640,7 +644,7 @@ Une réunion a lieu à la fin de chaque étape. Chaque membre remplit un rapport
 
 ---
 
-## 14. Avancement au 22 décembre 2026
+## 14. Avancement au 24 décembre 2026
 
 > L'étape 2 (données) est bien engagée côté données publiques ; il manque maintenant nos propres photos, qui sont la donnée la plus importante.
 
@@ -654,6 +658,8 @@ Une réunion a lieu à la fin de chaque étape. Chaque membre remplit un rapport
 | Jeux publics téléchargés | 5 jeux : brocoli (plateau blanc), Cabai (stades précoces), plug-tray, plant-project-trays (contours), Kaggle (licence NC) | `04_donnees/` + `04_donnees/README.md` |
 | Jeu par alvéole | ≈ 18 000 images 128 × 128, alvéole au centre + bordure (train : 3 408 vides / 8 333 levées ; val : 1 432 / 707 ; test : 1 224 / 2 899), séparées par plateau, plus 3 520 « incertaines » à part | `04_donnees/cells/`, script `05_scripts/build_cell_dataset.py` |
 | Documentation technique | Fonctionnement du modèle, préparation des données, utilisation du jeu | `02_documentation/01_model_pipeline.md`, `02_documentation/02_dataset_preparation.md`, `02_documentation/03_using_the_dataset.md` |
+| Modèle V0 | Coins cliqués, grille saisie, score de vert par alvéole (sans IA) ; testé sur des plateaux publics | `06_modele/v0/` |
+| Modèle V3 | Classifieur d'alvéoles entraîné deux fois sur les données publiques. Sur 1 501 alvéoles de test Cabai découpées comme une vraie grille : 84 à 89 % des levées et 91 à 92 % des vides reconnues (objectif : 95 %). **Pas encore testé sur nos plateaux** | `06_modele/v3/` |
 
 ### 14.2 Jeux publics : bilan
 
@@ -675,9 +681,9 @@ Une réunion a lieu à la fin de chaque étape. Chaque membre remplit un rapport
 | # | Action | Responsable |
 |---|---|---|
 | 1 | Démarrer la série de photos : 8–10 plateaux, chaque jour de J0 à ≈ J14, + vidéos | Pôle données |
-| 2 | Entraîner un premier classifieur d'alvéoles sur le jeu public | Pôle IA |
+| 2 | ~~Entraîner un premier classifieur d'alvéoles sur le jeu public~~ **Fait le 24/12/2026 (V3)** | Pôle IA |
 | 3 | Entraîner le détecteur de plateau (plant-project-trays) | Pôle IA |
-| 4 | Écrire le script complet photo → plateau → grille → classification → comptage | Pôle IA |
+| 4 | Écrire le script complet photo → plateau → grille → classification → comptage (fait avec coins et grille donnés à la main ; reste l'automatique, V1 et V2) | Pôle IA |
 | 5 | Annoter nos photos dans Roboflow (une boîte par alvéole) et isoler 2 plateaux de test | Pôle données |
 | 6 | Ajuster et tester sur nos plateaux ; comparer avec la baseline ExG et le détecteur entier | Pôle IA |
 | 7 | Répondre aux points ouverts de la section 13.4 (Pi sur chariot ou fixe, rôle de l'ESP32, grille exacte, culture) | Équipe + pépinière |

@@ -104,6 +104,8 @@ On the cart the camera sits on an arm, above and to the side of the trays: it lo
 
 ### V3: the AI score
 
+**Status (24/12/2026):** built before V1 and V2, and trained twice on public photos ([results](../06_modele/v3/README.md)). It beats the V0 green score on the test trays, but does not reach 95 % yet. Corners and rows × columns are still given by hand. Still to do: fine-tune and test on our own photos, then set the thresholds.
+
 | | |
 |---|---|
 | **Goal** | Replace the green score with a more reliable trained model |
@@ -137,7 +139,7 @@ On the cart the camera sits on an arm, above and to the side of the trays: it lo
 | V3 | Photos with **one box per cell**: empty or sprouted |
 | V4 | Videos of slow passes along a bench (already in the picture guide) |
 
-**Possible change of order:** if our photos arrive slowly, do V3 before V2. The classifier can start on public data; the tray model needs our photos more.
+**Order changed (24/12/2026):** our photos are not there yet, so V3 was started before V1 and V2. The classifier can start on public data; the tray model needs our photos more.
 
 ---
 

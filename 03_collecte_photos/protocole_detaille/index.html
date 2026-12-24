@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tray photo and video capture protocol</title>
-<meta name="claude:search" content="A field guide for photographing and filming seedling trays in a nursery to build a germination counting dataset. Drawn examples show camera height, framing with corner markers, common mistakes, a slow video pass along the bench, a daily schedule, hand-count sheets, file naming and folder layout, and a tick-off checklist for each visit.">
+<meta name="claude:search" content="A field guide for photographing and filming seedling trays in a nursery to build a germination counting dataset. Drawn examples show camera height, framing, common mistakes, a slow video pass along the bench, a daily schedule, hand-count sheets, file naming and folder layout, and a tick-off checklist for each visit.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -101,7 +101,7 @@ footer{padding:28px max(5vw,16px);color:var(--mute);font-size:14px}
 <tbody>
 <tr><td><b>One phone, always the same</b></td><td>A different camera changes colour and sharpness, and the model sees that as a difference.</td><td>Main 1× lens only. No zoom, no portrait mode, no beauty filter, flash off. Highest resolution (12 MP or more).</td></tr>
 <tr><td><b>A stand or tripod with a horizontal arm</b></td><td>Keeps the height and the angle the same every day.</td><td>A cheap selfie tripod with a phone clamp works. Mark the height on it with tape.</td></tr>
-<tr><td><b>4 ArUco markers</b> (printed squares)</td><td>The software finds the 4 corners, straightens the tray and cuts it into cells automatically.</td><td>Print 4 markers about 5 cm wide (IDs 0, 1, 2, 3), laminate them or cover them with tape, and stick one at each tray corner, always in the same order.</td></tr>
+<tr><td><b>A printed checkerboard</b> (A4 or A3, glued on a flat board)</td><td>Only for the camera on the cart's arm: it lets the software measure the camera angle and correct the lens.</td><td>Photographed once, see shot F in section 5. Not needed for the daily phone photos.</td></tr>
 <tr><td><b>Tray tags</b></td><td>So we know which tray is in each photo without guessing.</td><td>A white card with large dark writing: <code>T03</code> and the crop name. Keep it in the same place on the tray rim.</td></tr>
 <tr><td><b>A tape measure and a small level</b> (a phone level app is fine)</td><td>To check the height and that the phone is flat.</td><td>Most phone cameras show a "+" level guide when pointed straight down. Turn it on.</td></tr>
 <tr><td><b>A notebook or a printed count sheet</b></td><td>For the hand counts in section 8.</td><td>The template is in section 8.</td></tr>
@@ -153,21 +153,21 @@ footer{padding:28px max(5vw,16px);color:var(--mute);font-size:14px}
 <div class="two">
 <figure>
 <svg viewBox="0 0 560 360" role="img" aria-labelledby="t-frame">
-<title id="t-frame">Correct framing: phone screen in landscape, the whole tray fills it with a small margin, a marker at each corner and a tray tag on the rim</title>
+<title id="t-frame">Correct framing: phone screen in landscape, the whole tray fills it with a small margin, with a tray tag on the rim</title>
 <rect x="10" y="10" width="540" height="340" rx="26" fill="var(--cam)"/>
 <rect x="30" y="26" width="500" height="308" rx="8" fill="#8a8f86"/>
 <g data-tray="7" transform="translate(56,48) scale(1.1)"></g>
-<g data-markers transform="translate(56,48) scale(1.1)"></g>
 <rect x="215" y="302" width="130" height="26" rx="4" fill="#fff" stroke="#333"/>
 <text x="280" y="320" text-anchor="middle" font-size="14" font-weight="800" fill="#111" style="fill:#111">T03 · tomato</text>
 <g stroke="#fff" stroke-width="1" opacity=".5"><line x1="197" y1="26" x2="197" y2="334"/><line x1="363" y1="26" x2="363" y2="334"/><line x1="30" y1="129" x2="530" y2="129"/><line x1="30" y1="231" x2="530" y2="231"/></g>
 </svg>
-<figcaption>What a good photo looks like on screen: the whole tray, 4 corner markers and the tag, with a small margin all round. Turn on the 3 × 3 grid lines in the camera settings to help centre the tray.</figcaption>
+<figcaption>What a good photo looks like on screen: the whole tray and the tag, with a small margin all round. Turn on the 3 × 3 grid lines in the camera settings to help centre the tray.</figcaption>
 </figure>
 <ul class="rules">
-<li><b>All 4 markers must be fully visible.</b> If one is cut off, the software cannot straighten the tray.</li>
+<li><b>All 4 corners of the tray must be visible.</b> The software uses them to straighten the tray. No printed markers are needed.</li>
 <li><b>The tray fills 80–90% of the screen.</b> Too far away and each cell becomes only a few pixels. Too close and the corners get cut off.</li>
-<li><b>Markers in the same corners every time.</b> For example, ID 0 top-left, 1 top-right, 2 bottom-right, 3 bottom-left, with the tray tag at the bottom.</li>
+<li><b>Each cell must be at least 100 pixels wide.</b> Smaller, and a white root cannot be seen. Zoom in on the photo: if you cannot see the roots, go closer and photograph the tray in two halves.</li>
+<li><b>Same direction every time.</b> Keep the tray tag at the bottom, so row 1 is always row 1.</li>
 <li><b>Tap the middle of the tray to focus</b> before shooting, and check the photo is sharp by zooming in on it.</li>
 <li><b>Nothing on top of the tray.</b> No hands, hoses, labels or tools.</li>
 </ul>
@@ -192,6 +192,7 @@ footer{padding:28px max(5vw,16px);color:var(--mute);font-size:14px}
 <tr><td><b>C. 2–3 close-ups of doubtful cells</b></td><td>Phone about 15 cm above a cell where you cannot tell whether it has sprouted. Put a finger beside the cell (not over it) so we can find it later.</td><td>Helps us label the "unsure" cells correctly in the top-down photo.</td><td><code>_close1.jpg</code></td></tr>
 <tr><td><b>D. Video pass</b></td><td>See section 6. One per bench, not per tray.</td><td>Copies what the cart camera will see. Used to test motion blur and tracking.</td><td><code>_vid.mp4</code></td></tr>
 <tr><td><b>E. A few "hard" trays</b> (once a week)</td><td>Freshly watered trays, dirty foam, an empty tray, a tray with algae or moss.</td><td>Real-life cases the model must not mistake for seedlings.</td><td><code>_top.jpg</code> plus a note in the log</td></tr>
+<tr><td><b>F. Photos from the cart camera</b> (once the camera is on its arm)</td><td>With the camera fixed at its real angle: 2–3 photos of the checkerboard lying flat on the bench, then the usual trays. Again only if the arm is moved.</td><td>The cart camera sees the trays at an angle. The checkerboard lets the software measure that angle and correct it.</td><td><code>_arm.jpg</code></td></tr>
 </tbody></table></div>
 </div></section>
 
@@ -246,7 +247,7 @@ footer{padding:28px max(5vw,16px);color:var(--mute);font-size:14px}
 <tr><td>T04</td><td>7</td><td>28/12 · 10:12</td><td>15</td><td>16</td><td>14</td><td>…</td><td>16</td><td>171 / 220</td><td>7</td><td>A. B.</td></tr>
 </tbody></table></div>
 <ul class="rules" style="margin-top:16px">
-<li><b>Count "sprouted" the same way every time.</b> Suggested rule: a cell counts as sprouted when you can see green or a hook-shaped stem above the soil. Write down "unsure" cells separately instead of guessing.</li>
+<li><b>Count "sprouted" the same way every time.</b> Our rule: a cell counts as sprouted as soon as you can see a root, a hook-shaped stem or anything green coming from the seed. A visible root is enough. Write down "unsure" cells separately instead of guessing.</li>
 <li><b>Take the top-down photo before you count</b>, so your hands do not move anything.</li>
 <li><b>If the nursery does its own count</b>, write that number down too. It tells us how accurate the current manual method is.</li>
 </ul>
@@ -297,7 +298,7 @@ footer{padding:28px max(5vw,16px);color:var(--mute);font-size:14px}
 <div class="tbl"><table>
 <thead><tr><th>Source</th><th>What we take from it</th><th>Its labels become</th></tr></thead>
 <tbody>
-<tr><td><b>Our photos</b></td><td>One image per cell, cut using the 4 markers and the 11 × 20 grid</td><td>We label each cell <b>empty</b>, <b>sprouted</b> or <b>unsure</b> (and the stage, if time allows)</td></tr>
+<tr><td><b>Our photos</b></td><td>One image per cell, cut using the tray corners and its rows × columns</td><td>We label each cell <b>empty</b>, <b>sprouted</b> or <b>unsure</b> (and the stage, if time allows)</td></tr>
 <tr><td>INRAE RGB-D (2025)</td><td>Colour image of each pot only (depth is dropped)</td><td>soil → <b>empty</b> · first appearance, cotyledons, first leaf → <b>sprouted</b></td></tr>
 <tr><td>Plant Methods (2020)</td><td>Pot crops from the 200-pot trays, and their day-to-day sequences</td><td>not germinated → <b>empty</b> · germinated → <b>sprouted</b></td></tr>
 <tr><td>Roboflow plug-tray</td><td>Seedling boxes, turned into per-cell labels</td><td>cell with a seedling box → <b>sprouted</b> · plug without one → <b>empty</b></td></tr>
@@ -329,20 +330,15 @@ function tray(seed){
   }
   return o;
 }
-function markers(){
-  const pos=[[-4,-4],[372,-4],[372,192],[-4,192]];
-  return pos.map((p,i)=>`<g transform="translate(${p[0]},${p[1]})"><rect width="32" height="32" fill="#111"/><rect x="5" y="5" width="22" height="22" fill="#fff"/><rect x="${5+(i%2)*11}" y="${5+(i>1?11:0)}" width="11" height="11" fill="#111"/><rect x="${16-(i%2)*11}" y="16" width="5.5" height="5.5" fill="#111"/></g>`).join('');
-}
 document.querySelectorAll('[data-tray]').forEach(g=>g.innerHTML=tray(+g.dataset.tray));
-document.querySelectorAll('[data-markers]').forEach(g=>g.innerHTML=markers());
 
 /* mistakes */
 const T=(extra,pre)=>`<svg viewBox="0 0 240 150" role="img"><rect width="240" height="150" rx="8" fill="#8a8f86"/>${pre||''}${extra}</svg>`;
-const base=(tf,s)=>`<g transform="${tf}">${tray(s)}${markers()}</g>`;
+const base=(tf,s)=>`<g transform="${tf}">${tray(s)}</g>`;
 const bad=[
  ['Taken at an angle','Far cells look small and squashed, and the grid no longer lines up.','Fix: phone flat, check the level guide.',
-  T(`<g transform="translate(40,30) matrix(.4,0,-.12,.45,30,0)">${tray(5)}${markers()}</g>`)],
- ['Tray cut off','A corner marker is missing, so the tray cannot be straightened.','Fix: raise the phone until all 4 markers show.',
+  T(`<g transform="translate(40,30) matrix(.4,0,-.12,.45,30,0)">${tray(5)}</g>`)],
+ ['Tray cut off','A corner is missing, so the tray cannot be straightened.','Fix: raise the phone until all 4 corners show.',
   T(base('translate(-40,10) scale(.72)',6))],
  ['Too far away','Each cell is only a few pixels wide. Small sprouts disappear.','Fix: the tray should fill 80–90% of the screen.',
   T(base('translate(80,48) scale(.2)',8))],
@@ -378,8 +374,8 @@ tl.insertAdjacentHTML('beforeend',o);
 
 /* checklist */
 const groups=[
- ['Before leaving',['Phone charged, lens wiped clean','Flash off, 1× lens, grid lines and level guide on','Tripod, tape measure, markers, tray tags, count sheet']],
- ['For each tray',['Markers in the right corners and tag on the rim','Phone at the marked height, flat, over the middle','No sun spot, no shadow, nothing on the tray','A. Top-down photo, then zoom in to check it is sharp','B. Two tilted photos (one from each long side)','C. Close-ups of 2–3 doubtful cells']],
+ ['Before leaving',['Phone charged, lens wiped clean','Flash off, 1× lens, grid lines and level guide on','Tripod, tape measure, tray tags, count sheet']],
+ ['For each tray',['Whole tray in the picture, tag at the bottom','Phone at the marked height, flat, over the middle','No sun spot, no shadow, nothing on the tray','A. Top-down photo, then zoom in to check it is sharp','B. Two tilted photos (one from each long side)','C. Close-ups of 2–3 doubtful cells']],
  ['For each bench',['D. Video pass: focus locked, slow, bench number said out loud']],
  ['Hand-count days only (4, 7, 10, 14)',['Count each row, write "unsure" cells separately']],
  ['Same evening',['Copy the files by cable or Drive (not WhatsApp)','Rename the files and put them in raw/<date>/','Update counts.csv and notes.txt']]

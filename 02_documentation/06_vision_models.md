@@ -22,7 +22,7 @@ The job is small: a 128 × 128 crop of one cell → a score from 0 to 1. Around 
   - Licence: **AGPL-3.0**. Fine for us while the code stays public (the repo is public); a closed commercial product would need the Ultralytics licence.
 - **MobileNetV4 / EfficientNet / ConvNeXt-Atto (timm, torchvision).** Same job, **Apache-2.0**. A bit more code to write. Good second model to compare against YOLO26-cls and a backup if the licence becomes a problem.
 
-**Plan:** train YOLO26n-cls first, then one timm model, and compare them on the test set, by source (Broccoli, Cabai, Plug), and on root-only cells.
+**Plan:** YOLO26n-cls first (done 24/12/2026: [V3](../06_modele/v3/README.md)), then one timm model, and compare them on the test set, by source (Broccoli, Cabai, Plug), and on root-only cells.
 
 ## 2. Foundation models — NVIDIA C-RADIOv4 and DINOv3
 
@@ -83,7 +83,7 @@ The NVIDIA model that **is** useful is **C-RADIOv4** (section 2).
 
 ## Recommended order
 
-1. **Now:** train YOLO26n-cls on the public cells. Then train one timm model (Apache) and compare.
+1. ~~Train YOLO26n-cls on the public cells~~ (done 24/12/2026: [V3](../06_modele/v3/README.md)). Then train one timm model (Apache) and compare.
 2. **When our photos arrive:** C-RADIOv4 or DINOv3 features + linear probe on our few labels; compare with step 1.
 3. **Labelling:** SAM 3 pre-labels → team corrects in Roboflow; FiftyOne to find wrong labels.
 4. **V1:** OpenCV grid first; RF-DETR / YOLO26n detector only if needed.

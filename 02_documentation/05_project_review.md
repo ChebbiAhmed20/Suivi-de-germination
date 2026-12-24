@@ -2,6 +2,13 @@
 
 A frank look at everything done since the start: what each step produced, a rating, its weak points, and what comes next.
 
+> **Since this review (24/12/2026).** The text and ratings below are the state of 23/12 and are kept as they were. What changed:
+> - labels checked by eye and dataset split by tray (row 7 below);
+> - first classifier trained, twice: [V3](../06_modele/v3/README.md) (row 6);
+> - photo protocol corrected: no more corner markers, roots count as sprouted, resolution and checkerboard added (row 2).
+>
+> **Still first in the list: photos of our own trays (row 1).**
+
 **Rating scale:** 9–10 = done and proven · 7–8 = solid, small gaps · 5–6 = useful but incomplete or unproven · 3–4 = little result · 1–2 = no result.
 
 ## Overall verdict
@@ -132,11 +139,11 @@ Rough split of the effort so far: ~60 % documents and planning, ~25 % data prepa
 | # | Action | Why now | Who | Done when |
 |---|---|---|---|---|
 | 1 | **Take the first photos with the real setup**: camera on its arm, several trays, + 2–3 photos of a printed checkerboard on the bench | Everything else waits for them: calibration, V0 test, resolution check, labelling | Data | 10 tray photos + 3 checkerboard photos in `04_donnees/photos_brutes/` |
-| 2 | **Update the 2 photo guides**: remove ArUco markers, add the angled camera, the checkerboard, the resolution needed for roots | The guides must match what we now know before anyone uses them | Vision | Guides re-published |
+| 2 | ~~**Update the 2 photo guides**: remove ArUco markers, add the angled camera, the checkerboard, the resolution needed for roots~~ **Done 24/12/2026** in the detailed protocol; the simple guide had no markers and stays as it is | The guides must match what we now know before anyone uses them | Vision | Guides re-published |
 | 3 | **Check that roots are visible** on our photos at ≥ 100 px per cell | A root-counting model is impossible if the camera cannot see roots | Vision | Yes/no, with the resolution needed |
 | 4 | **Camera calibration script** (checkerboard → angle + lens correction), needs OpenCV | Required by the angled camera (VIS-00) | Vision | Straight lines stay straight on corrected photos |
 | 5 | **Write the step 0 contract** (result JSON + API endpoints + example data) | Unblocks the whole website track | Backend | Signed off by both tracks |
-| 6 | **Train a first classifier on the public cells** (RTX 2050 on this PC is enough for `yolo11n-cls`), needs Ultralytics | Gives a first real AI score to compare with the green score; can start today | Vision | AUC on the cleaned Cabai test > 0.82 (green score), recall on roots reported separately |
+| 6 | ~~**Train a first classifier on the public cells** (RTX 2050 on this PC is enough for `yolo11n-cls`), needs Ultralytics~~ **Done 24/12/2026** with YOLO26n-cls: [V3](../06_modele/v3/README.md) | Gives a first real AI score to compare with the green score; can start today | Vision | AUC on the cleaned Cabai test > 0.82 (green score), recall on roots reported separately |
 | 7 | ~~**Check the train/test split** for the same tray photographed on different days~~ **Done 24/12/2026**: 76 % of the test cells were affected, now split by tray (see doc 02, section 4) | Otherwise test scores are too optimistic | Vision | Split by tray where needed |
 | 8 | **V1: automatic grid** | Next version of the plan | Vision | Right on ≥ 95 % of our photos, never a silent wrong grid |
 | 9 | **Label our photos** in Roboflow (one box per cell: empty / sprouted, roots count) | Needed to fine-tune the classifier and set thresholds | Data | ≥ 10 labelled trays, 2 kept for test |

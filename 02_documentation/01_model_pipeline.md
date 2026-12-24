@@ -2,7 +2,9 @@
 
 This document explains how the germination counting system turns one video frame of a whole tray into a count of sprouted cells.
 
-> **About the pictures.** Every picture below is a real image from the public datasets we collected (see [02_dataset_preparation.md](02_dataset_preparation.md)). No model has been trained yet. The coloured results show **the dataset's own hand labels**, to illustrate what the model will produce. They are not model predictions.
+> **About the pictures.** Every picture below is a real image from the public datasets we collected (see [02_dataset_preparation.md](02_dataset_preparation.md)). The coloured results show **the dataset's own hand labels**, to illustrate what the model will produce. They are not model predictions. For real results of the trained classifier, see [V3 step by step](../06_modele/v3/step_by_step.md).
+>
+> **What exists today (24/12/2026):** steps 2, 4 and 5 work. The tray corners (step 1) and rows × columns (step 3) are still given by hand; step 6 is not built.
 
 ---
 
@@ -115,7 +117,7 @@ p = 0.00 ─────── 0.30 ─────── 0.70 ─────�
 
 The values 0.30 and 0.70 are starting points. They will be set on our own labelled photos, and can be changed later **without retraining** the model. The sum of all scores also gives an "expected count" for the tray, useful when some cells are doubtful.
 
-All the cells of a tray (about 220 on a 11 × 20 tray) are sent to the classifier together (one batch). On a Raspberry Pi 5, a model of this size should handle one tray in under a second; we will measure this once it is trained.
+All the cells of a tray (about 220 on a 11 × 20 tray) are sent to the classifier together (one batch). On a Raspberry Pi 5, a model of this size should handle one tray in under a second; this is not measured yet.
 
 ![Result for the whole tray](img/pipe_5_result.jpg)
 

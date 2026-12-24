@@ -2,7 +2,7 @@
 
 This document explains how to train the two models of the pipeline (see [01_model_pipeline.md](01_model_pipeline.md)) with the data prepared in [02_dataset_preparation.md](02_dataset_preparation.md), how to add our own photos, and how to judge the result.
 
-> None of this has been run yet. The commands are the planned starting point; adjust them after the first training run.
+> **State on 24/12/2026:** the cell classifier (section 1) is trained on public data, see [V3](../06_modele/v3/README.md). The rest (tray finder, our own photos, thresholds, Raspberry Pi) has not been run yet: those commands are the planned starting point.
 
 ---
 
@@ -34,7 +34,7 @@ Ultralytics installs PyTorch and OpenCV with it. A graphics card (GPU) makes tra
 
 ## 1. Train the cell classifier
 
-> **Done once on 24/12/2026** with [`train_v3.py`](../06_modele/v3/train_v3.py): see the [V3 results](../06_modele/v3/README.md). Prefer that script to the command below, whose default settings crop and cut out parts of the image, which can hide the centre cell.
+> **Done on 24/12/2026** with [`train_v3.py`](../06_modele/v3/train_v3.py) (YOLO26n-cls, trained twice): see the [V3 results](../06_modele/v3/README.md). The second training also uses `cells_grid/`, the same cells cut like a real grid ([`build_grid_crops.py`](../05_scripts/build_grid_crops.py)). Use that script, not the command below, whose default settings crop and cut out parts of the image, which can hide the centre cell.
 
 `04_donnees/cells` already has the layout that YOLO's classify mode expects (`train/`, `val/`, `test/`, one folder per class).
 
@@ -142,7 +142,8 @@ This is the step that will make the biggest difference.
 7. **Fine-tune** the model from step 1 on the new data instead of starting from zero:
 
    ```powershell
-   yolo classify train data=04_donnees/cells model=runs/classify/train/weights/best.pt imgsz=128 epochs=30
+   python 05_scripts/build_grid_crops.py
+   python 06_modele/v3/train_v3.py --model v3_cells.pt --name own_photos
    ```
 
 Once we have enough of our own photos (a few thousand cells), also try training **only** on our data and compare: sometimes the public data stops helping.

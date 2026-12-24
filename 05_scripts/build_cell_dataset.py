@@ -1,6 +1,6 @@
 """
 Build one per-cell classification dataset (empty / sprouted)
-from the public datasets in ../datasets and, later, from our own photos.
+from the public datasets in ../04_donnees and, later, from our own photos.
 
 The model is trained on 2 classes; its probability for "sprouted" is the
 cell's score from 0 to 1. "Unsure" is NOT a trained class: it comes from
