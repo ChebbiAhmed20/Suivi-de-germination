@@ -24,7 +24,7 @@ EXAMPLES = [
     dict(title="Rockwool tray, top row cut by the photo",
          path="rf_cabai_v3/train/images/IMG_1775_JPG.rf.e68aabb6cc64b9fc9ba33ed83a3e4a5d.jpg",
          corners=[(0, -14), (410, -14), (410, 400), (0, 400)], rows=11, cols=8),
-    dict(title="Another rockwool tray, bottom row cut",
+    dict(title="Another rockwool tray, bottom row slightly cut",
          path="rf_cabai_v3/test/images/IMG_1771_JPG.rf.12eda57b252ecbdc6abe0a7a67ce79e5.jpg",
          corners=[(18, 38), (410, 38), (410, 420), (18, 420)], rows=11, cols=8),
     dict(title="Plug tray between other trays",

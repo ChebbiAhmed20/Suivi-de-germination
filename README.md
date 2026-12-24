@@ -27,7 +27,7 @@ The goal is to know, every day and for every order, **how many cells have sprout
 | [`03_collecte_photos/`](03_collecte_photos/) | How to take the photos and videos: full protocol + simple picture guide for the operator (open the `index.html` files in a browser) | [Picture guide](03_collecte_photos/guide_simple/index.html) |
 | [`04_donnees/`](04_donnees/) | Public datasets, the per-cell dataset `cells/`, and the dataset review page | [Datasets README](04_donnees/README.md) |
 | [`05_scripts/`](05_scripts/) | Python scripts: build the per-cell dataset, make the doc figures | — |
-| [`06_modele/`](06_modele/) | The model, version by version. **V0** (click corners, typed grid, green score) is done | [V0](06_modele/v0/README.md) |
+| [`06_modele/`](06_modele/) | The model, version by version. **V0** (click corners, typed grid, green score) is done | [V0](06_modele/v0/README.md), [V3](06_modele/v3/README.md) |
 
 ## Documentation
 
@@ -54,4 +54,5 @@ The first rebuilds `04_donnees/cells/` from the public datasets (about 30 to 80 
 
 - Done: specification v1.1, photo protocol and picture guide, 5 public datasets downloaded, per-cell dataset (~18,000 checked images, split by tray), documentation.
 - Model V0 built and tested on public trays (green score: almost perfect when leaves are visible, but finds only 48 % of the sprouted Cabai cells).
+- Model V3 (trained cell classifier) trained once on public photos: finds 87 to 90 % of the sprouted Cabai cells (V0: 48 %), still weak on roots without green and on cells cut by a real grid ([10 photos step by step](06_modele/v3/step_by_step.md)), not tested on our trays yet.
 - Next: test V0 on our own trays; build V1 (automatic grid); agree the result format and API with the website team.

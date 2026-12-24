@@ -21,7 +21,7 @@ Usage (from the project folder):
 In the click window: click the 4 corners (any order), Backspace = undo,
 Enter = accept, Esc = skip the photo. If the tray is cut by the edge of the
 photo, click its real corner in the grey margin around the photo: cells that
-fall partly outside the photo are marked "cut", are never scored or counted,
+fall more than 20 % outside the photo are marked "cut", are never scored or counted,
 and the result is flagged "tray_incomplete". If the corners were saved before in
 <photo>.json, use --reuse to skip clicking.
 
@@ -51,7 +51,7 @@ DEFAULTS = dict(
     full_green=0.04,   # share of green pixels that gives a score of 1.0 (tuned on public val cells)
     t_empty=0.30,      # score < t_empty  -> empty
     t_sprouted=0.70,   # score > t_sprouted -> sprouted; in between -> unsure
-    max_cut=0.03,      # a cell with more than 3 % of its area outside the photo is "cut": not scored
+    max_cut=0.20,      # a cell with more than 20 % of its area outside the photo is "cut": not scored
 )
 
 

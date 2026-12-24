@@ -67,7 +67,7 @@ On the cart the camera sits on an arm, above and to the side of the trays: it lo
 | **3. Corners and grid** | Find the tray corners, straighten, place the grid at the level of the **substrate** (at an angle, the bottom of a cell is offset from its top edge) | V0 → V2 |
 | **4. Cells with a tolerance** | Each cell is judged on an image that shows it **in the centre plus half a cell of its neighbours on every side**. The model answers only for the centre cell: "does a plant grow from **this** cell's seed?". A leaf or root that leans into the next cell is then counted for the cell it comes from, and not lost | V3 (the dataset already uses these crops) |
 
-**Rule for every version — cut cells:** a cell partly outside the photo (more than 3 % of its area) is marked **"cut"**. It is never scored or counted; the sprouting rate uses visible cells only, and the result is flagged "tray incomplete". Built in V0 (you click the tray corner in a grey margin outside the photo); V2 must do it from the detected tray outline; V4 should prefer the frame where the whole tray is visible.
+**Rule for every version — cut cells:** a cell partly outside the photo (more than 20 % of its area; 3 % before 24/12/2026) is marked **"cut"**. It is never scored or counted; the sprouting rate uses visible cells only, and the result is flagged "tray incomplete". Built in V0 (you click the tray corner in a grey margin outside the photo); V2 must do it from the detected tray outline, **for every tray in the photo** (V3 already counts several trays, marked by hand); V4 should prefer the frame where the whole tray is visible.
 
 ### V0: the skeleton (no AI)
 

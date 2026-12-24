@@ -34,6 +34,8 @@ Ultralytics installs PyTorch and OpenCV with it. A graphics card (GPU) makes tra
 
 ## 1. Train the cell classifier
 
+> **Done once on 24/12/2026** with [`train_v3.py`](../06_modele/v3/train_v3.py): see the [V3 results](../06_modele/v3/README.md). Prefer that script to the command below, whose default settings crop and cut out parts of the image, which can hide the centre cell.
+
 `04_donnees/cells` already has the layout that YOLO's classify mode expects (`train/`, `val/`, `test/`, one folder per class).
 
 ```powershell

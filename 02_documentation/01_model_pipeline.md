@@ -94,7 +94,7 @@ Look at the top row: some "empty" cells show a leaf from the **next** cell leani
 
 ---
 
-**Cells cut by the photo edge.** If the tray is not fully in the picture, some cells are only partly visible. A cell with more than 3 % of its area outside the photo is marked **"cut"**: it is never scored or counted, the sprouting rate is computed on visible cells only, and the tray result is flagged "tray incomplete". With video, the best frame is the one where the whole tray is visible, so this should be rare.
+**Cells cut by the photo edge.** If the tray is not fully in the picture, some cells are only partly visible. A cell with more than 20 % of its area outside the photo is marked **"cut"**: it is never scored or counted, the sprouting rate is computed on visible cells only, and the tray result is flagged "tray incomplete". Complete cells alone set the grid; cut lines are added outwards with the same spacing. The limit was 3 % until 24/12/2026 ([why 20 %](../06_modele/v3/step_by_step.md#how-cut-lines-are-handled)). With video, the best frame is the one where the whole tray is visible, so this should be rare.
 
 ## Step 5: score each cell, then apply thresholds
 

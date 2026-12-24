@@ -21,7 +21,7 @@ python 06_modele/v0/tray_v0.py photo.jpg --rows 11 --cols 20
 A window opens: **click the 4 corners of the cell area** (inside the tray rim), in any order.
 `Backspace` = undo, `Enter` = accept, `Esc` = skip the photo.
 
-**Tray cut by the edge of the photo?** The photo has a grey margin around it: click the tray's real corner **in the margin**, where the tray would continue, and give the tray's real rows × columns. Cells that fall partly outside the photo are then marked **"cut"** (hatched grey): they are never scored or counted, the sprouting rate uses visible cells only, and the result is flagged `tray_incomplete`.
+**Tray cut by the edge of the photo?** The photo has a grey margin around it: click the tray's real corner **in the margin**, where the tray would continue, and give the tray's real rows × columns. Cells that fall more than 20 % outside the photo are then marked **"cut"** (hatched grey): they are never scored or counted, the sprouting rate uses visible cells only, and the result is flagged `tray_incomplete`.
 
 Other uses:
 
@@ -41,7 +41,7 @@ Results go to `06_modele/v0/resultats/` (not in git):
 | `<photo>.json` | The result in the contract format: grid, corners, counts (including `cut_cells`, `visible_cells`), sum of scores, every cell's score and state |
 | `<photo>_cells.csv` | One line per cell: row, column, score, state, share of green pixels |
 
-Settings (all optional): `--inner 0.70` (part of the cell that is scored), `--exg-min 0.10` (how green a pixel must be), `--full-green 0.04` (share of green that gives a score of 1), `--t-empty 0.30`, `--t-sprouted 0.70`, `--max-cut 0.03` (share of a cell outside the photo above which it is "cut").
+Settings (all optional): `--inner 0.70` (part of the cell that is scored), `--exg-min 0.10` (how green a pixel must be), `--full-green 0.04` (share of green that gives a score of 1), `--t-empty 0.30`, `--t-sprouted 0.70`, `--max-cut 0.20` (share of a cell outside the photo above which it is "cut").
 
 ## Examples
 
