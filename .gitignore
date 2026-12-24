@@ -15,7 +15,9 @@ __pycache__/
 venv/
 runs/
 *.pt
-# ... except the two trained V3 models
+# ... except the trained models in use
+!06_modele/v2/weights/v2_cells.pt
+!06_modele/v2/weights/v2_trays.pt
 !06_modele/v3/weights/v3_cells.pt
 !06_modele/v3/weights/v3_cells_first.pt
 *.onnx
