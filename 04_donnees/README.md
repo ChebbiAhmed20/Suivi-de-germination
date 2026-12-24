@@ -22,7 +22,7 @@ All Roboflow sets are in YOLOv8 format (`images/` + `labels/` per split, `data.y
 - `tray_groups.csv`: which photos show the same tray, and the split of each tray.
 - `label_review.csv`: 21,862 labels checked by eye (empty / sprouted / unsure / skip = left out).
 
-`05_scripts/build_cell_dataset.py` applies both. Details in [doc 02](../02_documentation/02_dataset_preparation.md), section 4.
+`05_scripts/build_cell_dataset.py` applies both. `05_scripts/build_grid_crops.py` then cuts the same cells again like a real grid does, into `cells_grid/`. Details in [doc 02](../02_documentation/02_dataset_preparation.md), section 4.
 
 ## Still missing
 - INRAE RGB-D (doi:10.57745/AMFJTK): repository under maintenance on 22/12.

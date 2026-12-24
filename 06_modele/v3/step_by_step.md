@@ -8,15 +8,15 @@ This page follows 10 photos from the camera picture to the final count, and give
 
 ## In short
 
-| All 10 photos, 404 cells | V0, setting 0.15 (used below) | V0, setting 0.04 (normal tool) | V3 (trained model) |
-|---|---|---|---|
-| **Right answers** | 68 % | 74 % | **80 %** |
-| Sprouted cells found (188) | 51 % | 75 % | **88 %** |
-| Empty cells found (216) | **84 %** | 73 % | 74 % |
-| Wrong answers | 24 % | 17 % | **9 %** |
-| Unsure | 8 % | 9 % | 11 % |
+| All 10 photos, 404 cells | V0, setting 0.15 (used below) | V0, setting 0.04 (normal tool) | V3, first training | V3, second training (used below) |
+|---|---|---|---|---|
+| **Right answers** | 68 % | 74 % | 80 % | **84 %** |
+| Sprouted cells found (188) | 51 % | 75 % | **88 %** | 86 % |
+| Empty cells found (216) | **84 %** | 73 % | 74 % | 83 % |
+| Wrong answers | 24 % | 17 % | 9 % | **7 %** |
+| Unsure | 8 % | 9 % | 11 % | 9 % |
 
-**The most important finding:** V3 is weaker on a real grid than on the dataset. On the same 293 cells it gets **93 %** right when the cell is cut perfectly, and **76 %** when it is cut by the grid. See [Score of each step](#score-of-each-step).
+**The most important finding:** the first V3 only knew perfectly cut cells, and gave many false alarms on a real grid. It was trained again on cells cut like a grid does ([how](README.md#second-training-cells-cut-like-a-real-grid)): 26 false alarms became 10. Two weak points remain: white shoots (photo 5) and small cubes far apart (photo 6, worse than before).
 
 ## The steps
 
@@ -42,9 +42,9 @@ This page follows 10 photos from the camera picture to the final count, and give
 | | Right | Sprouted found | Empty found | Wrong | Unsure |
 |---|---|---|---|---|---|
 | V0 | 80 of 82 | 0 of 1 | 80 of 81 | 1 | 1 |
-| V3 | 53 of 82 | 0 of 1 | 53 of 81 | 14 | 15 |
+| V3 | 69 of 82 | 1 of 1 | 68 of 81 | 5 | 8 |
 
-Each cell is only 20 × 25 pixels. V0 looks good only because there is almost nothing green to find. V3 calls 14 empty cells sprouted, often when a white seed is visible.
+Each cell is only 20 × 25 pixels. V0 looks good only because there is almost nothing green to find. V3 calls 5 empty cells sprouted (14 before the second training).
 
 ### Photo 2: Whole rockwool tray, small seedlings
 
@@ -53,9 +53,9 @@ Each cell is only 20 × 25 pixels. V0 looks good only because there is almost no
 | | Right | Sprouted found | Empty found | Wrong | Unsure |
 |---|---|---|---|---|---|
 | V0 | 78 of 103 | 1 of 26 | 77 of 77 | 23 | 2 |
-| V3 | 88 of 103 | 23 of 26 | 65 of 77 | 6 | 9 |
+| V3 | 93 of 103 | 20 of 26 | 73 of 77 | 6 | 4 |
 
-Tiny seedlings. V0 misses 23 of 26; V3 finds 23 of 26, with 5 false alarms.
+Tiny seedlings. V0 misses 23 of 26; V3 finds 20 of 26 with 1 false alarm (before the second training: 23 of 26 with 5 false alarms).
 
 ### Photo 3: Closer view, green leaves
 
@@ -64,9 +64,9 @@ Tiny seedlings. V0 misses 23 of 26; V3 finds 23 of 26, with 5 false alarms.
 | | Right | Sprouted found | Empty found | Wrong | Unsure |
 |---|---|---|---|---|---|
 | V0 | 12 of 26 | 8 of 22 | 4 of 4 | 9 | 5 |
-| V3 | 25 of 26 | 22 of 22 | 3 of 4 | 0 | 1 |
+| V3 | 24 of 26 | 20 of 22 | 4 of 4 | 2 | 0 |
 
-Green leaves, cells of a good size. This is where V3 works best. It also counts leaning leaves for the right cell; V0 misses them because the leaf is outside the cell's centre.
+Green leaves, cells of a good size. V3 works well here. It also counts leaning leaves for the right cell; V0 misses them because the leaf is outside the cell's centre.
 
 ### Photo 4: Early stage: small shoots and roots
 
@@ -75,9 +75,9 @@ Green leaves, cells of a good size. This is where V3 works best. It also counts 
 | | Right | Sprouted found | Empty found | Wrong | Unsure |
 |---|---|---|---|---|---|
 | V0 | 9 of 24 | 9 of 9 | 0 of 15 | 15 | 0 |
-| V3 | 16 of 24 | 7 of 9 | 9 of 15 | 4 | 4 |
+| V3 | 16 of 24 | 5 of 9 | 11 of 15 | 0 | 8 |
 
-V0 calls everything sprouted: this rockwool is yellow-green. V3 is better, but has 3 false alarms and misses one shoot.
+V0 calls everything sprouted: this rockwool is yellow-green. V3 makes no wrong answer, but it is unsure for 8 cells, 4 of them real shoots.
 
 ### Photo 5: Early stage, camera at an angle
 
@@ -86,7 +86,7 @@ V0 calls everything sprouted: this rockwool is yellow-green. V3 is better, but h
 | | Right | Sprouted found | Empty found | Wrong | Unsure |
 |---|---|---|---|---|---|
 | V0 | 10 of 28 | 10 of 10 | 0 of 18 | 18 | 0 |
-| V3 | 17 of 28 | 2 of 10 | 15 of 18 | 6 | 5 |
+| V3 | 20 of 28 | 2 of 10 | 18 of 18 | 4 | 4 |
 
 Straightening corrects the angle well, and the bottom right cell, slightly cut by the photo, is still scored. V3 finds only 2 of 10 early shoots: white, without leaves. **This is the main weakness.**
 
@@ -97,9 +97,9 @@ Straightening corrects the angle well, and the bottom right cell, slightly cut b
 | | Right | Sprouted found | Empty found | Wrong | Unsure |
 |---|---|---|---|---|---|
 | V0 | 19 of 19 | 0 of 0 | 19 of 19 | 0 | 0 |
-| V3 | 12 of 19 | 0 of 0 | 12 of 19 | 2 | 5 |
+| V3 | 6 of 19 | 0 of 0 | 6 of 19 | 3 | 10 |
 
-The cubes are tiny compared with the cell. V3 never saw this scale (it learned from crops cut around the cube), so it hesitates on empty cells.
+The cubes are tiny compared with the cell. **The second training made this worse** (12 of 19 before): the grid cell is almost 6 times wider than the cube, and the training stops at 2.2 times. Our own foam trays look more like this photo than like the others, so they must be photographed and added.
 
 ### Photo 7: Loose cubes, no real tray
 
@@ -108,9 +108,9 @@ The cubes are tiny compared with the cell. V3 never saw this scale (it learned f
 | | Right | Sprouted found | Empty found | Wrong | Unsure |
 |---|---|---|---|---|---|
 | V0 | 9 of 10 | 9 of 9 | 0 of 1 | 1 | 0 |
-| V3 | 10 of 10 | 9 of 9 | 1 of 1 | 0 | 0 |
+| V3 | 9 of 10 | 9 of 9 | 0 of 1 | 1 | 0 |
 
-No tray, so a regular grid fits only roughly. It still works here because the cubes are large and the shoots are clear.
+No tray, so a regular grid fits only roughly. It still works here because the cubes are large and the shoots are clear; the one empty cube is a false alarm.
 
 ### Photo 8: Plug tray outdoors, white perlite
 
@@ -119,9 +119,9 @@ No tray, so a regular grid fits only roughly. It still works here because the cu
 | | Right | Sprouted found | Empty found | Wrong | Unsure |
 |---|---|---|---|---|---|
 | V0 | 54 of 72 | 53 of 71 | 1 of 1 | 9 | 9 |
-| V3 | 67 of 72 | 66 of 71 | 1 of 1 | 2 | 3 |
+| V3 | 71 of 72 | 71 of 71 | 0 of 1 | 0 | 1 |
 
-V3 recognises 66 of 71 seedlings although this kind of tray was left out of its training.
+V3 recognises all 71 seedlings although this kind of tray was left out of its training. It is unsure about the only empty cell.
 
 ### Photo 9: Black tray, large leaves, photo cuts the tray
 
@@ -141,9 +141,9 @@ The photo shows only part of the tray: 7 of the 9 cells are cut and rightly not 
 | | Right | Sprouted found | Empty found | Wrong | Unsure |
 |---|---|---|---|---|---|
 | V0 | 3 of 38 | 3 of 38 | 0 of 0 | 19 | 16 |
-| V3 | 34 of 38 | 34 of 38 | 0 of 0 | 3 | 1 |
+| V3 | 31 of 38 | 31 of 38 | 0 of 0 | 6 | 1 |
 
-The lens bends the lines, so the grid drifts at the left side. V3 sees half a cell around each cell and still finds 34 of 38. The camera calibration will correct the grid itself.
+The lens bends the lines, so the grid drifts at the left side. V3 sees half a cell around each cell and still finds 31 of 38 (34 before the second training). The camera calibration will correct the grid itself.
 
 ## Several trays in one photo, and trays cut by the photo
 
@@ -161,17 +161,17 @@ Click the 4 corners of a tray, press Enter, type its rows x columns, then go on 
 2. Say how many lines are cut on each side. They are added outwards with the same spacing, so a cut line can never bend the grid of the tray.
 3. A cell is scored when **at most 20 %** of it is outside the photo (it was 3 % before). Otherwise it is grey and not counted.
 
-Why 20 %: we hid a part of 1,429 complete Cabai test cells, from each of the 4 sides, and scored them again with V3.
+Why 20 %: we hid a part of 1,429 complete Cabai test cells, from each of the 4 sides, and scored them again with V3 (second training).
 
 | Part of the cell hidden | Sprouted found | Empty found | Wrong |
 |---|---|---|---|
-| 0 % | 88 % | 98 % | 2.2 % |
-| 3 % (old limit) | 86 % | 98 % | 2.5 % |
-| 10 % | 85 % | 98 % | 2.7 % |
-| **20 % (new limit)** | **84 %** | **96 %** | **3.0 %** |
-| 30 % | 80 % | 97 % | 3.6 % |
-| 40 % | 65 % | 99 % | 6.9 % |
-| 50 % | 52 % | 98 % | 10.2 % |
+| 0 % | 89 % | 97 % | 2.6 % |
+| 3 % (old limit) | 87 % | 97 % | 2.6 % |
+| 10 % | 87 % | 97 % | 2.7 % |
+| **20 % (new limit)** | **87 %** | **97 %** | **2.9 %** |
+| 30 % | 81 % | 96 % | 3.4 % |
+| 40 % | 70 % | 98 % | 5.8 % |
+| 50 % | 62 % | 97 % | 8.3 % |
 
 This is a simulation on perfectly cut cells. The same limit applies to V0.
 
@@ -183,15 +183,15 @@ A white dot marks a cell that is partly cut but still scored.
 
 ![Four trays](exemples/multi/MVIMG_20250308_102424.jpg)
 
-**A tray cut on three sides.** The left column and the bottom row are now scored, the right column (more than half missing) is not. That is 12 more cells; 9 of them can be judged and V3 gets all 9 right. Whole photo: 34 of 35 right.
+**A tray cut on three sides.** The left column and the bottom row are now scored, the right column (more than half missing) is not. That is 12 more cells; 9 of them can be judged and V3 gets all 9 right. Whole photo: 33 of 35 right.
 
 ![Tray cut on three sides](exemples/multi/IMG_1799.jpg)
 
-**Two trays, small seedlings.** Tray 1: 88 of 103 right. Tray 2: 74 of 88 right, but only 6 of the 13 sprouted cells are found.
+**Two trays, small seedlings.** Tray 1: 93 of 103 right. Tray 2: 77 of 88 right, but only 7 of the 13 sprouted cells are found.
 
 ![Two trays with small seedlings](exemples/multi/IMG_1725.jpg)
 
-**Two trays, almost nothing sprouted.** Both are processed, **but the count is wrong**: V3 announces 53 sprouted cells, while only 3 cells are labelled sprouted (61 more cells cannot be judged). It makes 27 false alarms on the 172 cells we can judge. This is the weakness of step 5 below: V3 must be trained again with random zoom and shifts.
+**Two trays, almost nothing sprouted.** V3 announces 11 sprouted cells (**53 before the second training**), while 3 cells are labelled sprouted; 61 more cells cannot be judged. On the 169 empty cells it makes 7 false alarms (27 before).
 
 ![Two trays almost empty](exemples/multi/IMG_1607.jpg)
 
@@ -218,33 +218,33 @@ Lowest: photo 9 (the labels there surround the whole plant, not the cell), the f
 
 ### Step 5: cutting the cell
 
-V3 on the same 293 complete cells (photos 1 to 7 and 9), changing only how the cell is cut:
+V3 on the same 294 cells (photos 1 to 7 and 9), changing only how the cell is cut. The first training was measured on 293 of them:
 
-| How the cell is cut | Right answers | False alarms | Sprouts missed |
+| How the cell is cut | First training, right | Second training, right | False alarms, first → second |
 |---|---|---|---|
-| Perfect: centred on the cube, tight around it (like the training images) | **93 %** (272) | 1 | 7 |
-| Position from the grid, tight size | 91 % (268) | 5 | 12 |
-| Perfect position, size from the grid | 83 % (243) | 8 | 3 |
-| Position and size from the grid | 75 % (220) | 19 | 7 |
-| **The real pipeline** (same, plus straightening) | **76 %** (223) | 26 | 5 |
+| Perfect: centred on the cube, tight around it (like the training images) | 93 % | 93 % (274) | 1 → 2 |
+| Position from the grid, tight size | 91 % | 91 % (269) | 5 → 1 |
+| Perfect position, size from the grid | 83 % | 83 % (244) | 8 → 13 |
+| Position and size from the grid | 75 % | 82 % (241) | 19 → 10 |
+| **The real pipeline** (same, plus straightening) | **76 %** | **81 %** (239) | 26 → 10 |
 
-So the size matters most. The training images were cut tightly around the rockwool cube, but a grid cell also contains the walls around it: 1.0 to 1.5 times wider here, and almost 6 times on the foam board. V3 never learned this. **The fix is to train again with random zoom and small shifts**, so that the model accepts cells that are not perfectly cut.
+Size matters most. The first training images were cut tightly around the rockwool cube, but a grid cell also contains the walls around it: 1.0 to 1.5 times wider here, and almost 6 times on the foam board. The second training adds cells cut this way. It helps on the trays and hurts on the foam board: **without photo 6, the real pipeline goes from 77 % to 85 % right**.
 
 ### Steps 6 and 7: score and decision, photo by photo
 
 | Photo | V0 right | V3 right | V3 right with perfect cutting |
 |---|---|---|---|
-| 1. Whole rockwool tray, almost no sprouts | 98 % | 65 % | 98 % |
-| 2. Whole rockwool tray, small seedlings | 76 % | 85 % | 94 % |
-| 3. Closer view, green leaves | 46 % | 96 % | 96 % |
+| 1. Whole rockwool tray, almost no sprouts | 98 % | 84 % | 98 % |
+| 2. Whole rockwool tray, small seedlings | 76 % | 90 % | 93 % |
+| 3. Closer view, green leaves | 46 % | 92 % | 96 % |
 | 4. Early stage: small shoots and roots | 38 % | 67 % | 96 % |
-| 5. Early stage, camera at an angle | 36 % | 61 % | 68 % |
-| 6. Foam board, small dark cubes far apart | 100 % | 63 % | 100 % |
-| 7. Loose cubes, no real tray | 90 % | 100 % | 80 % |
-| 8. Plug tray outdoors, white perlite | 75 % | 93 % | — |
+| 5. Early stage, camera at an angle | 36 % | 71 % | 75 % |
+| 6. Foam board, small dark cubes far apart | 100 % | 32 % | 100 % |
+| 7. Loose cubes, no real tray | 90 % | 90 % | 80 % |
+| 8. Plug tray outdoors, white perlite | 75 % | 99 % | — |
 | 9. Black tray, large leaves, photo cuts the tray | 100 % | 100 % | 100 % |
-| 10. Fisheye camera above a tray | 8 % | 89 % | — |
-| **All cells** | **68 %** | **80 %** | 93 % (photos 1 to 7 and 9) |
+| 10. Fisheye camera above a tray | 8 % | 82 % | — |
+| **All cells** | **68 %** | **84 %** | 93 % (photos 1 to 7 and 9) |
 
 ## Score of each version
 
@@ -253,7 +253,7 @@ So the size matters most. The training images were cut tightly around the rockwo
 | **V0** | Corners and grid by hand, green colour | Done | 68 to 74 % right, 51 to 75 % of sprouted found, depending on the green setting |
 | **V1** | Automatic grid | **Not built** | No score. The grid by hand sets the level to reach |
 | **V2** | Automatic tray corners | **Not built** | No score |
-| **V3** | Trained model for the score | First training done | **80 % right, 88 % of sprouted found**, corners and grid still by hand |
+| **V3** | Trained model for the score | Trained twice | **84 % right, 86 % of sprouted found**, corners and grid still by hand |
 | **V4** | Live video | **Not built** | No score |
 | **V5** | Ready for the Raspberry Pi | **Not built** | No score |
 

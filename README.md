@@ -44,6 +44,7 @@ Run from this folder (needs Python, Pillow and numpy: `pip install pillow numpy`
 
 ```powershell
 python 05_scripts/build_cell_dataset.py --include-noncommercial
+python 05_scripts/build_grid_crops.py
 python 05_scripts/make_doc_figures.py
 python 06_modele/v0/tray_v0.py photo.jpg --rows 11 --cols 20
 ```
@@ -54,5 +55,5 @@ The first rebuilds `04_donnees/cells/` from the public datasets (about 30 to 80 
 
 - Done: specification v1.1, photo protocol and picture guide, 5 public datasets downloaded, per-cell dataset (~18,000 checked images, split by tray), documentation.
 - Model V0 built and tested on public trays (green score: almost perfect when leaves are visible, but finds only 48 % of the sprouted Cabai cells).
-- Model V3 (trained cell classifier) trained once on public photos: finds 87 to 90 % of the sprouted Cabai cells (V0: 48 %), still weak on roots without green and on cells cut by a real grid ([10 photos step by step](06_modele/v3/step_by_step.md)), not tested on our trays yet.
+- Model V3 (trained cell classifier) trained twice on public photos: on cells cut like a real grid it finds 84 to 89 % of the sprouted and 91 to 92 % of the empty Cabai cells (V0: 27 % and 83 %). Still weak on white shoots without green and on small cubes far apart ([10 photos step by step](06_modele/v3/step_by_step.md)), not tested on our trays yet.
 - Next: test V0 on our own trays; build V1 (automatic grid); agree the result format and API with the website team.

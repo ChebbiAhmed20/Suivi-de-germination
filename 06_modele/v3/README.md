@@ -1,20 +1,49 @@
 # V3: the trained cell classifier
 
-A small neural network (YOLO26n-cls, 1.5 million parameters) that looks at one cell crop and gives a score from 0 (empty) to 1 (sprouted). First training: 24/12/2026, **on public photos only**.
+A small neural network (YOLO26n-cls, 1.5 million parameters) that looks at one cell crop and gives a score from 0 (empty) to 1 (sprouted). Trained on 24/12/2026, **on public photos only**: a first time on perfectly cut cells, a second time on cells cut like a real grid does. The second one is the model in use.
 
 ```powershell
-python 06_modele/v3/train_v3.py       # about 10 minutes on the RTX 2050
+python 05_scripts/build_grid_crops.py  # cut the cells like a real grid (40 seconds)
+python 06_modele/v3/train_v3.py       # 5 to 17 minutes per run on the RTX 2050
 python 06_modele/v3/evaluate_v3.py    # score every run and V0 on the same test cells
 python 06_modele/v3/count_trays.py photo.jpg   # count every tray of a photo
 ```
 
 The model is `06_modele/v3/weights/v3_cells.pt` (3 MB, not in git: train again to get it back).
 
-**See it work:** [10 photos step by step, with scores](step_by_step.md).
+**See it work:** [10 photos step by step, with scores](step_by_step.md) and [before / after the second training](before_after.md).
 
-## Result
+## Second training: cells cut like a real grid
 
-> These scores are for cells **cut perfectly**, from the hand-drawn label boxes. On a real grid V3 is weaker: 76 % right instead of 93 % on the same 293 cells ([details](step_by_step.md#score-of-each-step)).
+The first V3 learned from cells cut tightly around their label box. A real grid cuts wider and a bit off-centre, and V3 then gave many false alarms. For the second training each cell is used 4 times: once cut on its label box, 3 times cut at the real distance between the cells of its photo, with small errors of size and position ([`build_grid_crops.py`](../../05_scripts/build_grid_crops.py)). In 1 case out of 10, up to 20 % of the cell is hidden, like a cell cut by the photo.
+
+**Cabai test cells (1,501), cut like a real grid:**
+
+| | V0 (green score) | First training, 3 runs | Second training, 3 runs |
+|---|---|---|---|
+| Sprouted found | 27 % | 82 to 87 % | 84 to 89 % |
+| Empty found | 83 % | 54 to 71 % | **91 to 92 %** |
+| Wrong | 22 % | 9 to 23 % | **4 to 5 %** |
+| Unsure | 10 % | 11 to 20 % | **4 to 7 %** |
+| Small shoots / roots found (87 cells) | 67 % | 56 to 74 % | 67 to 70 % |
+
+On perfectly cut cells it stays about the same: 87 to 94 % of sprouted and 92 to 97 % of empty found, 2 to 3 % wrong.
+
+**Real trays with the grid placed by hand:**
+
+| | First training (model used) | Second training (model used) | The 3 other new runs |
+|---|---|---|---|
+| 10 example photos, right (404 cells) | 324 | **341** | 360, 347, 352 |
+| ... false alarms | 26 | **10** | 20, 7, 14 |
+| Three more trays, right (213 cells) | 174 | **194** | 197, 188, 193 |
+
+All four new runs beat the first V3. The model in use is run `grid_seed0`, epoch 1, because it has the best score **on the validation trays**. Run `grid_seed1` does better on these photos, but they are test photos: choosing on them would make the score look better than it is. The fourth run includes the plug-tray set, again with no clear gain.
+
+**What did not improve:** white shoots without green, and the foam board with small cubes far apart, which got worse (6 of 19 right, 12 before).
+
+These example photos also showed us the problem in the first place, so they are not a fully independent test.
+
+## First training: cells cut perfectly
 
 Test trays never seen in training. Empty = score below 0.30, sprouted = above 0.70, unsure in between. Labels: the reviewed ones ([doc 02](../../02_documentation/02_dataset_preparation.md)).
 
@@ -31,11 +60,11 @@ Broccoli, plug tray and Kaggle: V3 finds 100 % of the sprouted cells, like V0. O
 
 **How sure is this?** One tray holds 264 of the 397 sprouted Cabai cells. When the 8 trays are drawn again at random, "sprouted found" moves between about 58 and 93 %. Expect a real difference with V0, not an exact number.
 
-**Plug-tray set or not?** No clear winner: with it, slightly more sprouted cells found and slightly more false alarms, from one run only. The three runs without it recognise 100 % of the plug-tray seedlings although they never saw that set. The saved model is trained without it (run `seed2`, best validation score of the three), because black trays with white perlite have almost no empty example and this test cannot show the harm.
+**Plug-tray set or not?** No clear winner: with it, slightly more sprouted cells found and slightly more false alarms, from one run only. The three runs without it recognise 100 % of the plug-tray seedlings although they never saw that set. The first model was trained without it (run `seed2`, best validation score of the three; kept on the PC as `weights/v3_cells_first.pt`), because black trays with white perlite have almost no empty example and this test cannot show the harm.
 
 ## What it gets wrong
 
-Cells the three runs get wrong on average (28 of 4,123). Red = the cell to judge; the number is the score.
+From the first training. Cells its three runs get wrong on average (28 of 4,123). Red = the cell to judge; the number is the score.
 
 ![Mistakes](exemples/mistakes.jpg)
 
@@ -46,6 +75,7 @@ Cells the three runs get wrong on average (28 of 4,123). Red = the cell to judge
 ## Limits
 
 - **Not tested on our own trays.** This is the only score that counts, and it does not exist yet.
-- **Sensitive to how the cell is cut**: it must be trained again with random zoom and shifts before it is used on real trays.
+- **Small cubes far apart** (foam board) are not solved: the training stops at a cell 2.2 times wider than the label box.
+- Corners and grid are still placed by hand; an automatic grid may make larger errors than the ones in the training.
 - Roots alone are not solved: 226 training examples. Close-up photos of our own trays in the first days after sowing are what will help most.
 - Ultralytics is AGPL-3.0: see [doc 06](../../02_documentation/06_vision_models.md).
