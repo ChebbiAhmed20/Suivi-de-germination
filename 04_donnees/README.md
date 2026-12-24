@@ -17,6 +17,13 @@ All Roboflow sets are in YOLOv8 format (`images/` + `labels/` per split, `data.y
 | empty | noseedling | Tidak Berkecambah | — ("plug" boxes are whole trays, skipped) |
 | sprouted | seedling, twoseedling, weak, askew | Berkecambah, Daun_Kotiledon | seedling |
 
+## Our corrections (24/12/2026)
+
+- `tray_groups.csv`: which photos show the same tray, and the split of each tray.
+- `label_review.csv`: 21,862 labels checked by eye (empty / sprouted / unsure / skip = left out).
+
+`05_scripts/build_cell_dataset.py` applies both. Details in [doc 02](../02_documentation/02_dataset_preparation.md), section 4.
+
 ## Still missing
 - INRAE RGB-D (doi:10.57745/AMFJTK): repository under maintenance on 22/12.
 - Our own white-foam tray photos (see `../03_collecte_photos/guide_simple`).

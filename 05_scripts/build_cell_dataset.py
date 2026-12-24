@@ -22,6 +22,15 @@ Output (ImageFolder layout, ready for PyTorch / Ultralytics "classify"):
         manifest.csv        one line per crop: where it came from
         summary.json        counts per split, class and source
 
+Two reviewed files in 04_donnees/ correct the public data (24/12/2026):
+
+    tray_groups.csv     which photos show the same tray, and the split of each
+                        tray, so one tray is never in both train and test.
+                        "drop" = second copy of a photo we already have.
+    label_review.csv    labels checked by eye. They replace the original
+                        label; "unsure" goes to holdout_unsure/, "skip" is
+                        left out. Cells not listed keep their original label.
+
 Run from the project folder:
 
     python 05_scripts/build_cell_dataset.py                 # default sources
@@ -157,6 +166,26 @@ def hash_split(key: str) -> str:
     return "train" if v < 8 else ("val" if v == 8 else "test")
 
 
+def read_tray_groups() -> dict:
+    """(source, photo) -> (tray group, split)."""
+    path = DATA / "tray_groups.csv"
+    if not path.exists():
+        return {}
+    with open(path, newline="", encoding="utf-8") as fh:
+        return {(r["source"], r["orig_image"]): (r["tray_group"], r["split"])
+                for r in csv.DictReader(fh)}
+
+
+def read_label_review() -> dict:
+    """(source, photo, box index) -> (original label, reviewed label)."""
+    path = DATA / "label_review.csv"
+    if not path.exists():
+        return {}
+    with open(path, newline="", encoding="utf-8") as fh:
+        return {(r["source"], r["orig_image"], int(r["box_index"])): (r["orig_class"], r["label"])
+                for r in csv.DictReader(fh)}
+
+
 # ------------------------------------------------------------------ readers
 def crops_yolo_cells(src, args):
     root = DATA / src["name"]
@@ -233,6 +262,8 @@ def main():
     ap.add_argument("--only", nargs="*", help="use only these source names")
     ap.add_argument("--include-noncommercial", action="store_true",
                     help="also use sources with a non-commercial licence")
+    ap.add_argument("--no-review", action="store_true",
+                    help="ignore tray_groups.csv and label_review.csv (original labels and splits)")
     ap.add_argument("--keep", action="store_true",
                     help="do not delete an existing output folder first")
     args = ap.parse_args()
@@ -246,12 +277,15 @@ def main():
         for c in CLASSES:
             (out / sp / c).mkdir(parents=True, exist_ok=True)
 
+    trays = {} if args.no_review else read_tray_groups()
+    review = {} if args.no_review else read_label_review()
     counts = Counter()
     used = []
     with open(out / "manifest.csv", "w", newline="", encoding="utf-8") as fh:
         wr = csv.writer(fh)
         wr.writerow(["file", "split", "class", "source", "license",
-                     "orig_image", "orig_class", "x0", "y0", "x1", "y1"])
+                     "orig_image", "orig_class", "x0", "y0", "x1", "y1",
+                     "tray_group", "reviewed"])
         for src in SOURCES:
             name = src["name"]
             if args.only and name not in args.only:
@@ -268,6 +302,18 @@ def main():
             print(f"- {name} ...", flush=True)
             n = 0
             for c in READERS[src["kind"]](src, args):
+                group, split = trays.get((name, c["orig_image"]), ("", c["split"]))
+                if split == "drop":
+                    continue
+                c["split"] = split
+                checked = review.get((name, c["orig_image"], c["idx"]))
+                if checked:
+                    if checked[0] != c["orig_class"]:
+                        sys.exit(f"label_review.csv does not match {c['orig_image']} box {c['idx']}: "
+                                 "the source dataset has changed")
+                    if checked[1] == "skip":
+                        continue
+                    c["cls"] = checked[1]
                 fname = f"{name}__{Path(c['orig_image']).stem[:40]}__{c['idx']}.jpg"
                 if c["cls"] == "unsure":
                     (out / "holdout_unsure").mkdir(exist_ok=True)
@@ -277,7 +323,8 @@ def main():
                 c["image"].resize((args.size, args.size), Image.BICUBIC).save(
                     out / rel, quality=92)
                 wr.writerow([rel.as_posix(), c["split"], c["cls"], name, src["license"],
-                             c["orig_image"], c["orig_class"], *c["box"]])
+                             c["orig_image"], c["orig_class"], *c["box"],
+                             group, "yes" if checked else ""])
                 counts[(c["split"], c["cls"], name)] += 1
                 n += 1
             print(f"    {n} crops")

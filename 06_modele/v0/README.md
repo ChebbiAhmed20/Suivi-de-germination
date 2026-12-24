@@ -61,27 +61,29 @@ Fisheye camera (plant-trays dataset), 5 × 8: [photo](exemples/fisheye_photo.jpg
 
 ## How good is the green score?
 
-`evaluate_v0.py` scores the ~7,000 labelled public cells of `04_donnees/cells` (val split to tune `full_green`, test split to report):
+`evaluate_v0.py` scores the ~6,300 labelled public cells of `04_donnees/cells` (val split to tune `full_green`, test split to report):
 
 ```powershell
 python 06_modele/v0/evaluate_v0.py
 ```
 
-Test split, `full_green` = 0.04, thresholds 0.30 / 0.70:
+Test split of the dataset cleaned on 24/12/2026, `full_green` = 0.15, thresholds 0.30 / 0.70:
 
 | Source | Cells | Empty found | Sprouted found | Unsure | Wrong | AUC |
 |---|---|---|---|---|---|---|
-| **All** | 2,650 | 55 % | 81 % | 3 % | 25 % | 0.65 |
-| Broccoli (white tray, leaves) | 339 | 65 % | 100 % | 1 % | 1 % | **0.99** |
-| Cabai (rockwool, early stages) | 1,948 | 55 % | 69 % | 3 % | 34 % | 0.60 |
-| Plug tray, Kaggle | 363 | — | 100 % | 0 % | 0 % | — |
+| **All** | 4,123 | 81 % | 93 % | 4 % | 7 % | 0.90 |
+| Broccoli (black tray, leaves) | 1,557 | 75 % | 100 % | 1 % | 1 % | **1.00** |
+| Cabai (rockwool, early stages) | 1,501 | 81 % | 48 % | 9 % | 19 % | 0.82 |
+| Plug tray, Kaggle | 1,065 | — | 100 % | 0 % | 0 % | — |
+
+V0 itself did not change. Its Cabai AUC was 0.60 on the old test set; it is higher now because contradicting labels were corrected and cells nobody can judge were taken out, so the two numbers cannot be compared.
 
 AUC = chance that a sprouted cell scores higher than an empty one (0.5 = random, 1 = perfect).
 
 **What it tells us:**
 
-- Colour works **once leaves are green**: on broccoli the score separates empty and sprouted almost perfectly (AUC 0.99). The low "empty found" there comes from the single `full_green` value tuned for all sources; with its own value it would be much higher.
-- Colour **fails at early sprouting** (Cabai, AUC 0.60): a seed with only a root or a pale shoot has no green. This is exactly what the trained classifier (V3) must learn.
+- Colour works **once leaves are green**: on broccoli the score separates empty and sprouted almost perfectly (AUC 1.00). The low "empty found" there comes from the single `full_green` value tuned for all sources; with its own value it would be much higher.
+- Colour **fails at early sprouting** (Cabai: only 48 % of sprouted cells found): a seed with only a root or a pale shoot has no green. This is exactly what the trained classifier (V3) must learn.
 - Leaves that lean over a wall give a score to the neighbouring cell. Scoring only the centre (`--inner`) reduces this; V3 must learn it too.
 
 These numbers are the **baseline V3 must beat**, and are what V0 can already deliver on our trays if the photos are taken when the leaves are open.

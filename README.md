@@ -35,6 +35,8 @@ The goal is to know, every day and for every order, **how many cells have sprout
 2. [The dataset: sources, preparation, result](02_documentation/02_dataset_preparation.md)
 3. [How to use the dataset: training, thresholds, evaluation](02_documentation/03_using_the_dataset.md)
 4. [Work plan: model versions V0–V5 and the website, in parallel](02_documentation/04_plan_versions_and_ui.md)
+5. [Project review: every step rated, and what next (23/12/2026)](02_documentation/05_project_review.md)
+6. [Vision models that could help (NVIDIA C-RADIOv4, YOLO26, SAM 3...) (24/12/2026)](02_documentation/06_vision_models.md)
 
 ## Common commands
 
@@ -46,10 +48,10 @@ python 05_scripts/make_doc_figures.py
 python 06_modele/v0/tray_v0.py photo.jpg --rows 11 --cols 20
 ```
 
-The first rebuilds `04_donnees/cells/` from the public datasets (about 45 s). The second rebuilds the figures in `02_documentation/img/`. The third runs model V0 on a photo: click the 4 tray corners, get the grid and a score per cell.
+The first rebuilds `04_donnees/cells/` from the public datasets (about 30 to 80 s). The second rebuilds the figures in `02_documentation/img/`. The third runs model V0 on a photo: click the 4 tray corners, get the grid and a score per cell.
 
 ## Status (23/12/2026)
 
-- Done: specification v1.1, photo protocol and picture guide, 5 public datasets downloaded, per-cell dataset (~32,000 images), documentation.
-- Model V0 built and tested on public trays (green score: AUC 0.99 when leaves are visible, 0.60 at early sprouting).
+- Done: specification v1.1, photo protocol and picture guide, 5 public datasets downloaded, per-cell dataset (~18,000 checked images, split by tray), documentation.
+- Model V0 built and tested on public trays (green score: almost perfect when leaves are visible, but finds only 48 % of the sprouted Cabai cells).
 - Next: test V0 on our own trays; build V1 (automatic grid); agree the result format and API with the website team.

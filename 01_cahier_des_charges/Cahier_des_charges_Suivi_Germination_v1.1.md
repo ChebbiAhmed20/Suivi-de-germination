@@ -652,7 +652,7 @@ Une réunion a lieu à la fin de chaque étape. Chaque membre remplit un rapport
 | Protocole de capture | Version détaillée (matériel, hauteur, cadrage, vidéo, planning, comptages manuels, nommage) | `03_collecte_photos/protocole_detaille/index.html` |
 | Guide photo illustré | Version simple en images pour l'opérateur : tenue du téléphone, bonne photo, 8 erreurs, vidéo | `03_collecte_photos/guide_simple/index.html` |
 | Jeux publics téléchargés | 5 jeux : brocoli (plateau blanc), Cabai (stades précoces), plug-tray, plant-project-trays (contours), Kaggle (licence NC) | `04_donnees/` + `04_donnees/README.md` |
-| Jeu par alvéole | ≈ 32 000 images 128 × 128, alvéole au centre + bordure (train : 4 553 vides / 20 697 levées ; val : 1 306 / 3 073 ; test : 927 / 1 723) | `04_donnees/cells/`, script `05_scripts/build_cell_dataset.py` |
+| Jeu par alvéole | ≈ 18 000 images 128 × 128, alvéole au centre + bordure (train : 3 408 vides / 8 333 levées ; val : 1 432 / 707 ; test : 1 224 / 2 899), séparées par plateau, plus 3 520 « incertaines » à part | `04_donnees/cells/`, script `05_scripts/build_cell_dataset.py` |
 | Documentation technique | Fonctionnement du modèle, préparation des données, utilisation du jeu | `02_documentation/01_model_pipeline.md`, `02_documentation/02_dataset_preparation.md`, `02_documentation/03_using_the_dataset.md` |
 
 ### 14.2 Jeux publics : bilan

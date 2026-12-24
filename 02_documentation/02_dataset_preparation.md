@@ -112,7 +112,7 @@ For every labelled box:
 
 *Real example from the broccoli set.*
 
-**Keeping splits apart.** A crop always stays in the split of its source image, so the test images are never near-copies of training images. The Kaggle set has no split, so the script groups all photos of the same plug and sends each group to one split (80 / 10 / 10).
+**Keeping splits apart.** The splits that came with the public datasets put the same tray in both train and test, so we do not use them. `04_donnees/tray_groups.csv` lists which photos show the same tray and sends each tray to **one** split. The Kaggle set has no split, so the script groups all photos of the same plug and sends each group to one split (80 / 10 / 10).
 
 ---
 
@@ -125,19 +125,35 @@ We checked random crops from every source before accepting the result.
 | Plug-tray "plug" boxes outline the **whole tray**, not an empty cell. 155 wrong "empty" crops | Label skipped |
 | Broccoli "processed" has only 2 boxes and an unclear meaning | Label skipped |
 | Empty class folders confuse training tools (they count as a class) | The script deletes empty folders at the end; "unsure" cells from our photos go to a separate `holdout_unsure/` folder |
-| Some Cabai photos are small and blurry | Kept for now; they are the weakest part of the data |
+| Some Cabai photos are small and blurry | Cells where nothing can be judged are labelled "unsure" and kept out of training |
+| **Same tray in train and test** (found 24/12/2026): 76 % of the old test cells | Photos matched by image comparison, then split by tray (`tray_groups.csv`) |
+| **Same photo twice**: 42 Cabai photos had a second copy, and most plug-tray photos had flipped copies | One copy kept |
+| **Cut-off plants**: 338 plug-tray boxes at the photo edge show only a piece of a plant | Left out ("skip" in `label_review.csv`) |
+| **Contradicting Cabai labels**: on the 42 photos labelled twice, 25 % of the cells had opposite labels, nearly all "germinated" against "not germinated" | Every cell checked by eye, all sources (`label_review.csv`) |
+
+### The label review of 24/12/2026
+
+Done by Claude (AI), looking at enlarged cells, sorted by original label. Rules:
+
+- **sprouted**: a green shoot, a leaf or a clear curled root that comes from this cell;
+- **empty**: a bare cube or a plain seed;
+- **unsure**: anything else (a white dot that may be a seed or a root, a very blurry cell). Goes to `holdout_unsure/`.
+
+Repeated blind on 140 shuffled cells: of the 95 cells judged sprouted or empty both times, 1 changed.
+
+**Limits:** this measures consistency, not truth. Nobody checked the plants themselves, and a root of 1–2 pixels cannot be seen in these photos. The ordinary broccoli, plug-tray and Kaggle cells were viewed as small tiles to find clear mistakes: 14 broccoli and 2 Kaggle cells became "unsure". The final score must still come from our own trays, counted by hand.
 
 ---
 
 ## 5. The result
 
-About **32,000 cell images**, 128 × 128 pixels (cell in the centre + border):
+About **18,000 cell images** for training and testing, 128 × 128 pixels (cell in the centre + border), plus 3,520 "unsure" cells kept apart:
 
 | Split | empty | sprouted | total |
 |---|---|---|---|
-| train | 4,553 | 20,697 | 25,250 |
-| val | 1,306 | 3,073 | 4,379 |
-| test | 927 | 1,723 | 2,650 |
+| train | 3,408 | 8,333 | 11,741 |
+| val | 1,432 | 707 | 2,139 |
+| test | 1,224 | 2,899 | 4,123 |
 
 ![Cell crops per source](img/counts_chart.png)
 
@@ -147,8 +163,11 @@ Random examples from each source and class:
 
 **What the chart shows:**
 
-- **Unbalanced:** about 4.5 sprouted images for each empty one in training. Most of the extra sprouted images come from the plug-tray set (14,321), which is only 67 real photos with flipped copies.
-- **Empty cells come almost only from Cabai** (6,555 of 6,786). So the model's idea of "empty" will at first be "a rockwool cube with nothing on it", not "white foam with dark soil". Our own photos must fix that.
+- **Unbalanced:** about 2.5 sprouted images for each empty one in training. Many of the sprouted images come from the plug-tray set (5,206).
+- **Few cells with a root or small shoot but no open leaves:** 358 in total (226 train, 45 val, 87 test). Report the score on them separately.
+- **Black tray with white perlite is almost always sprouted** (plug-tray and Kaggle have only 9 empty cells together): the model may learn the background instead of the plant. Our own empty cells must correct this.
+- **Read the test score per source:** the broccoli and plug-tray parts are easy and almost all sprouted. The Cabai part is the useful one.
+- **Empty cells come almost only from Cabai** (5,836 of 6,064). So the model's idea of "empty" will at first be "a rockwool cube with nothing on it", not "white foam with dark soil". Our own photos must fix that.
 - **Very different looks:** rockwool cubes, dark soil in white trays, white perlite in black trays. That variety helps the model generalise, but none of it is our exact tray.
 
 ---
@@ -160,14 +179,16 @@ Random examples from each source and class:
 ├─ train/  empty/  sprouted/       one .jpg per cell
 ├─ val/    empty/  sprouted/
 ├─ test/   empty/  sprouted/
+├─ holdout_unsure/                 cells nobody can judge, never trained on
 ├─ manifest.csv    one line per crop: file, split, class, source, licence,
-│                  original image, original label, box position
+│                  original image, original label, box position,
+│                  tray group, reviewed or not
 └─ summary.json    counts per split, class and source
 ```
 
 File names show the origin: `rf_cabai_v3__IMG_1775_JPG.rf.e68...__12.jpg` is box 12 of that Cabai image.
 
-To rebuild (about 45 seconds):
+To rebuild (about 80 seconds; add `--no-review` to get the original labels and splits):
 
 ```powershell
 python 05_scripts/build_cell_dataset.py --include-noncommercial

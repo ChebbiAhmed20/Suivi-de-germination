@@ -67,15 +67,15 @@ yolo classify val model=runs/classify/train/weights/best.pt data=04_donnees/cell
 
 ### Dealing with the imbalance
 
-Training has about 4.5 sprouted images for each empty one. A model can then score well just by saying "sprouted" too often. Three options, simplest first:
+Training has about 2.5 sprouted images for each empty one. A model can then score well just by saying "sprouted" too often. Three options, simplest first:
 
-1. **Leave out the plug-tray set**, which is most of the extra sprouted images (67 real photos with flipped copies):
+1. **Leave out the plug-tray set**, which is most of the extra sprouted images (5,206 cells, all sprouted):
 
    ```powershell
    python 05_scripts/build_cell_dataset.py --only rf_broccoli_seedling_v1 rf_cabai_v3 own_white_foam
    ```
 
-   That gives about 6,700 empty and 10,700 sprouted crops: much better balanced.
+   That gives about 6,100 empty and 6,300 sprouted crops: well balanced.
 
 2. **Look at the confusion matrix, not only the accuracy.** What matters is how many empty cells are called sprouted (count too high) and the reverse (count too low).
 
@@ -114,6 +114,8 @@ Then:
 ```powershell
 yolo segment train data=04_donnees/rf_plant_trays_v1/data.yaml model=yolo11n-seg.pt imgsz=640 epochs=50
 ```
+
+**Fix the split first.** All 337 different photos were checked on 24/12/2026 and their outlines are right, but Roboflow's split puts the same trays in train, val and test, and 6 photos have copies in two splits. Split by tray (T1 to T6 in the file names) before trusting the score.
 
 The tray only needs to be found roughly: the grid step corrects small errors. This model should reach a good score quickly. Its weak point will be our **white** foam trays, which it has never seen, so add 30 to 50 of our photos with the tray outline drawn.
 
