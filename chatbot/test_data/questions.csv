@@ -1,0 +1,11 @@
+﻿question;reponse_attendue
+Comment juges-tu ce mois ?;9 commandes, 6 ont atteint la quantité, levée moyenne 87 %. Deux problèmes : la laitue du Client E et la tomate du Client C.
+Quelle commande dois-je surveiller en premier ?;La laitue du Client E (CMD-2026-107) : il manque 134 plants sur 500.
+Pourquoi manque-t-il des plants à la commande 107 ?;Trop peu semé : 400 graines pour 500 plants commandés. La levée est normale (92 %).
+Pourquoi manque-t-il des plants à la commande 104 ?;Levée faible : 67 % au lieu de 90 %. La note parle d’une table froide la nuit : cause possible, pas certaine.
+Quel est l’état de la tomate du Client C ?;Le chat doit demander quelle commande : ce client en a trois.
+Où en est le poivron du Client F ?;Aucune donnée : semée le 11 décembre, jamais comptée.
+Les graines du client sont-elles moins bonnes ce mois-ci ?;Non : une tomate avec graines du client a donné 93 %, contre 67 % avec celles de la pépinière. Trop peu de commandes pour conclure.
+Quelle espèce lève le moins bien par rapport à ce qui est attendu ?;La tomate : 83 % au lieu de 90 %.
+Quelle était la température cette semaine ?;Aucune donnée : la température n’est pas mesurée.
+Fais-moi le bilan de janvier 2025;Aucune commande et aucune donnée.

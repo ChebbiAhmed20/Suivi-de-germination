@@ -1,0 +1,16 @@
+﻿commande;client;espece;levee_attendue_%;jours_attendus;graines_de;plants_commandes;graines_semees;semee_le;a_livrer_le;livree_le;plants_livres;score_sur_5;commentaire
+CMD-2026-095;Client D;concombre;93;5;pépinière;250;288;2026-08-31;2026-09-21;2026-09-21;250;4;
+CMD-2026-096;Client C;tomate;90;8;pépinière;440;520;2026-09-12;2026-10-08;2026-10-08;440;4;Plants bien réguliers.
+CMD-2026-097;Client A;laitue;92;5;pépinière;520;600;2026-09-26;2026-10-18;2026-10-18;520;5;Levée rapide et régulière. Client très satisfait.
+CMD-2026-098;Client B;poivron;85;11;client;340;416;2026-10-10;2026-11-08;2026-11-08;340;4;Bonne qualité, arrosage à surveiller.
+CMD-2026-099;Client C;tomate;90;8;pépinière;440;520;2026-10-25;2026-11-20;2026-11-20;420;2;Il manquait des plants : table trop froide.
+CMD-2026-100;Client A;laitue;92;5;pépinière;520;600;2026-11-06;2026-11-29;2026-11-29;520;5;
+CMD-2026-101;Client A;tomate;90;8;pépinière;890;1040;2026-11-29;2026-12-24;;;;
+CMD-2026-102;Client B;poivron;85;11;client;670;832;2026-11-30;2026-12-25;;;;
+CMD-2026-103;Client A;laitue;92;5;pépinière;1570;1800;2026-12-01;2026-12-26;;;;
+CMD-2026-104;Client C;tomate;90;8;pépinière;890;1040;2026-12-01;2026-12-26;;;;
+CMD-2026-105;Client D;concombre;93;5;pépinière;250;288;2026-12-03;2026-12-28;;;;
+CMD-2026-106;Client B;laitue;92;5;client;790;900;2026-12-05;2026-12-30;;;;
+CMD-2026-107;Client E;laitue;92;5;client;500;400;2026-12-03;2026-12-27;;;;
+CMD-2026-108;Client E;tomate;90;8;client;450;520;2026-12-02;2026-12-28;;;;
+CMD-2026-109;Client F;poivron;85;11;pépinière;300;416;2026-12-11;2027-01-08;;;;

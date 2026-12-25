@@ -238,6 +238,8 @@ Dans la section germination d'une pépinière, chaque commande client correspond
 
 ## 6. Architecture technique
 
+> **Remplacé le 25/12/2026.** Le comptage, le serveur, les rapports et le chat tournent sur **le PC**. Le Raspberry Pi du chariot prend seulement les photos et les mesures. Le prototype utilise le téléphone comme caméra. Voir [les deux architectures](../../final_architecture/ARCHITECTURE.md). Le texte ci-dessous est la décision du 22/12/2026, gardée pour mémoire.
+
 > Tout tourne dans la pépinière, sur un Raspberry Pi 5 qui est à la fois **le modèle d'IA et le serveur**. Un ESP32 s'occupe du contrôle matériel. Il n'y a pas de Wi-Fi dans la section germination : la connexion vers l'extérieur passe par un **routeur 4G**.
 
 **Phase actuelle (priorité) : le modèle.** Le premier prototype tourne **sur un PC**, avec **un téléphone qui diffuse la vidéo en direct** vers ce PC. Le Raspberry Pi, l'ESP32 et le chariot viennent ensuite ; les choix ci-dessous sont la cible, pas la phase en cours.
@@ -391,7 +393,7 @@ Le flux : la caméra filme, le Pi trouve le plateau, choisit la meilleure image,
 
 ### 8.2 Schéma de la base (première version)
 
-> **Mis à jour le 24/12/2026 :** le schéma à utiliser est [`website/server/schema.sql`](../../website/server/schema.sql). Le code QR est maintenant celui de la **commande** (valable jusqu'à la livraison), plus celui du plateau ; les mesures des capteurs sont liées au passage. Le tableau ci-dessous est la première idée.
+> **Mis à jour le 24/12/2026 :** le schéma à utiliser est [`prototype/server/schema.sql`](../../prototype/server/schema.sql). Le code QR est maintenant celui de la **commande** (valable jusqu'à la livraison), plus celui du plateau ; les mesures des capteurs sont liées au passage. Le tableau ci-dessous est la première idée.
 
 | Table | Champs principaux | Rôle |
 |---|---|---|

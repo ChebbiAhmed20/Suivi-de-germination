@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Test du modèle de vision</title>
+<style>
+:root{--bg:#f1f4f1;--panel:#fff;--ink:#24332d;--soft:#596a62;--line:#d9e0db;--green:#2f7a58;--sprouted:#46c26a;--unsure:#ffa81f;--empty:#ff5a4d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1240px;margin:auto;padding:26px 24px 50px}
+h1{font-size:26px;margin:0 0 4px}h2{font-size:17px;margin:0 0 10px}p{margin:0}.soft{color:var(--soft)}
+[hidden]{display:none!important}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:18px 20px}
+.start{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center;margin:20px 0}
+.start.over{outline:3px dashed var(--green);outline-offset:-3px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:6px;background:var(--green);color:#fff;font-weight:600;cursor:pointer}
+.btn:hover{background:#25654a}
+input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
+input[type=file]:focus-visible+.btn,button:focus-visible,input[type=range]:focus-visible{outline:3px solid #7fb39a;outline-offset:2px}
+.ex{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ex button{padding:0;border:2px solid var(--line);border-radius:6px;overflow:hidden;cursor:pointer;background:none;height:60px}
+.ex button:hover,.ex button[aria-pressed=true]{border-color:var(--green)}
+.ex img{height:56px;width:78px;object-fit:cover;display:block}
+.two{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:22px;align-items:start}
+.two>*{min-width:0}
+.photo{padding:0;overflow:hidden;background:#1d2623}
+svg{display:block;width:100%;height:auto;max-height:78vh}
+polygon.c{fill:transparent;stroke-width:2.2;vector-effect:non-scaling-stroke;cursor:pointer}
+polygon.c:hover,polygon.c.on{fill:#ffffff40;stroke-width:4}
+.sprouted{stroke:var(--sprouted)}.unsure{stroke:var(--unsure)}.empty{stroke:var(--empty)}.cut{stroke:#bbb;stroke-dasharray:4 4}
+.refused{fill:#0006;stroke:#ddd;stroke-width:3;vector-effect:non-scaling-stroke}
+.side{display:grid;gap:16px}
+dl{margin:0;display:grid;grid-template-columns:1fr auto;gap:6px 12px}dd{margin:0;font-weight:680;text-align:right}
+dt i{display:inline-block;width:13px;height:13px;border-radius:3px;border:3px solid;margin-right:9px;vertical-align:-1px}
+.tray+.tray{border-top:1px solid var(--line);margin-top:14px;padding-top:14px}
+label.r{display:grid;grid-template-columns:1fr auto;margin-top:10px}label.r input{grid-column:1/-1;width:100%;accent-color:var(--green)}
+.link{background:none;border:0;padding:8px 0 0;color:var(--green);font:inherit;text-decoration:underline;cursor:pointer}
+.msg{padding:14px 20px;margin-bottom:18px}.bad{border-color:#e0b48f;background:#fbeee2;color:#8a3d06}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}main{padding:18px 14px 40px}}
+</style>
+</head>
+<body><main>
+<h1>Test du modèle de vision</h1>
+<p class="soft">Choisissez la photo d’un plateau. Elle est comptée sur ce PC et n’est pas enregistrée.</p>
+
+<div class="panel start" id="start">
+  <div><input type="file" id="file" accept="image/jpeg,image/png,image/webp"><label class="btn" for="file">Choisir une photo</label></div>
+  <div class="ex" id="ex"><span class="soft">ou un exemple :</span></div>
+</div>
+<div class="panel msg" id="msg" role="status" hidden></div>
+
+<div class="two" id="out" hidden>
+  <div class="panel photo"><svg id="svg" role="img" aria-label="La photo, avec chaque alvéole entourée"></svg></div>
+  <div class="side">
+    <div class="panel" id="totals"></div>
+    <div class="panel"><h2>Alvéole</h2><p id="cell" class="soft">Cliquez sur une alvéole pour voir son score.</p></div>
+    <div class="panel"><h2>Limites</h2>
+      <p class="soft">Le score va de 0 (vide) à 1 (levée). Ces réglages ne changent que cette page.</p>
+      <label class="r"><span>Vide en dessous de</span><b id="lowv"></b><input type="range" id="low" min="0" max="1" step=".05"></label>
+      <label class="r"><span>Levée au-dessus de</span><b id="highv"></b><input type="range" id="high" min="0" max="1" step=".05"></label>
+      <button class="link" id="reset">Revenir aux limites du modèle</button>
+    </div>
+  </div>
+</div>
+</main>
+<script>
+const $ = id => document.getElementById(id), NS = "http://www.w3.org/2000/svg"
+const NAMES = {sprouted: "Levées", unsure: "Douteuses", empty: "Vides", cut: "Coupées par le bord"}
+const ONE = {sprouted: "levée", unsure: "douteuse", empty: "vide", cut: "coupée par le bord, non comptée"}
+const n2 = v => v.toFixed(2).replace(".", ",")
+let data = null, picked = null, turn = 0
+
+const el = (name, attrs = {}, text) => { const e = document.createElement(name); Object.assign(e, attrs); if (text != null) e.textContent = text; return e }
+const shape = (corners, cls) => { const p = document.createElementNS(NS, "polygon"); p.setAttribute("points", corners.map(c => c.join()).join(" ")); p.setAttribute("class", cls); return p }
+const state = c => c.score == null ? "cut" : c.score < +$("low").value ? "empty" : c.score > +$("high").value ? "sprouted" : "unsure"
+const say = (text, bad) => { $("msg").hidden = !text; $("msg").textContent = text || ""; $("msg").classList.toggle("bad", !!bad) }
+
+async function count(file) {
+  const me = ++turn
+  say(data ? "Comptage en cours…" : "Comptage en cours… La première photo prend quelques secondes de plus.")
+  $("out").hidden = true
+  try {
+    const r = await fetch("/count", {method: "POST", body: file}), j = await r.json().catch(() => ({}))
+    if (me !== turn) return                             // another photo was chosen in the meantime
+    if (!r.ok) throw Error(j.detail || "Le comptage a échoué. Regardez la fenêtre où tourne le programme.")
+    data = j; show()
+  } catch (e) { if (me === turn) say(e instanceof TypeError ? "Le programme ne répond pas. Est-il toujours ouvert ?" : e.message, true) }
+}
+
+function show() {
+  picked = null
+  const limits = data.trays[0]?.limits || {empty: .3, sprouted: .7}
+  $("low").value = limits.empty; $("high").value = limits.sprouted
+  const svg = $("svg"), img = document.createElementNS(NS, "image")
+  svg.setAttribute("viewBox", `0 0 ${data.width} ${data.height}`)
+  img.setAttribute("href", data.photo); img.setAttribute("width", data.width); img.setAttribute("height", data.height)
+  svg.replaceChildren(img)
+  data.refused.forEach(t => svg.append(shape(t.corners, "refused")))
+  data.trays.forEach((t, i) => t.cells.forEach(c => { c.tray = i + 1; c.el = shape(c.corners, "c"); c.el.onclick = () => { picked = c; draw() }; svg.append(c.el) }))
+  const no = data.refused.length
+  say([!data.trays.length && !no && "Aucun plateau trouvé dans cette photo.",
+       no && `${no} plateau${no > 1 ? "x" : ""} en gris : vu${no > 1 ? "s" : ""}, mais la grille n’est pas sûre, donc non compté${no > 1 ? "s" : ""} (${data.refused.map(t => t.reason).join(" ; ")}).`,
+       data.fisheye && "Photo très bombée : elle a été redressée avant le comptage."].filter(Boolean).join(" "), !data.trays.length)
+  $("out").hidden = false
+  draw()
+}
+
+function draw() {
+  $("lowv").textContent = n2(+$("low").value); $("highv").textContent = n2(+$("high").value)
+  $("totals").replaceChildren(...data.trays.map((t, i) => {
+    const n = {sprouted: 0, unsure: 0, empty: 0, cut: 0}
+    t.cells.forEach(c => { const s = state(c); n[s]++; c.el.setAttribute("class", `c ${s}${c === picked ? " on" : ""}`) })
+    const box = el("div", {className: "tray"}), dl = el("dl"), seen = t.cells.length - n.cut
+    box.append(el("h2", {}, `Plateau ${data.trays.length > 1 ? i + 1 + " : " : ": "}${t.rows} × ${t.cols} alvéoles`))
+    for (const k in n) if (n[k] || k !== "cut") { const dt = el("dt", {}, ""); dt.append(el("i", {className: k}), NAMES[k]); dt.firstChild.style.borderColor = k === "cut" ? "#bbb" : `var(--${k})`; dl.append(dt, el("dd", {}, n[k])) }
+    dl.append(el("dt", {}, "Taux de levée"), el("dd", {}, seen ? Math.round(100 * n.sprouted / seen) + " %" : "inconnu"))
+    box.append(dl); return box
+  }))
+  if (!data.trays.length) $("totals").replaceChildren(el("h2", {}, "Rien n’a été compté"), el("p", {className: "soft"}, "Prenez la photo d’en haut, avec le plateau entier et sans reflet."))
+  $("cell").textContent = picked ? `${data.trays.length > 1 ? `Plateau ${picked.tray}, ` : ""}rangée ${picked.row}, colonne ${picked.col} : ${ONE[state(picked)]}${picked.score == null ? "" : `, score ${n2(picked.score)}`}.` : "Cliquez sur une alvéole pour voir son score."
+}
+
+$("low").oninput = () => { if (+$("high").value < +$("low").value) $("high").value = $("low").value; draw() }
+$("high").oninput = () => { if (+$("low").value > +$("high").value) $("low").value = $("high").value; draw() }
+$("reset").onclick = () => { const l = data.trays[0]?.limits || {empty: .3, sprouted: .7}; $("low").value = l.empty; $("high").value = l.sprouted; draw() }
+const press = b => document.querySelectorAll("#ex button").forEach(x => x.setAttribute("aria-pressed", x === b))
+$("file").onchange = e => { const f = e.target.files[0]; if (f) { press(null); count(f) } e.target.value = "" }
+$("start").ondragover = e => { e.preventDefault(); $("start").classList.add("over") }
+$("start").ondragleave = () => $("start").classList.remove("over")
+$("start").ondrop = e => { e.preventDefault(); $("start").classList.remove("over"); const f = e.dataTransfer.files[0]; if (f) { press(null); count(f) } }
+fetch("/examples").then(r => r.json()).then(names => names.forEach(name => {
+  const b = el("button", {type: "button"}), title = name.replace(".jpg", "").replaceAll("_", " ")
+  b.setAttribute("aria-pressed", false); b.append(el("img", {src: "/photos/" + name, alt: title})); b.title = title
+  b.onclick = async () => { press(b); count(await (await fetch("/photos/" + name)).blob()) }
+  $("ex").append(b)
+}))
+</script>
+</body></html>

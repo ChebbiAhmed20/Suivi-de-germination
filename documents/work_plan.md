@@ -1,6 +1,6 @@
 # Work plan: model versions and website, in parallel
 
-> **State on 24/12/2026.** Track A: V0 to V3 are built on public photos, V4 and V5 are not started. Track B: the server and the first version of the website are built, on simulated data. What is done and left: [model](../computer_vision/README.md), [website](../website/README.md), [endpoints](../website/ENDPOINTS.md). The screens and addresses below are the first plan.
+> **State on 25/12/2026.** Track A: V0 to V3 are built on public photos, V4 and V5 are not started. Track B: the server and the website are built, on simulated data, with reports, notes, backup and an error log. A chatbot works on its own [test page](../chatbot/README.md). What is done and left: [model](../computer_vision/README.md), [website](../prototype/README.md), [endpoints](../prototype/ARCHITECTURE.md#endpoints). The screens and addresses below are the first plan. Since 25/12/2026, the website and the counting run on **the PC**, not on the Raspberry Pi: see the [prototype and final architectures](../final_architecture/ARCHITECTURE.md), which replace what this plan says about the Pi.
 
 The team works on **two tracks at the same time**:
 
@@ -234,5 +234,5 @@ The simulator must produce data that looks real:
 | Threshold values (start 0.30 / 0.70) | V3, settings screen |
 | Tray sizes and crops in the test photos | V1, V3 |
 | ~~Definition of "sprouted"~~ → **decided: a visible root is enough** | Labelling for V3 (root-only cells = sprouted); photos must show roots (≥ 100 px per cell) |
-| ~~How trays are identified~~ → **decided 24/12/2026: one QR code per order**, then the position of the tray after it | Order management screen; see the [data format](../website/server/README.md) |
+| ~~How trays are identified~~ → **decided 24/12/2026: one QR code per order**, then the position of the tray after it | Order management screen; see the [data format](../prototype/ARCHITECTURE.md#the-database) |
 | Raspberry Pi on the cart or fixed | V5, where the website is served |

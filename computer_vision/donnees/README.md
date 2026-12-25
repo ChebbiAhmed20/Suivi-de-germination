@@ -1,5 +1,7 @@
 # Datasets
 
+**To download them on a new PC: [links, version to take, folder names](../../INSTALL.md#c-datasets-only-to-train-again).** They are only needed to train again. This page explains what they contain.
+
 | In this folder | Content | In git? |
 |---|---|---|
 | `tray_groups.csv`, `label_review.csv` | Our corrections of the public data | Yes |
