@@ -49,7 +49,7 @@ flowchart LR
 - **A comparison** puts the guide and our data side by side: "the guide gives 85 to 90 %, you had 66 %", with the page.
 - **If no passage fits**, the chat says so and does not answer from memory.
 - **A scanned PDF** has no text: it needs a text recognition step first.
-- **Still to choose:** how passages are searched. Search by words is simple and needs no other model. Search by meaning understands other words, but needs a second small model.
+- **Still to choose:** how passages are searched, by words, by meaning, or both. The comparison and a suggestion: [FUTURE.md](FUTURE.md#the-documents).
 
 ## Sharing the graphics card
 

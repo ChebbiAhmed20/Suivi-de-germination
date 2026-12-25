@@ -9,6 +9,7 @@ The same service as the prototype, with a **cart** that does the round in place 
 | Document | Content |
 |---|---|
 | [`ARCHITECTURE.md`](ARCHITECTURE.md) | The cart, the PC and the phone, how a round is sent, what changes in the database, the endpoints planned |
+| [`FUTURE.md`](FUTURE.md) | What to check before buying, a cart in three stages, the risks, the decisions to take |
 
 ## What the supervisor will have
 

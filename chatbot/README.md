@@ -75,3 +75,7 @@ The 10 questions of `questions.csv`, on 25/12/2026:
 | **1 wrong** | "Are the customer's seeds worse?": says "no data", but the answer was in what it received |
 
 In the first trial the model had to search alone, and took the wrong order twice. **Now the server finds the order and says what matters, and the model only explains.** It can still miss something: check important answers with "Ce que le modèle a reçu".
+
+## What's left
+
+More test questions, a wider search in the data, the page in the website, then the documents. The full plan and the suggestions: [FUTURE.md](FUTURE.md).

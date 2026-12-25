@@ -25,7 +25,7 @@ In a nursery, staff check germination by walking the benches and counting seedli
 | [`chatbot/`](chatbot/README.md) | **The model that explains**: questions on the orders, then on documents (RAG) | Works on its test page, not in the website yet | [How to use](chatbot/README.md) · [Architecture](chatbot/ARCHITECTURE.md) |
 | [`documents/`](documents/) | The papers of the project | | [Specification](documents/cahier_des_charges/Cahier_des_charges_Suivi_Germination_v1.1.md) (French) · [Work plan](documents/work_plan.md) · [Review of 23/12/2026](documents/project_review.md) |
 
-Each part has two documents: **README** (what it is for, how to use it) and **ARCHITECTURE** (how it works inside, its data, its endpoints).
+Each part has three documents: **README** (what it is for, how to use it), **ARCHITECTURE** (how it works inside, its data, its endpoints) and **FUTURE** (what comes next, suggestions, decisions to take).
 
 ## How the parts work together
 
@@ -85,6 +85,8 @@ How to use them: [vision](computer_vision/README.md#the-test-page), [chatbot](ch
 2. The chat in the website, then on documents.
 3. Training the model again on our photos, if needed.
 4. The final version.
+
+The details, part by part: [prototype](prototype/FUTURE.md) · [vision](computer_vision/FUTURE.md) · [chatbot](chatbot/FUTURE.md) · [final version](final_architecture/FUTURE.md).
 
 ## Not in git
 

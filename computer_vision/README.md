@@ -66,14 +66,7 @@ The numbers for V0 and V3 come from 1,473 test cells of one public dataset, cut 
 
 ## What's left
 
-| Priority | To do |
-|---|---|
-| **1** | **Photos of our own trays.** There are none yet, and nothing proves that these results hold in our nursery. Training is stopped until then |
-| **2** | Test the whole chain on them, then label some cells and train V3 again |
-| 2 | Reach the goal: 95 % of the sprouted and of the empty cells found. Weak today on white shoots without green and on small cubes far apart |
-| 3 | V4: count on live video |
-| 3 | V5: run on the Raspberry Pi of the cart |
-| Later | MLOps: train again from the corrections made on the website ([plan](ARCHITECTURE.md#mlops-later)) |
+**First: photos of our own trays.** There are none yet, and nothing proves that these results hold in our nursery. Training is stopped until then. Weak today: white shoots without green, and small cubes far apart. The full plan and the suggestions: [FUTURE.md](FUTURE.md).
 
 ## Rebuild the data and train
 

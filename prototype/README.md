@@ -100,15 +100,6 @@ python prototype/server/test_log.py        # causes real errors, and checks thei
 
 ## What's left
 
-| Priority | To do |
-|---|---|
-| **1** | Try it for real: a phone on the Wi-Fi, a printed QR code, our own trays |
-| **1** | The chat as a page of the website, then on the supervisor's documents. It already works on its [test page](../chatbot/README.md#the-test-page) |
-| 2 | One account per person (today: one password for all) |
-| 2 | Alerts by email, settings page (limits, who receives alerts) |
-| 2 | Page to correct any cell of a tray |
-| 3 | Real sensors and the camera of the cart. The prototype has none, and the pages say so. Plant height needs a distance sensor or a camera on the side |
-
-The endpoint of each one is in [`ARCHITECTURE.md`](ARCHITECTURE.md).
+**First: a real round**, with a phone on the Wi-Fi, a printed QR code and our own trays. Then the chat page, the correction of any cell, and the settings. The full plan and the suggestions: [FUTURE.md](FUTURE.md). The endpoints still to write: [ARCHITECTURE.md](ARCHITECTURE.md#endpoints).
 
 **Names, phones and addresses are personal data.** They stay in `server/data/`, which is not in git.
