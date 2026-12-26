@@ -24,7 +24,7 @@ The supervisor asks a question about an order or a period, and gets a short answ
 
 ## Install
 
-The model (2.5 GB) and the program that runs it are not in git. [Links and steps](../INSTALL.md#b-chatbot). Their place on your PC is written in `local.json`, copied from [`local.example.json`](local.example.json).
+The model (2.5 GB) and the program that runs it are not in git. [Links and steps](../INSTALL.md#b-chatbot). Their place on your PC is written in `local.json` (not in git), copied from [`local.example.json`](local.example.json) with `/` slashes (`"program"` for `llama-server.exe`, `"model"` for the `.gguf` file).
 
 On the main PC, both were already installed for another project (`E:\keychain`, `E:\KeychainModels`). They are used from there and were not copied: **if that project is deleted, the chat stops.**
 
@@ -34,11 +34,13 @@ On the main PC, both were already installed for another project (`E:\keychain`, 
 python chatbot/test_page/app.py
 ```
 
-It opens <http://127.0.0.1:8022>. The website does not need to run, and its orders are never touched. `Ctrl+C` stops it.
+It opens <http://127.0.0.1:8022> (use `--port 9000` to change the port, or `--no-browser` to skip opening the browser). The website does not need to run, and its orders are never touched. `Ctrl+C` stops it.
 
 - **Questions de test:** a click asks one, and shows the expected answer under the answer of the model.
 - **Ce que le modèle a reçu:** the data behind an answer. If it is wrong there, the mistake is in the data or the calculation; if it is right there, the model explained it badly.
 - **À vérifier:** a number of the answer that is not in the data.
+- **Follow-ups:** the test page keeps the current subject and the last 3 question/answer turns in memory for follow-up questions.
+- **How the model runs:** on the first question, `chat.py` starts `llama-server.exe` on a free `127.0.0.1` port (`-ngl 99 -c 8192 -np 1 --sleep-idle-seconds 300`), and strips `<think>...</think>` reasoning blocks from Qwen3's output.
 - If a question fits several orders, it asks which one.
 
 **Change the data:** open a file of `chatbot/test_data/` in Excel, change it, save. The files are read again at every question, and a mistake is explained with its line.
