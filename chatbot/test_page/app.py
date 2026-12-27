@@ -14,6 +14,8 @@ import webbrowser
 from contextlib import asynccontextmanager
 from pathlib import Path
 
+from typing import Any
+
 import uvicorn
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
@@ -39,7 +41,7 @@ app = FastAPI(title="Test of the chatbot", docs_url=None, redoc_url=None, lifesp
 class Question(BaseModel):
     question: str = Field(min_length=1, max_length=500)
     order: str | None = None                            # chosen by the person when several orders fit
-    before: tuple[str, str] | None = None               # subject of the last question
+    before: list[Any] | tuple[Any, ...] | None = None   # subject of the last question (can hold nested subjects for comparisons)
     talk: list[tuple[str, str]] = []                    # the last questions and answers
 
 
@@ -74,6 +76,8 @@ def ask(q: Question):
             subject, choices = chat.find(con, q.question, q.before)
         if choices:
             return dict(choices=choices)
+        if subject[0] in ("direct", "clarify"):
+            return dict(answer=subject[1], subject=subject, name=chat.subject_name(con, subject), facts=subject[1], seconds=0.0, unknown=[])
         try:
             text = chat.facts(con, subject)
         except ValueError:

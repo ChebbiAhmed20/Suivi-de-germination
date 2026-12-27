@@ -68,13 +68,13 @@ The last one reads your own orders, without changing them.
 
 RTX 2050 with 4 GB: ready in about 6 seconds, then 1 to 5 seconds per answer, with about 3 GB of the card in use. The card is freed after 5 minutes without a question.
 
-The 10 questions of `questions.csv`, on 25/12/2026:
+The 10 questions of `questions.csv`, after Phase 1 (26/12/2026):
 
 | Result | Questions |
 |---|---|
-| **8 right** | Order to watch first, both missing plants, several orders for one customer, order never counted, weakest species, temperature, month without data |
-| **1 vague** | "How do you rate this month?": names both problem orders, but calls one "late" when it had too few seeds |
-| **1 wrong** | "Are the customer's seeds worse?": says "no data", but the answer was in what it received |
+| **10 right** | Month summary with explicit causes (too few seeds vs. weak germination), order to watch first, both missing-plant causes, ambiguous Client C tomato, never-counted pepper, customer vs. nursery seeds comparison, weakest species, temperature (no data), empty month |
+
+Also added in Phase 1: greetings/help/off-topic replies, `"la 104"` / `"commande 95"` matching (with duplicate-year disambiguation and missing-order replies), unclear/typo clarification (`"Vouliez-vous dire ... ?"`), two-order and two-period comparisons, species/customer history, and follow-up support.
 
 In the first trial the model had to search alone, and took the wrong order twice. **Now the server finds the order and says what matters, and the model only explains.** It can still miss something: check important answers with "Ce que le modèle a reçu".
 

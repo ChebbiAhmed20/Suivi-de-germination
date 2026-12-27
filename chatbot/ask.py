@@ -26,6 +26,9 @@ if __name__ == "__main__":
     subject, choices = chat.find(con, a.question)
     if choices:
         raise SystemExit("Plusieurs commandes correspondent, précisez le numéro :\n" + "\n".join(f"  {c['id']}  {c['name']}" for c in choices))
+    if subject[0] in ("direct", "clarify"):
+        print(subject[1])
+        raise SystemExit(0)
     text, model = chat.facts(con, subject), chat.Model()
     print(f"[{chat.subject_name(con, subject)}]")
     if a.facts:

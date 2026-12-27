@@ -36,7 +36,7 @@ flowchart LR
 
 **The test files become a database in memory**, with the same [`schema.sql`](../prototype/server/schema.sql) as the website. So the test uses exactly the calculations of the reports, and nothing is written.
 
-How `find` chooses, in this order: an order number, a customer (and a species), a date or month, a week, then the subject of the last question, then the current month.
+How `find` chooses, in this order: an order number, a customer (and a species), a date or month, a week, `aujourd'hui` or `hier`, then the subject of the last question (`before`), then the current month.
 
 ## The documents (RAG)
 
@@ -78,8 +78,8 @@ Conversations are kept until the supervisor deletes them. The files are in `chat
 
 | State | Endpoint | What it does |
 |---|---|---|
-| 🟢 | `POST /ask` | A question. Gives the answer, its subject, the data used, the numbers to check; or the orders to choose from |
-| 🟢 | `GET /data` | The content of the test files |
+| 🟢 | `POST /ask` | A question (`question`, optional `order`, `before`, `talk` for the last 3 turns). Gives `answer`, `subject`, `name`, `facts`, `seconds`, `unknown`; or `choices` when several orders fit |
+| 🟢 | `GET /data` | Reloads and returns the content of the test CSV files (`commandes`, `comptages`, `notes`, `questions`) |
 
 **Of the website**, planned:
 

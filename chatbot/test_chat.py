@@ -25,19 +25,88 @@ def broken(name, old, new, encoding="utf-8-sig"):
 def test_find():
     con = chat.read_folder(FILES)
     for q, want in {"Comment juges-tu ce mois ?": ("period", "2026-12"), "la commande 104 ?": ("order", "CMD-2026-104"), "CMD-2026-101": ("order", "CMD-2026-101"),
+                    "la 104": ("order", "CMD-2026-104"), "commande 95": ("order", "CMD-2026-095"),
                     "la laitue du client E": ("order", "CMD-2026-107"), "Bilan de novembre": ("period", "2026-11"), "le 1er décembre": ("period", "2026-12-01"),
-                    "la semaine dernière": ("period", "2026-W50"), "le mois dernier": ("period", "2026-11")}.items():
+                    "la semaine dernière": ("period", "2026-W50"), "le mois dernier": ("period", "2026-11"),
+                    "bilan decembre": ("period", "2026-12"), "combien plants la 104": ("order", "CMD-2026-104")}.items():
         assert chat.find(con, q) == (want, []), q
     assert chat.find(con, "tomate du Client C")[0] is None and len(chat.find(con, "tomate du Client C")[1]) == 3
+    assert chat.find(con, "104 plants")[0] != ("order", "CMD-2026-104")
+
+
+def test_missing_and_duplicate_year_orders():
+    con = chat.read_folder(FILES)
+    subj, ch = chat.find(con, "la commande 999")
+    assert subj[0] == "direct" and "n'existe pas" in subj[1].lower()
+    # Add a second year with the same order number 104
+    con.execute("INSERT INTO orders (id, qr_code, customer_id, crop_id, seed_source, quantity, seeds_planted, sown_on, expected_trays) "
+                "VALUES ('CMD-2025-104', 'CMD-2025-104', 1, 1, 'nursery', 100, 120, '2025-12-01', 1)")
+    subj, ch = chat.find(con, "la 104")
+    assert subj is None and {c["id"] for c in ch} == {"CMD-2025-104", "CMD-2026-104"}
+
+
+def test_greetings_help_offtopic_and_badly_worded():
+    con = chat.read_folder(FILES)
+    for q in ("Bonjour", "Salut !", "Aide", "Que sais-tu faire ?", "Quelle est la capitale de la France ?"):
+        subj, ch = chat.find(con, q)
+        assert subj is not None and subj[0] == "direct" and ch == [], (q, subj)
+    # Badly worded real questions must still be answered, not rejected
+    assert chat.find(con, "tomate ca va pas ?")[0][0] in ("history_species", "period")
+    assert chat.find(con, "combien plants la 104")[0] == ("order", "CMD-2026-104")
+    assert chat.find(con, "bilan decembre")[0] == ("period", "2026-12")
+
+
+def test_unclear_and_typos():
+    con = chat.read_folder(FILES)
+    for q in ("?", "pourquoi ?", "dis-moi"):
+        subj, ch = chat.find(con, q)
+        assert subj is not None and subj[0] in ("direct", "clarify") and ch == [], (q, subj)
+    for q, expected_word in [("où en est la tommatte ?", "tomate"), ("bilan du Cliient E", "Client E")]:
+        subj, ch = chat.find(con, q)
+        assert subj is not None and subj[0] == "clarify" and "Vouliez-vous dire" in subj[1] and expected_word in subj[1], (q, subj)
+
+
+def test_compare_and_history():
+    con = chat.read_folder(FILES)
+    subj, _ = chat.find(con, "compare novembre et décembre")
+    assert subj == ("compare_periods", ("2026-11", "2026-12")), subj
+    text = chat.facts(con, subj)
+    assert "Novembre 2026" in text and "Décembre 2026" in text, text
+
+    subj, _ = chat.find(con, "compare la 104 et la 108")
+    assert subj == ("compare_orders", ("CMD-2026-104", "CMD-2026-108")), subj
+    text = chat.facts(con, subj)
+    assert "CMD-2026-104" in text and "CMD-2026-108" in text, text
+
+    subj, _ = chat.find(con, "historique de la tomate")
+    assert subj == ("history_species", "tomate"), subj
+    text = chat.facts(con, subj)
+    assert "CMD-2026-096" in text and "CMD-2026-104" in text, text
+
+    subj, _ = chat.find(con, "historique du Client C")
+    assert subj == ("history_customer", "Client C"), subj
+    text = chat.facts(con, subj)
+    assert "CMD-2026-096" in text and "CMD-2026-099" in text, text
+
+
+def test_followups():
+    con = chat.read_folder(FILES)
     before = ("order", "CMD-2026-104")
     assert chat.find(con, "Et pourquoi ?", before)[0] == before
     assert chat.find(con, "Et ce mois ?", before)[0] == ("period", "2026-12")
+    assert chat.find(con, "et la 105 ?", before)[0] == ("order", "CMD-2026-105")
+    assert chat.find(con, "et le mois dernier ?", before)[0] == ("period", "2026-11")
+    comp = ("compare_orders", ("CMD-2026-104", "CMD-2026-108"))
+    assert chat.find(con, "et pourquoi ?", comp)[0] == comp
+    assert chat.find(con, "et la 105 ?", comp)[0] == ("order", "CMD-2026-105")
 
 
 def test_facts():
     con = chat.read_folder(FILES)
     month = chat.facts(con, ("period", "2026-12"))
     assert "Nombre de commandes : 9. Quantité atteinte : 6. Loin de la quantité : 2." in month and "1. Laitue pour Client E (CMD-2026-107)" in month
+    assert "Trop peu semé" in month and "Levée faible" in month
+    assert "Comparaison graines" in month and "93 %" in month and "67 %" in month
     assert "Trop peu semé" in chat.facts(con, ("order", "CMD-2026-107")) and "jamais comptée" in chat.facts(con, ("order", "CMD-2026-109"))
     assert "aucune donnée" in chat.facts(con, ("period", "2025-01"))
 

@@ -89,11 +89,13 @@ async function ask(question, order, expected) {
       r.choices.forEach(c => list.append(el("button", {type: "button", onclick: () => ask(question, c.id)}, `${c.name}${c.delivered ? ", livrée" : ""} (${c.id})`)))
       box.append(list)
     } else {
-      if (String(r.subject) !== String(subject)) talk = []
-      subject = r.subject; talk.push([question, r.answer])
+      const same = JSON.stringify(r.subject) === JSON.stringify(subject)
+      if (!same) talk = []
+      if (r.subject[0] !== "direct" && r.subject[0] !== "clarify") subject = r.subject
+      talk.push([question, r.answer])
       box.append(el("small", {}, `${r.name} · ${String(r.seconds).replace(".", ",")} s`), el("div", {className: "text"}, r.answer))
       if (r.unknown.length) box.append(el("div", {className: "warn"}, "À vérifier, absent des données : " + r.unknown.map(n => n.replace(".", ",")).join(" ; ")))
-      box.append(el("details", {}, el("summary", {}, "Ce que le modèle a reçu"), el("pre", {}, r.facts)))
+      if (r.subject[0] !== "direct" && r.subject[0] !== "clarify") box.append(el("details", {}, el("summary", {}, "Ce que le modèle a reçu"), el("pre", {}, r.facts)))
     }
     if (expected) box.append(el("div", {className: "exp"}, el("b", {}, "Réponse attendue : "), expected))
     wait.replaceWith(box); box.scrollIntoView({block: "nearest"})
