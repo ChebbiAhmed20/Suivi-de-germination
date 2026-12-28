@@ -17,7 +17,9 @@ The supervisor asks a question about an order or a period, and gets a short answ
 | [`ARCHITECTURE.md`](ARCHITECTURE.md) | How it works: the parts, the documents, the database, the endpoints |
 | [`chat.py`](chat.py) | The chatbot itself, without any page |
 | [`test_page/`](test_page/) | The test page |
-| [`test_data/`](test_data/) | The files it answers from. Invented |
+| [`test_data/`](test_data/) | The files it answers from (`commandes.csv`, `comptages.csv`, `notes.csv`, `questions.csv`, and 30 AI-written questions in `questions_ai.csv`). Invented |
+| [`requirements.txt`](requirements.txt) | Pinned Python packages for the chatbot and its test page (without the LLM) |
+| `logs/` | Rotating local log (`chatbot.jsonl`, max 5 × 1 MB) of questions, subjects, timings, errors, and `llama-server` stderr (not in git) |
 | [`ask.py`](ask.py) | One question from the command line |
 | [`test_chat.py`](test_chat.py) | Automatic checks, without the model |
 | `local.json` | Where the model is on this PC (not in git) |
@@ -74,7 +76,13 @@ The 10 questions of `questions.csv`, after Phase 1 (26/12/2026):
 |---|---|
 | **10 right** | Month summary with explicit causes (too few seeds vs. weak germination), order to watch first, both missing-plant causes, ambiguous Client C tomato, never-counted pepper, customer vs. nursery seeds comparison, weakest species, temperature (no data), empty month |
 
-Also added in Phase 1: greetings/help/off-topic replies, `"la 104"` / `"commande 95"` matching (with duplicate-year disambiguation and missing-order replies), unclear/typo clarification (`"Vouliez-vous dire ... ?"`), two-order and two-period comparisons, species/customer history, and follow-up support.
+The 30 AI-written questions in [`questions_ai.csv`](test_data/questions_ai.csv) (first untuned run, 28/12/2026):
+
+| Result | Count | Notes |
+|---|---|---|
+| **Right** | **26 / 30** (86.7 %) | All 30 subjects matched; 0.3–1.8 s warm (8.9 s cold start) |
+| **Vague** | **3 / 30** | Q14 (`la 104`) and Q16 (`combien plants la 104`) omitted sprouted counts; Q17 (`bilan decembre`) said Client E was "en retard" alongside "manque de semis" |
+| **Wrong** | **1 / 30** | Q29 (`Client B ce mois-ci`) mis-added `670 + 790 = 2080` and invented `482` missing plants (`unknown_numbers` flagged `2080`, `1598`, `482`) |
 
 In the first trial the model had to search alone, and took the wrong order twice. **Now the server finds the order and says what matters, and the model only explains.** It can still miss something: check important answers with "Ce que le modèle a reçu".
 

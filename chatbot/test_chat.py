@@ -113,6 +113,87 @@ def test_facts():
 
 def test_numbers():
     assert chat.unknown_numbers("Il manque 1 570 plants le 5, soit 12,5 %", "1570 plants, 05/12") == ["12.5"]
+    # Order IDs and dates must not validate quantities
+    assert "104" in chat.unknown_numbers("Il manque 104 plants", "Tomate (CMD-2026-104) : 890 plants, le 14 décembre")
+    assert "14" in chat.unknown_numbers("Il manque 14 plants", "Semée le 14 décembre (2026-12-14)")
+    # French number words
+    assert "25" in chat.unknown_numbers("Il manque vingt-cinq plants", "10 plants")
+    assert "200" in chat.unknown_numbers("Il manque deux cents plants", "10 plants")
+    # Valid order ID and date repeated verbatim in answer should not be flagged
+    assert chat.unknown_numbers("CMD-2026-104 : il manque 193 plants le 14 décembre", "CMD-2026-104 : il manque 193 plants, 14 décembre") == []
+
+
+def test_find_edge_cases():
+    con = chat.read_folder(FILES)
+    assert chat.find(con, "la semaine 49")[0] == ("period", "2026-W49")
+    s_2025, _ = chat.find(con, "bilan 2025")
+    assert s_2025[0] == "range" and s_2025[1][:2] == ("2025-01-01", "2025-12-31"), s_2025
+    s_3m, _ = chat.find(con, "les 3 derniers mois")
+    assert s_3m[0] == "range" and s_3m[1][0] == "2026-10-01", s_3m
+    assert chat.find(con, "compare la tomate et la laitue")[0] == ("compare_species", ("tomate", "laitue"))
+    assert chat.find(con, "compare le Client C et le Client A")[0] == ("compare_customers", ("Client C", "Client A"))
+    assert chat.find(con, "Compare la 101, la 104 et la 108")[0] == ("compare_orders", ("CMD-2026-101", "CMD-2026-104", "CMD-2026-108"))
+    assert chat.find(con, "bilan du client c en novembre")[0] == ("customer_period", ("Client C", "2026-11"))
+    s_w1, _ = chat.find(con, "bilan de la 1ère semaine de décembre")
+    assert s_w1[0] == "range" and s_w1[1][:2] == ("2026-12-01", "2026-12-07"), s_w1
+    # Must not silently fall back to current month for unsupported period
+    s_bad, _ = chat.find(con, "bilan du trimestre 2")
+    assert s_bad != ("period", "2026-12"), s_bad
+
+
+def test_app_memory():
+    sys.path.insert(0, str(chat.HERE / "test_page"))
+    import app as test_app
+    from fastapi.testclient import TestClient
+
+    seen = []
+
+    class FakeModel:
+        def ask(self, question, text, before=()):
+            seen.append((question, list(before)))
+            return "Réponse factice."
+
+        def stop(self):
+            pass
+
+    orig = test_app.model
+    test_app.model = FakeModel()
+    try:
+        client = TestClient(test_app.app)
+        r1 = client.post("/ask", json={"question": "compare la 104 et la 108", "before": None, "talk": []})
+        assert r1.status_code == 200, r1.text
+        d1 = r1.json()
+        assert d1["subject"] == ["compare_orders", ["CMD-2026-104", "CMD-2026-108"]]
+
+        r2 = client.post("/ask", json={"question": "et pourquoi ?", "before": d1["subject"], "talk": [["compare la 104 et la 108", d1["answer"]]]})
+        assert r2.status_code == 200, r2.text
+        assert len(seen) == 2 and seen[1][1] == [("compare la 104 et la 108", "Réponse factice.")], seen
+    finally:
+        test_app.model = orig
+
+
+def test_logging():
+    with tempfile.TemporaryDirectory() as d:
+        log_path = Path(d) / "chatbot.jsonl"
+        chat.write_log({"question": "la 104", "subject": ("order", "CMD-2026-104"), "seconds": 0.4, "error": None}, path=log_path)
+        lines = log_path.read_text(encoding="utf-8").splitlines()
+        assert len(lines) == 1 and "CMD-2026-104" in lines[0] and "0.4" in lines[0], lines
+        chat.close_logs()
+
+
+def test_context_budget():
+    # Oldest history trimmed first; totals preserved when facts are huge
+    talk = [("q1", "a1 " * 200), ("q2", "a2 " * 200), ("q3", "a3")]
+    small_facts = "Total : 200 commandes, levée moyenne 88 %."
+    trimmed_facts, trimmed_talk, partial = chat.fit_context(small_facts, talk, "pourquoi ?", max_chars=500)
+    assert len(trimmed_talk) < len(talk) and trimmed_talk[-1] == ("q3", "a3"), trimmed_talk
+    assert not partial
+
+    huge_facts = "\n".join(["Décembre 2026. Nombre de commandes : 200. Taux de levée moyen : 88 %."] +
+                           [f"Détail : Tomate pour Client {i} (CMD-2026-{i:03d}) : 100 plants." for i in range(1, 201)])
+    trimmed_facts, trimmed_talk, partial = chat.fit_context(huge_facts, [], "bilan ?", max_chars=1500)
+    assert partial and "partielle" in trimmed_facts.lower() and "Nombre de commandes : 200" in trimmed_facts, trimmed_facts
+    assert len(trimmed_facts) <= 1500, len(trimmed_facts)
 
 
 def test_files_changed_by_excel():

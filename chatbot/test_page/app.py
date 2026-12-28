@@ -64,6 +64,10 @@ def data():
     return {n: [r for _, r in chat.table(DATA / f"{n}.csv")] for n in ("commandes", "comptages", "notes", "questions") if (DATA / f"{n}.csv").exists()}
 
 
+def _norm(v):
+    return tuple(_norm(x) for x in v) if isinstance(v, (list, tuple)) else v
+
+
 @app.post("/ask")
 def ask(q: Question):
     con = read()
@@ -75,8 +79,10 @@ def ask(q: Question):
         else:
             subject, choices = chat.find(con, q.question, q.before)
         if choices:
+            chat.write_log({"question": q.question, "subject": "choices", "seconds": 0.0, "error": None})
             return dict(choices=choices)
         if subject[0] in ("direct", "clarify"):
+            chat.write_log({"question": q.question, "subject": subject, "seconds": 0.0, "error": None})
             return dict(answer=subject[1], subject=subject, name=chat.subject_name(con, subject), facts=subject[1], seconds=0.0, unknown=[])
         try:
             text = chat.facts(con, subject)
@@ -86,10 +92,14 @@ def ask(q: Question):
     finally:
         con.close()
     try:
-        answer = model.ask(q.question, text, q.talk[-3:] if subject == q.before else ())
+        answer = model.ask(q.question, text, q.talk[-3:] if _norm(subject) == _norm(q.before) else ())
     except (RuntimeError, OSError) as e:
-        raise HTTPException(503, str(e) if isinstance(e, RuntimeError) else "Le modèle n’a pas répondu. Posez la question encore une fois.")
-    return dict(answer=answer, subject=subject, name=name, facts=text, seconds=round(time.time() - start, 1),
+        msg = str(e) if isinstance(e, RuntimeError) else "Le modèle n’a pas répondu. Posez la question encore une fois."
+        chat.write_log({"question": q.question, "subject": subject, "seconds": round(time.time() - start, 2), "error": msg})
+        raise HTTPException(503, msg)
+    seconds = round(time.time() - start, 1)
+    chat.write_log({"question": q.question, "subject": subject, "seconds": seconds, "error": None})
+    return dict(answer=answer, subject=subject, name=name, facts=text, seconds=seconds,
                 unknown=chat.unknown_numbers(answer, text, q.question, *[x for t in q.talk[-3:] for x in t]))
 
 

@@ -1,0 +1,29 @@
+name: Chatbot Tests
+
+on:
+  push:
+    paths:
+      - "chatbot/**"
+      - "prototype/server/reports.py"
+      - "prototype/server/store.py"
+      - "prototype/server/schema.sql"
+      - ".github/workflows/chatbot-tests.yml"
+  pull_request:
+    paths:
+      - "chatbot/**"
+      - "prototype/server/reports.py"
+      - "prototype/server/store.py"
+      - "prototype/server/schema.sql"
+
+jobs:
+  test-chatbot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install chatbot dependencies
+        run: pip install -r chatbot/requirements.txt
+      - name: Run chatbot unit tests (no LLM)
+        run: python chatbot/test_chat.py

@@ -36,7 +36,18 @@ flowchart LR
 
 **The test files become a database in memory**, with the same [`schema.sql`](../prototype/server/schema.sql) as the website. So the test uses exactly the calculations of the reports, and nothing is written.
 
-How `find` chooses, in this order: an order number, a customer (and a species), a date or month, a week, `aujourd'hui` or `hier`, then the subject of the last question (`before`), then the current month.
+How `find` chooses (split into `_find_orders`, `_find_periods`, `_find_customer_species`, `_find_followup`, and `_find_fallback`):
+1. Explicit order references (`CMD-YYYY-NNN`, `"la 104"`, `"commande 95"`, or 2+ orders to compare; duplicate years return `choices`; unknown IDs return a missing-order reply).
+2. Explicit periods: ordinal month-weeks (`"1ère semaine de décembre"`), ISO week numbers (`"la semaine 49"`), `"les N derniers mois"`, named months/days, relative weeks/months/days, full years (`"bilan 2025"`), or 2-period comparisons. Unsupported period terms return a clear message instead of falling back to the current month.
+3. Customers and species: 2-customer or 2-species comparisons, customer + period (`"bilan du client c en novembre"`), customer/species histories, or order selection.
+4. Follow-ups on the previous subject (`before`), including nested comparison subjects.
+5. Fallback: greetings, help, typo suggestions (`"Vouliez-vous dire ... ?"`), general nursery period questions (current month only when no other period was named), unclear prompts, or off-topic replies.
+
+**Context budget (`fit_context`):** keeps the prompt within `MAX_CONTEXT_CHARS = 18000` (~6,000 tokens inside the 8,192-token window, leaving room for `RULES` and the 400-token reply). Trims the oldest `talk` history turns first, then trims `Détail : ...` lines while preserving all totals and averages, and adds a partial-answer notice.
+
+**Number check (`unknown_numbers`):** strips order IDs (`CMD-YYYY-NNN`) and dates (`YYYY-MM-DD`, `DD/MM/YYYY`, `14 décembre`) from `known` before checking quantities, and converts French number words (`vingt-cinq`, `deux cents`, `un plant`) into digits. *What it still cannot detect:* fractions/ratios in words (`"la moitié"`, `"un tiers"`), arithmetic combinations of valid numbers, or `"un"`/`"une"` before non-unit nouns.
+
+**Logging (`write_log`):** writes JSON lines (question, subject, response time, model errors, and `llama-server` stderr) to `chatbot/logs/chatbot.jsonl` using `RotatingFileHandler` (5 × 1 MB, excluded from git).
 
 ## The documents (RAG)
 
